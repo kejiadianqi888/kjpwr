@@ -1,0 +1,27 @@
+name: sync-scripts
+on:
+  push:
+    paths:
+      - data/sync_trigger.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and extract
+        run: |
+          curl -L -o /tmp/s.tgz https://aka.doubaocdn.com/s/cuFXaMFVBB
+          tar -tzf /tmp/s.tgz && tar -xzf /tmp/s.tgz -C /tmp
+      - name: Commit
+        run: |
+          cp -v /tmp/scripts/tpl.py scripts/tpl.py
+          cp -v /tmp/scripts/build.py scripts/build.py
+          git config user.name "kj-sync"
+          git config user.email "kj-sync@users.noreply.github.com"
+          git add scripts/tpl.py scripts/build.py
+          git diff --cached --stat
+          git commit -m "feat: 套用 shhgdq 版式模板（绿色主色/六大板块下拉导航/轮播/二级栏目页）" || echo nothing-to-commit
+          git push
