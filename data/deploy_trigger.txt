@@ -1,0 +1,1 @@
+trigger deploy after enabling GitHub Pages (Actions source) 2026-12-28
