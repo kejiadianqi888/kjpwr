@@ -1,0 +1,35 @@
+name: daily-publish
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate today's 10 articles
+        run: python3 scripts/daily_publish.py 10
+
+      - name: Commit and push (triggers build-and-deploy)
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/auto_news.json data/auto_state.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "chore(news): auto publish $(date -u +%F)"
+            git pull --rebase origin main || true
+            git push
+          fi
