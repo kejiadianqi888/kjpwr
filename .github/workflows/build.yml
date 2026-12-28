@@ -34,6 +34,12 @@ jobs:
       - name: Fetch images and assets (only missing files)
         run: python3 scripts/fetch_images.py || echo "some assets missing, continue"
 
+      - name: Install Pillow (image optimization)
+        run: pip install --quiet pillow
+
+      - name: Optimize images (WebP multi-size variants)
+        run: python3 scripts/optimize_images.py || echo "optimize skipped, fallback to originals"
+
       - name: Build static site
         run: python3 scripts/build.py
 
