@@ -6,7 +6,9 @@ from datetime import date
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
+sys.path.insert(0, str(ROOT / "scripts"))
 import data as D  # noqa
+import tpl  # noqa  shhgdq 版式模板（CSS / 六大板块导航 / 页脚）
 
 OUT = ROOT / "dist"
 C = D.COMPANY
@@ -203,6 +205,11 @@ FLOAT = """
 
 
 def header(lang, path):
+    """统一走 shhgdq 版式：浅色顶栏 + 固定头部 + 六大板块下拉导航"""
+    return tpl.header(lang, path, C, D)
+
+
+def _legacy_header(lang, path):
     r = rel(path if lang == "zh" else ("en/" + path if not path.startswith("en") else path))
     ah = (lambda p: r + p) if lang == "zh" else (lambda p: r + "en/" + p)
     home = r + ("" if lang == "zh" else "en/")
@@ -233,6 +240,11 @@ def header(lang, path):
 
 
 def footer(lang, path):
+    """统一走 shhgdq 版式页脚（含数据索引、二维码客服浮窗）"""
+    return tpl.footer(lang, path, C, D)
+
+
+def _legacy_footer(lang, path):
     r = rel(path if lang == "zh" else ("en/" + path if not path.startswith("en") else path))
     home = r + ("" if lang == "zh" else "en/")
     if lang == "zh":
@@ -365,12 +377,26 @@ def inquiry_form(lang="zh", product="", pid="iq"):
 
 # ---------- 中文页面 ----------
 def build_home():
-    hero = f'''<section class="banner home-hero" style="background-image:url('img/banner-home.jpg')"><div class="wrap">
-<h1>变频电源与 50Hz/60Hz 转换电源制造商</h1>
-<p class="sub">山东科嘉电气有限公司 · 变频电源、变频变压器、稳频稳压电源、岸电电源、无局放试验电源、400Hz 中频电源，5kVA～2000kVA 按工况选型与定制。</p>
-<div class="btns"><a class="btn" href="contact/">获取选型报价</a><a class="btn gh" href="products/">查看 8 大产品线</a></div>
-<div class="chips"><a href="products/50-60hz-converter/">50Hz转60Hz转换电源</a><a href="products/frequency-transformer/">变频变压器</a><a href="products/variable-frequency-power/">变频电源</a><a href="products/shore-power/">岸电变频电源</a><a href="products/400hz-medium-frequency/">400Hz中频电源</a></div>
-</div></section>'''
+    sl = [
+        ("img/banner-home.jpg", "变频电源与 50Hz/60Hz 转换电源制造商",
+         "山东科嘉电气有限公司 · 变频电源、变频变压器、稳频稳压电源、岸电电源、无局放试验电源、400Hz 中频电源，5kVA～2000kVA 按工况选型与定制。",
+         "获取选型报价", "contact/"),
+        ("img/banner-workshop-1.jpg", "8 大产品线，覆盖频率转换到中频供电",
+         "50Hz/60Hz 转换电源、变频变压器、变频电源、稳频稳压电源、岸电变频电源、无局放试验变频电源、调频调压电源、400Hz 中频电源。",
+         "查看 8 大产品线", "products/"),
+        ("img/banner-workshop-4.jpg", "岸电、试验站与航空地面供电成套交付",
+         "码头岸电集装箱式成套、变压器局放与感应耐压试验回路、航空维修 400Hz 地面电源，按现场工况出配置清单与验收标准。",
+         "联系我们", "contact/"),
+    ]
+    slides = "".join(f'<div class="slide{" on" if i == 0 else ""}" style="background-image:url(\'{img}\')"></div>' for i, (img, *_rest) in enumerate(sl))
+    dots = "".join(f'<i class="{"on" if i == 0 else ""}" data-slide="{i}"></i>' for i in range(len(sl)))
+    first = sl[0]
+    chips = "".join(f'<a href="products/{p["slug"]}/">{esc(p["name"])}</a>' for p in D.PRODUCTS[:6])
+    hero = f'''<section class="slider">{slides}<div class="mask"></div>
+<div class="wrap txt"><h1>{esc(first[1])}</h1><p>{esc(first[2])}</p>
+<div class="btns"><a class="btn" href="{first[4]}">{esc(first[3])}</a><a class="btn gh" href="tel:{C["phone"]}">致电 {C["phone"]}</a></div>
+<div class="chips">{chips}</div></div>
+<div class="dots">{dots}</div></section>'''
     sec_prod = f'''<section class="sec"><div class="wrap"><div class="sh"><h2>产品中心<small>PRODUCTS</small></h2><a class="more" href="products/">全部产品 →</a></div><div class="grid g4">{"".join(pcard(p) for p in D.PRODUCTS)}</div></div></section>'''
     sec_why = '''<section class="sec alt"><div class="wrap"><div class="stats"><div><b>8</b><span>大产品线覆盖变频/变压/稳压/岸电/试验/中频</span></div><div><b>5kVA-2000kVA</b><span>单机与并机扩容能力段</span></div><div><b>±0.1%</b><span>电压精度，THD≤2% 正弦波输出</span></div><div><b>24h</b><span>支持连续运行与定制化交付</span></div></div></div></section>'''
     sec_sol = f'''<section class="sec"><div class="wrap"><div class="sh"><h2>解决方案<small>SOLUTIONS</small></h2><a class="more" href="solutions/">全部方案 →</a></div><div class="grid g3">{"".join(f'<a class="card" href="solutions/{s["slug"]}/"><div class="bd"><div class="k">应用方案</div><h3>{esc(s["name"])}</h3><p>{esc(s["intro"][:74])}…</p><span class="go">查看方案 →</span></div></a>' for s in D.SOLUTIONS)}</div></div></section>'''
@@ -578,6 +604,196 @@ def build_contact():
     reg_write("zh", "contact/", html_text, pr="0.8")
 
 
+# ---------- 栏目页（shhgdq 版式：banner + 左侧栏目导航 + 正文） ----------
+ABOUT_SUB = [("公司简介", "about/"), ("工厂概况", "about/factory/"), ("企业文化", "about/culture/"),
+             ("荣誉资质", "about/honor/"), ("行业优势", "about/advantage/"), ("社会责任", "about/responsibility/")]
+NEWS_SUB = [("全部资讯", "news/"), ("公司新闻", "news/gs/"), ("行业资讯", "news/hy/"), ("常见问答", "news/faq/"), ("展会发布", "news/expo/")]
+CONTACT_SUB = [("联系方式", "contact/"), ("订购流程", "contact/order/"), ("服务支持", "contact/service/")]
+
+
+def _side(sub, cur, r):
+    lis = "".join(f'<a class="{"on" if u == cur else ""}" href="{r}{u}">{n}</a>' for n, u in sub)
+    return f'<div class="box"><h3>栏目导航</h3>{lis}<div class="tel">选型咨询<b>{C["phone"]}</b>微信同号 · {C["email"]}</div></div>'
+
+
+def _col(path, sub, title, desc, kws, body, h1, s, img, pr="0.6", crumbs=None):
+    r = rel(path)
+    box = _side(sub, path.strip("/"), r)
+    inner = f'<section class="sec"><div class="wrap"><div class="side">{box}<div>{body}</div></div></div></section>'
+    cr = crumbs or [("首页", ""), (h1, path)]
+    html_text = layout("zh", path, title, desc, kws, inner, banner=img, h1=h1, sub=s, crumbs=cr,
+                       jsonld=[ld_crumb([(n, u) for n, u in cr if u])])
+    reg_write("zh", path, html_text, pr=pr)
+
+
+def build_about_pages():
+    # 工厂概况
+    steps = "".join(f"<li>{esc(x)}</li>" for x in [
+        "根据客户负载清单核算容量，输出选型建议与一次/二次接线示意",
+        "功率单元装配：整流、逆变模块与散热风道装配，绝缘与紧固扭矩按工艺卡执行",
+        "整机装配：主回路铜排、控制板、显示与通讯模块装配，线号与图纸一致",
+        "上电调试：空载调压调频、保护定值核对、相序与显示校验",
+        "老化与带载测试：按容量与工况连续带载，记录温升、波形与保护动作",
+        "出厂检验：随机技术文件、合格证、接线图与备件清单核对后打包发运"])
+    shots = "".join(f'<div class="caseimg"><img src="../../img/ws-{i}.jpg" alt="山东科嘉电气车间照片{i}" loading="lazy"></div>' for i in (1, 2, 3, 4))
+    body = f'''<div class="prose"><p>山东科嘉电气有限公司位于济南市章丘区世纪大道1617号，围绕交流变频电源与频率转换设备组织生产：功率单元装配、整机总装、上电调试、老化带载、出厂检验五道环节在厂内完成，产品覆盖 5kVA～2000kVA 能力段。</p>
+<p>我们不做“标准柜贴牌”的生意：每台设备的输出电压、频率范围、接口形式与控制协议，都按客户的负载类型和现场条件确定，随机交付接线图、参数表与验收记录。</p></div>
+<div class="sh" style="margin-top:30px"><h2>生产与测试流程<small>PROCESS</small></h2></div><ol class="steps">{steps}</ol>
+<div class="sh" style="margin-top:34px"><h2>车间实景<small>WORKSHOP</small></h2></div><div class="grid g4">{shots}</div>
+<p class="note" style="margin-top:16px">客户可预约到厂考察与带载演示，需提前提供被试设备参数以便准备负载。</p>'''
+    _col("about/factory/", ABOUT_SUB, "工厂概况_变频电源生产与测试流程_科嘉电气",
+         "山东科嘉电气工厂概况：位于济南市章丘区世纪大道1617号，功率单元装配、整机总装、上电调试、老化带载与出厂检验在厂内完成，容量覆盖5kVA～2000kVA。",
+         "科嘉电气工厂,变频电源生产厂家,济南变频电源工厂", body, "工厂概况", "从功率单元装配到出厂带载测试，五道工序在厂内闭环", "banner-workshop-2.jpg",
+         crumbs=[("首页", ""), ("关于我们", "about/"), ("工厂概况", "about/factory/")])
+
+    # 企业文化
+    body = f'''<div class="prose"><p>做电源设备这一行，客户买的不是一台柜子，而是“设备在自家电网上能不能稳定跑”。我们把这句话翻译成四条做事原则，落实在选型、生产和售后每个环节。</p></div>
+<div class="grid g2" style="margin-top:26px">
+<div class="hl" style="grid-template-columns:1fr"><div><b>使命</b><br>为频率与电压不匹配的现场，提供可靠、可维护的交流电源。</div></div>
+<div class="hl" style="grid-template-columns:1fr"><div><b>愿景</b><br>成为变频电源细分领域里，客户愿意长期复购与推荐的制造商。</div></div>
+<div class="hl" style="grid-template-columns:1fr"><div><b>价值观</b><br>按工况说实话，按参数交付，按合同负责。</div></div>
+<div class="hl" style="grid-template-columns:1fr"><div><b>质量方针</b><br>参数可验证、过程可追溯、问题可闭环。</div></div></div>
+<div class="sh" style="margin-top:36px"><h2>做事原则<small>PRINCIPLES</small></h2></div>
+<ul class="ul"><li>选型不虚标：容量按负载清单核算，电机类负载把启动电流算进去，不靠“够用就行”糊过去。</li>
+<li>参数写进合同：电压精度、频率精度、波形失真、过载能力，能量测的都写进技术协议。</li>
+<li>交付带文件：接线图、参数表、保护定值与验收记录随设备交付，现场调试有依据。</li>
+<li>售后有响应：远程能判断的先远程，必须到场的按合同响应时间安排。</li></ul>'''
+    _col("about/culture/", ABOUT_SUB, "企业文化_使命愿景与质量方针_科嘉电气",
+         "科嘉电气企业文化：使命是为频率与电压不匹配的现场提供可靠可维护的交流电源，坚持按工况说实话、按参数交付、按合同负责。",
+         "科嘉电气企业文化,变频电源厂家理念", body, "企业文化", "按工况说实话，按参数交付，按合同负责", "banner-workshop-3.jpg",
+         crumbs=[("首页", ""), ("关于我们", "about/"), ("企业文化", "about/culture/")])
+
+    # 荣誉资质
+    body = f'''<div class="prose"><p>设备的可信度建立在可核验的文件上。下面是我们可提供核验的资质与随机文件清单，需要扫描件或复印件时可直接索取。</p></div>
+<table class="pt"><tr><th>文件名称</th><th>说明</th></tr>
+<tr><th>营业执照</th><td>山东科嘉电气有限公司，统一社会信用代码见执照原件，可提供加盖公章的复印件</td></tr>
+<tr><th>产品执行标准</th><td>干式变压器类产品执行 GB 1094 / IEC 60076；电源类产品按技术协议约定的企业标准与行业标准执行</td></tr>
+<tr><th>出厂检测报告</th><td>随设备交付，含绝缘电阻、耐压、空载/负载输出电压电流、波形与保护动作记录</td></tr>
+<tr><th>随机技术文件</th><td>使用说明书、电气原理图、接线图、参数表、合格证、备件清单</td></tr>
+<tr><th>体系认证与专利证书</th><td>扫描件正在整理归档，可来电索取；如需特定认证（如出口项目要求），请提前在技术协议中提出</td></tr>
+</table>
+<p class="note">本站所列资质以原件扫描件为准，涉及投标或出口项目时请提前告知所需文件清单，我们按项目准备。</p>
+<div class="cta" style="margin-top:28px"><div><h3>需要资质文件或产品检测报告？</h3><p>提供项目名称与所需文件清单，我们按项目整理并发送。</p></div><div class="btns"><a class="btn" href="../../contact/">索取文件</a><a class="btn gh" href="tel:{C["phone"]}">{C["phone"]}</a></div></div>'''
+    _col("about/honor/", ABOUT_SUB, "荣誉资质_营业执照与产品执行标准_科嘉电气",
+         "科嘉电气资质与随机文件：营业执照、产品执行标准（GB 1094 / IEC 60076）、出厂检测报告、随机技术文件，可按项目提供扫描件。",
+         "科嘉电气资质,变频电源检测报告,产品执行标准", body, "荣誉资质", "以可核验的文件支撑交付", "banner-workshop-1.jpg",
+         crumbs=[("首页", ""), ("关于我们", "about/"), ("荣誉资质", "about/honor/")])
+
+    # 行业优势
+    body = f'''<div class="prose"><p>变频电源不是标准品，同一个功率段在不同工况下选的配置完全不同。我们把优势放在“能按工况把参数定准、把设备做出来、把问题解决掉”这三件事上。</p></div>
+<div class="hl" style="margin-top:24px">{''.join(f'<div>{esc(x)}</div>' for x in [
+    "8 大产品线：50Hz/60Hz 转换、变频变压、稳频稳压、岸电、无局放试验、调频调压、400Hz 中频，一次配齐",
+    "5kVA～2000kVA：单机与多台并机扩容，非标电压、频率、接口按项目定制",
+    "按工况选型：按负载清单算容量，电机启动、同时系数、海拔与环温降额都算进去",
+    "试验类电源有经验：变压器感应耐压与局放试验回路的电源、励磁变、电抗器配套",
+    "通讯与并机：RS485/LAN + Modbus，支持接入产线系统与远程监控",
+    "交付带文件：接线图、参数表、保护定值、验收记录随机交付，现场调试有依据"])}</div>
+<div class="stats" style="margin-top:34px"><div><b>8</b><span>大产品线覆盖变频/变压/稳压/岸电/试验/中频</span></div><div><b>5kVA-2000kVA</b><span>单机与并机扩容能力段</span></div><div><b>±0.1%</b><span>电压精度，THD≤2% 正弦波输出</span></div><div><b>45-2000Hz</b><span>调频范围，宽频型可定制</span></div></div>'''
+    _col("about/advantage/", ABOUT_SUB, "行业优势_按工况选型的变频电源厂家_科嘉电气",
+         "科嘉电气行业优势：8 大产品线、5kVA～2000kVA 能力段、按负载清单选型、试验类电源配套经验、通讯与并机能力、交付带技术文件。",
+         "变频电源厂家优势,按工况选型,变频电源并机", body, "行业优势", "能按工况把参数定准，把设备做出来", "banner-workshop-4.jpg",
+         crumbs=[("首页", ""), ("关于我们", "about/"), ("行业优势", "about/advantage/")])
+
+    # 社会责任
+    body = f'''<div class="prose"><p>电源设备的下游多是高耗能场景，我们能做的社会责任很具体：让设备少浪费电、让靠港船舶少烧油、让车间里的用电更安全。</p></div>
+<div class="grid g2" style="margin-top:24px">
+<div class="card"><div class="bd"><h3>岸电替代辅机发电</h3><p>岸电变频电源让靠港船舶改用码头电网供电，减少船舶辅机燃油消耗与排放，是港口岸电改造的核心设备。</p></div></div>
+<div class="card"><div class="bd"><h3>高效与低损耗设计</h3><p>整机效率≥90%、变压器效率≥96%，减少运行损耗；按工况选型避免“大马拉小车”，从源头控制能耗。</p></div></div>
+<div class="card"><div class="bd"><h3>用电安全</h3><p>过压、过流、短路、过热、缺相、逆功率保护按工况配置，随机交付保护定值与验收记录，便于现场复现与巡检。</p></div></div>
+<div class="card"><div class="bd"><h3>合规与诚信</h3><p>按合同与技术协议交付，参数不虚标；涉及出口项目的认证要求提前在协议中确认，不做无法兑现的承诺。</p></div></div></div>'''
+    _col("about/responsibility/", ABOUT_SUB, "社会责任_岸电减排与高效用电_科嘉电气",
+         "科嘉电气社会责任：岸电替代船舶辅机发电减少排放、高效低损耗设计、按工况选型避免大马拉小车、用电安全与合规交付。",
+         "岸电减排,变频电源节能,企业社会责任", body, "社会责任", "让设备少浪费电，让用电更安全", "banner-workshop-2.jpg",
+         crumbs=[("首页", ""), ("关于我们", "about/"), ("社会责任", "about/responsibility/")])
+
+
+def build_news_sections():
+    r = "../../"
+    # 公司新闻（公告）
+    notices = [
+        ("2026-12-28", "科嘉电气官网上线：中英文站点 kjpwr.com 正式发布",
+         "新版官网 www.kjpwr.com 上线，中文与英文站点同步发布，产品中心按 8 大产品线组织，并新增解决方案、应用行业、资料下载与在线询盘。英文站可通过 page 右上角 EN 切换，也可直接访问 /en/。"),
+        ("2026-12-28", "产品样册更新：8 大产品线参数表同步整理",
+         "本次样册按 50Hz/60Hz 转换电源、变频变压器、变频电源、稳频稳压电源、岸电变频电源、无局放试验变频电源、调频调压电源、400Hz 中频电源八条产品线重新整理参数表，可在“资料下载”页面获取。"),
+        ("2026-12-28", "在线询盘启用：提交后直达业务邮箱",
+         "官网在线询盘表单已启用，填写称呼、电话、意向产品与需求说明后提交，内容会直接发送至业务邮箱，工作时间内回复。海外客户可通过 WhatsApp 或英文站表单联系。"),
+    ]
+    cards = "".join(f'''<div class="card"><div class="bd"><div class="k">{d} · 公司公告</div><h3>{esc(t)}</h3><p>{esc(x)}</p></div></div>''' for d, t, x in notices)
+    body = f'<div class="grid g3">{cards}</div><p class="note" style="margin-top:18px">公司公告与技术文章分开归档：技术类内容见“行业资讯”，选型与使用问题见“常见问答”。</p>'
+    _col("news/gs/", NEWS_SUB, "公司新闻_科嘉电气公告与动态", "科嘉电气公司新闻与公告：官网上线、产品样册更新、在线询盘启用等企业动态。",
+         "科嘉电气公司新闻,科嘉电气公告", body, "公司新闻", "企业公告与交付动态", "banner-workshop-3.jpg", pr="0.6",
+         crumbs=[("首页", ""), ("新闻动态", "news/"), ("公司新闻", "news/gs/")])
+
+    # 行业资讯（技术文章）
+    arts = [a for a in all_news() if a.get("cat") not in ("公司动态", "公司新闻")][:12]
+    cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat", "技术文章"))}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in arts)
+    body = f'<div class="grid g3">{cards}</div><div class="pager"><a href="{r}news/">查看全部资讯 →</a></div>'
+    _col("news/hy/", NEWS_SUB, "行业资讯_变频电源技术文章与选型指南_科嘉电气",
+         "变频电源行业资讯：50Hz 与 60Hz 差异、变频电源与变频器区别、容量选型、局放试验、岸电改造、400Hz 中频电源等技术文章。",
+         "变频电源技术文章,变频电源选型指南,岸电改造,400Hz电源", body, "行业资讯", "技术科普、选型指南与工程应用", "banner-workshop-1.jpg", pr="0.7",
+         crumbs=[("首页", ""), ("新闻动态", "news/"), ("行业资讯", "news/hy/")])
+
+    # 常见问答
+    fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in D.FAQ)
+    body = f'<div class="fq-list">{fq}</div><p class="note" style="margin-top:16px">没有找到答案？把问题发给我们：<a href="{r}contact/" style="color:#30a01a;font-weight:700">在线询盘</a> 或致电 {C["phone"]}。</p>'
+    html_text = layout("zh", "news/faq/", "常见问答_变频电源选型与使用问题_科嘉电气",
+                       "变频电源常见问答：变频电源与变频器区别、50Hz转60Hz是否必须用变频电源、容量选择、24小时连续运行、局放试验电源、岸电并机等。",
+                       "变频电源常见问题,变频电源选型问答", f'<section class="sec"><div class="wrap"><div class="side"><div class="box"><h3>栏目导航</h3>' + "".join(f'<a class="{"on" if u == "news/faq/" else ""}" href="{r}{u}">{n}</a>' for n, u in NEWS_SUB) + f'<div class="tel">选型咨询<b>{C["phone"]}</b>微信同号</div></div><div>{body}</div></div></div></section>',
+                       banner="banner-workshop-2.jpg", h1="常见问答", sub="选型、使用与维护中高频遇到的问题",
+                       crumbs=[("首页", ""), ("新闻动态", "news/"), ("常见问答", "news/faq/")],
+                       jsonld=[ld_faq(D.FAQ), ld_crumb([("首页", ""), ("新闻动态", "news/"), ("常见问答", "news/faq/")])])
+    reg_write("zh", "news/faq/", html_text, pr="0.6")
+
+    # 展会发布
+    body = f'''<div class="prose"><p>展会是我们把设备搬到客户面前最直接的方式：现场带载演示调压调频、看得见波形，也能当面把选型算清楚。</p>
+<p>展会排期确认后会在本页公布展位号、展品清单与演示时间。目前暂无已确认的展期，如需在展会或客户现场做样机演示，可提前联系我们安排。</p></div>
+<table class="pt"><tr><th>项目</th><th>说明</th></tr><tr><th>计划参展</th><td>行业展会排期确认中，确认后在本页发布</td></tr>
+<tr><th>现场演示</th><td>可提供变频电源、转换电源样机的带载演示，需提前告知演示负载与用电条件</td></tr>
+<tr><th>资料索取</th><td>样册、参数表可在 <a href="{r}downloads/" style="color:#30a01a">资料下载</a> 获取，或联系我们邮寄</td></tr></table>
+<div class="cta" style="margin-top:26px"><div><h3>想约现场演示或到厂考察？</h3><p>告知设备参数与时间，我们安排样机与负载。</p></div><div class="btns"><a class="btn" href="{r}contact/">预约</a><a class="btn gh" href="tel:{C["phone"]}">{C["phone"]}</a></div></div>'''
+    _col("news/expo/", NEWS_SUB, "展会发布_科嘉电气参展与现场演示", "科嘉电气展会与现场演示信息：展位号、展品清单与演示安排将在此发布，可预约样机带载演示或到厂考察。",
+         "科嘉电气展会,变频电源展会演示", body, "展会发布", "现场带载演示，把选型当面算清楚", "banner-workshop-4.jpg", pr="0.4",
+         crumbs=[("首页", ""), ("新闻动态", "news/"), ("展会发布", "news/expo/")])
+
+
+def build_contact_pages():
+    r = "../../"
+    steps = "".join(f"<li>{esc(x)}</li>" for x in [
+        "提交需求：设备清单（名称、功率、数量、启动方式）、目标电压频率、使用场景与现场条件",
+        "选型核算：我们按负载清单核算容量，出具机型建议、一次/二次接线示意与配置清单",
+        "报价与商务：确认配置、交期与付款方式，签订合同并附技术协议（写明电压/频率精度、过载能力等可量测参数）",
+        "生产与过程反馈：排产、关键工序节点反馈，非标项目提供图纸确认",
+        "出厂测试：空载/带载、保护动作与波形测试，随设备出具检测记录",
+        "包装发运：木箱/托盘包装，随机技术文件与备件清单一并发出",
+        "安装调试：按现场条件提供接线与调试指导，必要时安排到场调试",
+        "验收与售后：按验收标准核对参数并签署验收记录，进入质保与备件服务"])
+    body = f'''<div class="prose"><p>电源设备的采购最容易出问题的环节不是价格，而是“选型没算清、参数没写进合同”。下面是我们标准的采购与交付流程，每一步都有对应的文件，避免后期扯不清。</p></div>
+<ol class="steps" style="margin-top:20px">{steps}</ol>
+<p class="note" style="margin-top:16px">标准机型与定制机型的交期不同，具体以合同约定为准；出口项目需预留认证与技术文件准备时间。</p>
+<div class="sh" style="margin-top:34px"><h2>开始第一步：提交需求<small>INQUIRY</small></h2></div>{inquiry_form("zh")}'''
+    _col("contact/order/", CONTACT_SUB, "订购流程_变频电源采购与交付流程_科嘉电气",
+         "科嘉电气订购流程：提交需求、选型核算、报价签合同、生产与节点反馈、出厂测试、包装发运、安装调试、验收与售后，共八个环节。",
+         "变频电源订购流程,变频电源采购流程", body, "订购流程", "八个环节，每步都有对应文件", "banner-workshop-1.jpg",
+         crumbs=[("首页", ""), ("联系我们", "contact/"), ("订购流程", "contact/order/")])
+
+    body = f'''<div class="prose"><p>设备交付只是开始，后面几年怎么用、出了问题找谁，才是客户真正关心的。我们的服务支持分四块，边界写清楚，不打包票也不推责任。</p></div>
+<div class="grid g2" style="margin-top:22px">
+<div class="card"><div class="bd"><h3>远程技术支持</h3><p>通过电话、微信或远程协助判断故障点：先看显示与告警记录，再查主回路与控制回路，能远程解决的不到场。</p></div></div>
+<div class="card"><div class="bd"><h3>现场调试与维修</h3><p>需要到场的按合同响应时间安排工程师；现场服务包含接线核对、参数设定、带载测试与故障处理。</p></div></div>
+<div class="card"><div class="bd"><h3>备件供应</h3><p>功率模块、控制板、显示与风扇等常用备件可单独订购；建议按关键设备数量备一套易损件，缩短停机时间。</p></div></div>
+<div class="card"><div class="bd"><h3>资料与培训</h3><p>随机交付使用说明书、原理图、接线图与参数表；可提供操作与日常维护培训，含保护定值含义与巡检要点。</p></div></div></div>
+<table class="pt" style="margin-top:26px"><tr><th>服务项</th><th>说明</th></tr>
+<tr><th>质保</th><td>按合同约定执行；质保期内非人为损坏的元器件故障免费更换</td></tr>
+<tr><th>响应方式</th><td>电话/微信即时响应，需到场的按合同约定时间安排</td></tr>
+<tr><th>巡检建议</th><td>定期清理进出风滤网、检查紧固与绝缘、核对保护定值与告警记录</td></tr>
+<tr><th>资料下载</th><td><a href="{r}downloads/" style="color:#30a01a">产品样册与参数表</a>；特定机型图纸可联系我们索取</td></tr></table>
+<p class="note" style="margin-top:14px">以上服务内容以合同与技术协议约定为准；超出质保期的维修按备件与工时计费。</p>'''
+    _col("contact/service/", CONTACT_SUB, "服务支持_变频电源售后与备件_科嘉电气",
+         "科嘉电气服务支持：远程技术支持、现场调试与维修、备件供应、资料与培训；质保与响应方式以合同约定为准。",
+         "变频电源售后,变频电源维修,备件供应", body, "服务支持", "把服务边界写清楚，不打包票也不推责任", "banner-workshop-3.jpg",
+         crumbs=[("首页", ""), ("联系我们", "contact/"), ("服务支持", "contact/service/")])
+
+
 def build_sitemap_html():
     items = [p for p in PAGES if p["lang"] == "zh"]
     per = 100
@@ -733,8 +949,8 @@ Products: """ + "; ".join(p["name"] for p in D.PRODUCTS) + "\n")
         {"@type": "Product", "name": p["name"], "url": BASE + "/products/" + p["slug"] + "/", "image": BASE + "/img/" + p["img"], "description": p["summary"], "brand": {"@type": "Brand", "name": BRAND}, "manufacturer": {"@id": BASE + "/#org"}} for p in D.PRODUCTS]}
     write("geo.json", json.dumps(geo, ensure_ascii=False, indent=1))
     write("urls.json", json.dumps([{"loc": p["loc"], "lastmod": p["lastmod"]} for p in PAGES], ensure_ascii=False, indent=0))
-    write("static/style.css", CSS)
-    write("static/app.js", JS)
+    write("static/style.css", tpl.CSS)
+    write("static/app.js", tpl.JS)
     write("manifest.webmanifest", json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "browser", "icons": []}, ensure_ascii=False))
 
 
@@ -753,8 +969,11 @@ def main():
     build_cases()
     build_downloads()
     build_about()
+    build_about_pages()
     build_faq()
     build_contact()
+    build_contact_pages()
+    build_news_sections()
     build_en()
     build_seo_files()
     build_sitemap_html()
