@@ -1,0 +1,770 @@
+# -*- coding: utf-8 -*-
+"""静态站生成器：python scripts/build.py → dist/"""
+import json, html, shutil, sys, hashlib
+from pathlib import Path
+from datetime import date
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "content"))
+import data as D  # noqa
+
+OUT = ROOT / "dist"
+C = D.COMPANY
+BASE = C["base"]
+BRAND = C["brand"]
+TODAY = date.today().isoformat()
+INDEXNOW_KEY = "kjpwrindexnow20261228a1b2c3d4e5f6"
+PAGES = []  # registry: dict(lang, path, loc, lastmod, pr, kind)
+
+SPEC_TERMS = [("风扇强制风冷", "Forced air cooling"), ("三相四线+PE", "3-phase 4-wire + PE"), ("单相两线+PE", "1-phase 2-wire + PE"),
+              ("三相四线", "3-phase 4-wire"), ("干式隔离", "Dry-type isolation"), ("按技术协议为准", "per technical agreement"),
+              ("可定制", "customizable"), ("选配", "optional"), ("定制", "customized")]
+
+
+def tr(v):
+    for a, b in SPEC_TERMS:
+        v = v.replace(a, b)
+    return v
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def write(path, text):
+    p = OUT / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+
+
+def rel(path):
+    """root prefix for a page path like 'products/x/' or '' """
+    d = len([x for x in path.strip("/").split("/") if x])
+    return "../" * d
+
+
+def loc(lang, path):
+    p = path.strip("/")
+    if lang == "en":
+        p = ("en/" + p).strip("/") if not p.startswith("en") else p
+    return BASE + "/" + (p + "/" if p else "")
+
+
+def reg(lang, path, lastmod=TODAY, pr="0.6", kind="page", title=""):
+    p = path.strip("/")
+    if lang == "en" and not p.startswith("en"):
+        p = ("en/" + p).strip("/")
+    PAGES.append(dict(lang=lang, path=p, loc=BASE + "/" + (p + "/" if p else ""), lastmod=lastmod, pr=pr, kind=kind, title=title))
+
+
+CSS = """
+:root{--b:#0b3f8f;--b2:#0a57c2;--acc:#e8661c;--ink:#17212f;--mut:#5a6a80;--line:#dfe7f2;--bg:#f4f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.topbar{background:#0a2f6b;color:#cfe0f7;font-size:13px;padding:6px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.topbar a{color:#fff}.lang a{color:#cfe0f7;margin-left:8px}.lang a.on{color:#fff;font-weight:700}
+header.hd{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(11,63,143,.09)}
+.hd .wrap{display:flex;align-items:center;gap:18px;height:74px}
+.logo img{height:40px;width:auto}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:8px 12px;border-radius:6px;font-size:15px;color:#22324a;white-space:nowrap}
+.nav a:hover,.nav a.on{background:#eaf1fb;color:var(--b);font-weight:700}
+.btn{display:inline-block;padding:10px 22px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;border:0;cursor:pointer;font-size:15px;text-align:center}
+.btn.b{background:var(--b)}.btn.gh{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.btn:hover{filter:brightness(1.08)}
+.menu-btn{display:none;margin-left:auto;font-size:26px;background:none;border:0;color:var(--b);cursor:pointer}
+.banner{position:relative;background:#0b2f66 center/cover no-repeat;color:#fff;padding:64px 0 52px}
+.banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,28,66,.92) 0%,rgba(8,40,94,.78) 55%,rgba(8,40,94,.35) 100%)}
+.banner .wrap{position:relative}
+.banner .crumb{font-size:13px;color:#b9d0ee;margin-bottom:8px}
+.banner h1{margin:0 0 8px;font-size:32px;line-height:1.35}
+.banner p{margin:0;color:#d6e4f8;max-width:760px}
+.home-hero{padding:92px 0 84px}.home-hero h1{font-size:42px;max-width:780px}
+.home-hero .sub{font-size:17px;margin:14px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a,.tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;padding:4px 12px;border-radius:20px;font-size:13px}
+.sec{padding:56px 0}.sec.alt{background:var(--bg)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:26px;color:#10254a}.sh h2 small{display:block;font-size:13px;color:var(--mut);font-weight:400;letter-spacing:1px;text-transform:uppercase}
+.sh a.more{color:var(--b);font-weight:700}
+.grid{display:grid;gap:20px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{box-shadow:0 10px 28px rgba(11,63,143,.12);transform:translateY(-2px);border-color:#bcd2f0}
+.card .ph{background:#f2f6fc;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:18px;color:#11264a}
+.card p{margin:0 0 10px;color:var(--mut);font-size:13.5px;flex:1}
+.card .k{font-size:12px;color:#8a9ab0;margin-bottom:6px}
+.card .go{color:var(--b);font-weight:700;font-size:14px}
+.prose p{margin:0 0 16px;font-size:15.5px;color:#28364a}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.pt{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 8px}
+.pt th,.pt td{border:1px solid #d9e3f1;padding:10px 12px;text-align:left;vertical-align:top}
+.pt th{background:#eef4fc;color:#16315e;width:26%;font-weight:700}
+.pt tr:nth-child(even) td{background:#fafcff}
+.note{font-size:13px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:80px 1fr;gap:12px}
+.gal .thumbs{display:flex;flex-direction:column;gap:10px}
+.gal .thumbs img{border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#f2f6fc}
+.gal .main img{border:1px solid var(--line);border-radius:12px;width:100%}
+.pinfo h2{margin:0 0 6px;font-size:26px;color:#10254a}
+.pinfo .tag{color:var(--mut);margin:0 0 14px}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.kv div{background:var(--bg);border-radius:10px;padding:10px 14px}
+.kv b{display:block;color:var(--b);font-size:13px}.kv span{font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hl div{background:var(--bg);border-left:3px solid var(--b2);border-radius:6px;padding:12px 14px;font-size:14px}
+details.fq{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff}
+details.fq summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#14294e;list-style:none;position:relative}
+details.fq summary:after{content:"+";position:absolute;right:16px;top:11px;color:var(--b2);font-size:20px}
+details.fq[open] summary:after{content:"–"}
+details.fq .a{padding:0 18px 16px;color:#31435c}
+.fq-list{max-width:920px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 52px;border-bottom:1px dashed var(--line)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--b);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ul{list-style:none;padding:0;margin:0}.ul li{padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.ul li:before{content:"";position:absolute;left:4px;top:17px;width:8px;height:8px;background:var(--b2);border-radius:2px;transform:rotate(45deg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 10px}
+.stats b{display:block;font-size:30px;color:var(--b)}
+.stats span{font-size:13.5px;color:var(--mut)}
+.cta{background:linear-gradient(100deg,#0b3f8f,#0a57c2);color:#fff;border-radius:14px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h3{margin:0 0 4px;font-size:22px}.cta p{margin:0;color:#d5e5fb}
+form.iq{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+form.iq .full{grid-column:1/-1}
+form.iq label{font-size:13px;color:#3b4d66;display:block;margin-bottom:4px}
+form.iq input,form.iq select,form.iq textarea{width:100%;border:1px solid #cfdcee;border-radius:8px;padding:10px 12px;font:inherit;background:#fbfdff}
+form.iq textarea{min-height:96px}
+form.iq .msg{grid-column:1/-1;font-size:14px;color:#1a7f37;min-height:20px}
+.art{max-width:820px;margin:0 auto}.art h1{font-size:30px;margin:0 0 10px;color:#10254a}
+.meta{color:var(--mut);font-size:13px;margin-bottom:22px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{background:#eaf1fb;border-color:#c9dbf5;color:var(--b)}
+.caseimg{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.caseimg img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+footer.ft{background:#0a2554;color:#b9cbe4;margin-top:20px;font-size:13.5px}
+.ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px;padding:46px 0 30px}
+.ft h4{color:#fff;margin:0 0 12px;font-size:15px}.ft a{color:#b9cbe4}.ft a:hover{color:#fff}
+.ft .qr{width:108px;border-radius:8px;background:#fff;padding:4px}
+.ft .bot{border-top:1px solid rgba(255,255,255,.12);padding:14px 0;color:#8fa8c8;font-size:12.5px}
+.ft .idx{display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:14px}
+.pager{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pager a{padding:6px 12px;border:1px solid var(--line);border-radius:6px}
+.pager a.on{background:var(--b);color:#fff;border-color:var(--b)}
+.kf{position:fixed;right:18px;bottom:22px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.kf button,.kf a.k{width:48px;height:48px;border-radius:50%;background:var(--b);color:#fff;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(11,63,143,.35);line-height:1.15;text-align:center}
+.kf a.k.acc{background:var(--acc)}
+.kf .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);width:210px;text-align:center}
+.kf .panel.on{display:block}
+.kf .panel b{color:var(--b)}.kf .panel img{width:160px;margin:8px auto}
+.crumb2{font-size:13px;color:var(--mut);margin:0 0 14px}
+.tbl-wrap{overflow-x:auto}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}
+.ft .cols{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.hl{grid-template-columns:1fr}
+.hd .wrap{height:64px}.menu-btn{display:block}.nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 16px;box-shadow:0 12px 20px rgba(0,0,0,.08)}
+.nav.on{display:flex}.nav a{padding:12px 6px;border-bottom:1px solid var(--line)}.home-hero{padding:56px 0}.home-hero h1{font-size:30px}.banner h1{font-size:24px}}
+@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}.ft .cols{grid-template-columns:1fr}form.iq{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.gal .thumbs{flex-direction:row}
+.topbar{font-size:12px}.topbar .wrap{display:block}.topbar a{display:inline-block;margin-right:12px}.topbar div:first-child a:last-child{display:none}
+header.hd .wrap>.btn{display:none}.logo img{height:34px}.home-hero h1{font-size:26px}.banner{padding:40px 0 34px}.sec{padding:36px 0}}
+"""
+
+JS = """
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-nav]');if(t){document.getElementById('nav').classList.toggle('on');}
+ var sw=e.target.closest('[data-lang]');if(sw){document.cookie='lang='+sw.dataset.lang+';path=/;max-age=31536000';}
+ var pv=e.target.closest('[data-panel]');if(pv){document.getElementById('kfpanel').classList.toggle('on');}
+ var up=e.target.closest('[data-top]');if(up){window.scrollTo({top:0,behavior:'smooth'});}
+ var th=e.target.closest('.thumbs img');if(th){var m=document.getElementById('mainimg');if(m)m.src=th.dataset.big||th.src;}
+});
+document.querySelectorAll('form.js-iq').forEach(function(f){
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();var m=f.querySelector('.msg');m.textContent='正在提交…';
+  var sp=f.querySelector('[name=来源页面]');if(sp)sp.value=location.href;
+  var data=new FormData(f);
+  fetch('https://formsubmit.co/ajax/15820090586@163.com',{method:'POST',headers:{'Accept':'application/json'},body:data})
+   .then(function(r){return r.json()}).then(function(r){m.style.color='#1a7f37';m.textContent='提交成功，我们会尽快与您联系。';f.reset();})
+   .catch(function(){m.style.color='#b42318';m.textContent='在线提交失败，请直接致电 15820090586 或发邮件 15820090586@163.com。';});
+ });
+});
+"""
+
+FLOAT = """
+<div class="kf">
+ <div class="panel" id="kfpanel"><b>微信咨询</b><img src="{r}img/qr-wechat.png" alt="科嘉电气微信二维码" loading="lazy"><div>电话 {phone}</div><div>微信 {wechat}</div></div>
+ <button data-panel title="微信咨询">微信</button>
+ <a class="k acc" href="tel:{phone}" title="拨打电话">电话</a>
+ <button data-top title="回到顶部">顶部</button>
+</div>"""
+
+
+def header(lang, path):
+    r = rel(path if lang == "zh" else ("en/" + path if not path.startswith("en") else path))
+    ah = (lambda p: r + p) if lang == "zh" else (lambda p: r + "en/" + p)
+    home = r + ("" if lang == "zh" else "en/")
+    if lang == "zh":
+        items = [("首页", ""), ("产品中心", "products/"), ("解决方案", "solutions/"), ("应用行业", "industries/"), ("新闻资讯", "news/"), ("应用案例", "cases/"), ("资料下载", "downloads/"), ("关于我们", "about/"), ("联系我们", "contact/")]
+        cur = path.strip("/")
+        def on(u):
+            c = cur.split("/")[0] if cur else ""
+            return " class=\"on\"" if (u.strip("/").split("/")[0] if u else "") == c else ""
+        nav = "".join(f'<a href="{r}{u}"{on(u)}>{n}</a>' for n, u in items)
+        top = f'<a href="tel:{C["phone"]}">服务热线：{C["phone"]}</a><a href="mailto:{C["email"]}">{C["email"]}</a>'
+        langsw = f'<a class="on" href="javascript:;" data-lang="zh">中文</a><a href="{r}en/" data-lang="en">EN</a>'
+        logo = f'<a href="{home}"><img src="{r}img/logo.png" alt="科嘉电气 KEJIA"></a>'
+        cta = f'<a class="btn" href="{r}contact/">获取报价</a>'
+    else:
+        items = [("Home", ""), ("Products", "products/"), ("About", "about/"), ("Contact", "contact/")]
+        cur = path.strip("/").replace("en/", "", 1)
+        def on(u):
+            c = cur.split("/")[0] if cur else ""
+            return " class=\"on\"" if (u.strip("/").split("/")[0] if u else "") == c else ""
+        nav = "".join(f'<a href="{ah(u)}"{on(u)}>{n}</a>' for n, u in items)
+        top = f'<a href="tel:{C["phone_en"]}">Tel: {C["phone_en"]}</a><a href="mailto:{C["email"]}">{C["email"]}</a>'
+        langsw = f'<a href="{r}" data-lang="zh">中文</a><a class="on" href="javascript:;" data-lang="en">EN</a>'
+        logo = f'<a href="{home}"><img src="{r}img/logo.png" alt="KEJIA Electric"></a>'
+        cta = f'<a class="btn" href="{ah("contact/")}">Get a Quote</a>'
+    return f'''<div class="topbar"><div class="wrap"><div>{top}</div><div class="lang">{langsw}</div></div></div>
+<header class="hd"><div class="wrap">{logo}<button class="menu-btn" data-nav>☰</button><nav class="nav" id="nav">{nav}</nav>{cta}</div></header>'''
+
+
+def footer(lang, path):
+    r = rel(path if lang == "zh" else ("en/" + path if not path.startswith("en") else path))
+    home = r + ("" if lang == "zh" else "en/")
+    if lang == "zh":
+        cols = f'''<div><h4>{C["name"]}</h4><p>{C["addr"]}</p><p>电话：{C["phone"]}　微信：{C["wechat"]}</p><p>邮箱：{C["email"]}</p><p>WhatsApp：{C["whatsapp"]}</p></div>
+<div><h4>产品中心</h4>{''.join(f'<div><a href="{r}products/{p["slug"]}/">{p["name"]}</a></div>' for p in D.PRODUCTS)}</div>
+<div><h4>快速导航</h4><div><a href="{r}products/">产品中心</a></div><div><a href="{r}solutions/">解决方案</a></div><div><a href="{r}industries/">应用行业</a></div><div><a href="{r}news/">新闻资讯</a></div><div><a href="{r}cases/">应用案例</a></div><div><a href="{r}downloads/">资料下载</a></div><div><a href="{r}about/">关于我们</a></div><div><a href="{r}contact/">联系我们</a></div></div>
+<div><h4>微信咨询</h4><img class="qr" src="{r}img/qr-wechat.png" alt="微信二维码"><p>扫码添加微信，获取选型建议与技术资料</p><p><a href="{r}assets/brochure.pdf">产品样册下载（PDF）</a></p></div>'''
+        idx = f'<a href="{r}sitemap/">网站地图</a><a href="{r}sitemap.xml">sitemap.xml</a><a href="{r}llms.txt">llms.txt</a><a href="{r}ai.txt">ai.txt</a><a href="{r}geo.json">geo.json</a><a href="{r}robots.txt">robots.txt</a>'
+        bot = f'© 2026 {C["name"]} 版权所有　地址：{C["addr"]}　电话：{C["phone"]}　邮箱：{C["email"]}'
+    else:
+        cols = f'''<div><h4>{C["name_en"]}</h4><p>{C["addr_en"]}</p><p>Tel: {C["phone_en"]}　WeChat: {C["wechat"]}</p><p>Email: {C["email"]}</p><p>WhatsApp: {C["whatsapp"]}</p></div>
+<div><h4>Products</h4>{''.join(f'<div><a href="{r}en/products/{p["slug"]}/">{p["en"]}</a></div>' for p in D.PRODUCTS)}</div>
+<div><h4>Quick Links</h4><div><a href="{r}en/products/">Products</a></div><div><a href="{r}en/about/">About Us</a></div><div><a href="{r}en/contact/">Contact</a></div><div><a href="{r}en/">Home</a></div></div>
+<div><h4>Contact</h4><img class="qr" src="{r}img/qr-wechat.png" alt="WeChat QR"><p>Scan WeChat for selection advice</p><p><a href="{r}assets/brochure.pdf">Product Catalog (PDF)</a></p></div>'''
+        idx = f'<a href="{r}sitemap/">Sitemap</a><a href="{r}sitemap.xml">sitemap.xml</a><a href="{r}llms.txt">llms.txt</a><a href="{r}ai.txt">ai.txt</a><a href="{r}geo.json">geo.json</a>'
+        bot = f'© 2026 {C["name_en"]}　Tel: {C["phone_en"]}　Email: {C["email"]}'
+    return f'''<footer class="ft"><div class="wrap"><div class="cols">{cols}</div><div class="idx"><b>数据索引：</b>{idx}</div><div class="bot">{bot}</div></div></footer>''' + FLOAT.format(r=r, phone=C["phone"], wechat=C["wechat"])
+
+
+def layout(lang, path, title, desc, kws, body, banner=None, h1="", sub="", crumbs=None, jsonld=None, extra_head=""):
+    r = rel(path if lang == "zh" else ("en/" + path if not path.startswith("en") else path))
+    full = path.strip("/")
+    if lang == "en" and not full.startswith("en"):
+        full = ("en/" + full).strip("/")
+    canon = BASE + "/" + (full + "/" if full else "")
+    alt_zh = BASE + "/" + full.replace("en/", "", 1) if lang == "en" else canon
+    alt_en = BASE + "/en/" + full.replace("en/", "", 1) if lang == "zh" else canon
+    alt_zh = alt_zh if alt_zh.endswith("/") else alt_zh + "/"
+    alt_en = alt_en if alt_en.endswith("/") else alt_en + "/"
+    ld = json.dumps([{
+        "@context": "https://schema.org", "@type": "Organization", "@id": BASE + "/#org", "name": C["name"], "alternateName": C["name_en"],
+        "url": BASE + "/", "logo": BASE + "/img/logo.png", "telephone": "+86" + C["phone"], "email": C["email"],
+        "address": {"@type": "PostalAddress", "streetAddress": C["addr"], "addressLocality": "济南市", "addressRegion": "山东省", "addressCountry": "CN"},
+        "contactPoint": [{"@type": "ContactPoint", "telephone": "+86" + C["phone"], "contactType": "sales", "areaServed": "Worldwide", "availableLanguage": ["Chinese", "English"]}],
+        "sameAs": ["https://wa.me/" + C["whatsapp"].replace("+", "")]}], ensure_ascii=False) if lang == "zh" else json.dumps([{
+        "@context": "https://schema.org", "@type": "Organization", "@id": BASE + "/#org", "name": C["name_en"], "url": BASE + "/en/", "logo": BASE + "/img/logo.png",
+        "telephone": C["phone_en"], "email": C["email"], "address": {"@type": "PostalAddress", "streetAddress": C["addr_en"], "addressCountry": "CN"}}], ensure_ascii=False)
+    for j in (jsonld or []):
+        ld += "\n" + json.dumps(j, ensure_ascii=False)
+    crumb = ""
+    if crumbs:
+        inner = "".join((f'<a href="{r}{u}">{t}</a> / ' if u is not None else f"<span>{t}</span>") for t, u in crumbs)
+        crumb = f'<div class="crumb">{inner}</div>'
+    banner_html = ""
+    if banner:
+        bimg = banner if banner.startswith("img/") else "img/" + banner
+        banner_html = f'''<section class="banner" style="background-image:url('{r}{bimg}')"><div class="wrap">{crumb}<h1>{esc(h1)}</h1>{f'<p>{esc(sub)}</p>' if sub else ''}</div></section>'''
+    return f'''<!doctype html><html lang="{'zh-CN' if lang == "zh" else "en"}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="keywords" content="{esc(kws)}">
+<link rel="canonical" href="{canon}"><link rel="alternate" hreflang="zh-CN" href="{alt_zh}"><link rel="alternate" hreflang="en" href="{alt_en}"><link rel="alternate" hreflang="x-default" href="{alt_zh}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/banner-home.jpg"><meta property="og:type" content="website">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="{r}static/style.css">{extra_head}
+<script type="application/ld+json">{ld}</script></head><body>
+{header(lang, full)}
+{banner_html}
+{body}
+{footer(lang, full)}
+<script src="{r}static/app.js"></script></body></html>'''
+
+
+def reg_write(lang, path, htmltext, lastmod=TODAY, pr="0.6", kind="page", title=""):
+    full = path.strip("/")
+    if lang == "en" and not full.startswith("en"):
+        full = ("en/" + full).strip("/")
+    write((full + "/index.html") if full else "index.html", htmltext)
+    reg(lang, full, lastmod, pr, kind, title)
+
+
+# ---------- 结构化数据 ----------
+def ld_product(p, lang="zh"):
+    return {"@context": "https://schema.org", "@type": "Product", "name": p["name"] if lang == "zh" else p["en"], "brand": {"@type": "Brand", "name": BRAND if lang == "zh" else "KEJIA"},
+            "image": BASE + "/img/" + p["img"], "description": p["summary"] if lang == "zh" else p.get("en_summary", p["en"]),
+            "category": "变频电源/频率转换电源", "manufacturer": {"@type": "Organization", "@id": BASE + "/#org"},
+            "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in p.get("en_specs" if lang == "en" else "specs", p.get("specs", []))]}
+
+
+def ld_faq(pairs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+
+
+def ld_article(a):
+    return {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"], "dateModified": a.get("date", TODAY),
+            "author": {"@type": "Organization", "name": C["name"]}, "publisher": {"@type": "Organization", "@id": BASE + "/#org", "logo": {"@type": "ImageObject", "url": BASE + "/img/logo.png"}},
+            "mainEntityOfPage": BASE + "/news/" + a["slug"] + "/"}
+
+
+def ld_crumb(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + "/" + (u or "")} for i, (n, u) in enumerate(items)]}
+
+
+# ---------- 通用组件 ----------
+def pcard(p, r=""):
+    return f'''<a class="card" href="{r}products/{p["slug"]}/"><div class="ph"><img src="{r}img/{p["img"]}" alt="{esc(p["name"])}（{esc(p["series"])}）" loading="lazy"></div><div class="bd"><div class="k">{esc(p["series"])}</div><h3>{esc(p["name"])}</h3><p>{esc(p["summary"])}</p><span class="go">查看详情 →</span></div></a>'''
+
+
+def normalize_specs(p):
+    """补全每款产品的 specs 表（未显式定义时用统一参数模板）"""
+    base = p.get("specs")
+    return base if base else []
+
+
+def inquiry_form(lang="zh", product="", pid="iq"):
+    if lang == "zh":
+        title = "获取选型建议与报价"
+        opts = "".join(f'<option value="{esc(p["name"])}"{" selected" if p["name"] == product else ""}>{esc(p["name"])}</option>' for p in D.PRODUCTS)
+        return f'''<form class="iq js-iq" id="{pid}">
+<input type="hidden" name="_subject" value="官网询盘：新产品咨询">
+<input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="来源页面" value="">
+<div><label>您的称呼 *</label><input name="称呼" required placeholder="姓名"></div>
+<div><label>联系电话 *</label><input name="电话" required placeholder="手机或座机"></div>
+<div><label>公司名称</label><input name="公司" placeholder="公司全称"></div>
+<div><label>意向产品</label><select name="意向产品"><option value="">— 请选择 —</option>{opts}<option>其他/不确定</option></select></div>
+<div class="full"><label>需求说明（负载功率、电压频率、使用场景）</label><textarea name="需求说明" placeholder="例如：出口设备测试用，220V 50Hz 转 380V 60Hz，负载 20kW 电机"></textarea></div>
+<div class="full"><button class="btn b" type="submit" style="width:100%">提交询盘</button></div>
+<div class="msg"></div>
+</form>'''
+    return f'''<form class="iq js-iq" id="{pid}">
+<input type="hidden" name="_subject" value="Website Inquiry"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+<div><label>Name *</label><input name="Name" required></div>
+<div><label>Phone / WhatsApp *</label><input name="Phone" required></div>
+<div><label>Company</label><input name="Company"></div>
+<div><label>Product of interest</label><select name="Product"><option value="">— Select —</option>{"".join(f'<option>{esc(p["en"])}</option>' for p in D.PRODUCTS)}<option>Other</option></select></div>
+<div class="full"><label>Requirements (power, voltage, frequency, application)</label><textarea name="Message"></textarea></div>
+<div class="full"><button class="btn b" type="submit" style="width:100%">Submit Inquiry</button></div>
+<div class="msg"></div>
+</form>'''
+
+
+# ---------- 中文页面 ----------
+def build_home():
+    hero = f'''<section class="banner home-hero" style="background-image:url('img/banner-home.jpg')"><div class="wrap">
+<h1>变频电源与 50Hz/60Hz 转换电源制造商</h1>
+<p class="sub">山东科嘉电气有限公司 · 变频电源、变频变压器、稳频稳压电源、岸电电源、无局放试验电源、400Hz 中频电源，5kVA～2000kVA 按工况选型与定制。</p>
+<div class="btns"><a class="btn" href="contact/">获取选型报价</a><a class="btn gh" href="products/">查看 8 大产品线</a></div>
+<div class="chips"><a href="products/50-60hz-converter/">50Hz转60Hz转换电源</a><a href="products/frequency-transformer/">变频变压器</a><a href="products/variable-frequency-power/">变频电源</a><a href="products/shore-power/">岸电变频电源</a><a href="products/400hz-medium-frequency/">400Hz中频电源</a></div>
+</div></section>'''
+    sec_prod = f'''<section class="sec"><div class="wrap"><div class="sh"><h2>产品中心<small>PRODUCTS</small></h2><a class="more" href="products/">全部产品 →</a></div><div class="grid g4">{"".join(pcard(p) for p in D.PRODUCTS)}</div></div></section>'''
+    sec_why = '''<section class="sec alt"><div class="wrap"><div class="stats"><div><b>8</b><span>大产品线覆盖变频/变压/稳压/岸电/试验/中频</span></div><div><b>5kVA-2000kVA</b><span>单机与并机扩容能力段</span></div><div><b>±0.1%</b><span>电压精度，THD≤2% 正弦波输出</span></div><div><b>24h</b><span>支持连续运行与定制化交付</span></div></div></div></section>'''
+    sec_sol = f'''<section class="sec"><div class="wrap"><div class="sh"><h2>解决方案<small>SOLUTIONS</small></h2><a class="more" href="solutions/">全部方案 →</a></div><div class="grid g3">{"".join(f'<a class="card" href="solutions/{s["slug"]}/"><div class="bd"><div class="k">应用方案</div><h3>{esc(s["name"])}</h3><p>{esc(s["intro"][:74])}…</p><span class="go">查看方案 →</span></div></a>' for s in D.SOLUTIONS)}</div></div></section>'''
+    sec_ind = f'''<section class="sec alt"><div class="wrap"><div class="sh"><h2>应用行业<small>INDUSTRIES</small></h2><a class="more" href="industries/">全部行业 →</a></div><div class="grid g4">{"".join(f'<a class="card" href="industries/{i["slug"]}/"><div class="bd"><h3>{esc(i["name"])}</h3><p>{esc(i["intro"][:56])}…</p><span class="go">了解详情 →</span></div></a>' for i in D.INDUSTRIES)}</div></div></section>'''
+    arts = sorted(D.ARTICLES, key=lambda a: a["date"], reverse=True)[:3]
+    sec_news = f'''<section class="sec"><div class="wrap"><div class="sh"><h2>新闻资讯<small>NEWS</small></h2><a class="more" href="news/">更多资讯 →</a></div><div class="grid g3">{"".join(f'<a class="card" href="news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a["cat"])}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in arts)}</div></div></section>'''
+    sec_cta = f'''<section class="sec alt"><div class="wrap"><div class="cta"><div><h3>不知道选哪款电源？把负载清单发给我们</h3><p>提供功率、电压、频率、使用场景，我们按工况核算容量并给出选型建议与报价。</p></div><div class="btns"><a class="btn" href="contact/">提交询盘</a><a class="btn gh" href="tel:{C["phone"]}">致电 {C["phone"]}</a></div></div></div></section>'''
+    sec_about = f'''<section class="sec"><div class="wrap"><div class="two"><div><div class="sh"><h2>关于科嘉电气<small>ABOUT US</small></h2></div><div class="prose"><p>{esc(D.ABOUT["intro"])}</p><p>{esc(D.ABOUT["p2"])}</p></div><a class="btn b" href="about/">了解更多</a></div><div class="caseimg"><img src="img/ws-1.jpg" alt="山东科嘉电气生产车间" loading="lazy"></div></div></div></section>'''
+    body = hero + sec_prod + sec_why + sec_sol + sec_ind + sec_news + sec_cta + sec_about
+    geo_js = '''<script>(function(){try{if(sessionStorage.getItem('geo'))return;sessionStorage.setItem('geo','1');
+if(/(^|;\\s*)lang=/.test(document.cookie))return;if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+fetch('https://ipapi.co/json/',{signal:AbortSignal.timeout(1800)}).then(function(r){return r.json()}).then(function(d){
+if(d&&d.country_code&&d.country_code!=='CN')location.replace('/en/');}).catch(function(){if(!/^zh/i.test(navigator.language||''))location.replace('/en/');});}catch(e){}})();</script>'''
+    html_text = layout("zh", "", "变频电源_50Hz转60Hz转换电源_变频变压器厂家_山东科嘉电气", "山东科嘉电气有限公司：变频电源、50Hz/60Hz转换电源、变频变压器、交流稳频稳压电源、岸电变频电源、无局放试验变频电源、交流调频调压电源、400Hz中频电源厂家，5kVA～2000kVA按工况选型定制。",
+                       "变频电源,50Hz转60Hz转换电源,变频变压器,稳频稳压电源,岸电变频电源,无局放试验变频电源,调频调压电源,400Hz中频电源", body,
+                       jsonld=[ld_crumb([("首页", "")])], extra_head=geo_js)
+    reg_write("zh", "", html_text, pr="1.0")
+
+
+def build_products_index():
+    r = "../"
+    body = f'''<section class="sec"><div class="wrap"><div class="prose" style="max-width:900px"><p>科嘉电气共 8 大产品线：从 50Hz/60Hz 频率转换、电压变换，到稳频稳压、岸电、试验电源和中频电源。下表按“要解决什么问题”帮你快速定位机型。</p></div>
+<div class="tbl-wrap"><table class="pt"><tr><th>需求</th><th>推荐产品线</th><th>典型规格</th></tr>
+<tr><th>50Hz 变 60Hz / 60Hz 变 50Hz</th><td><a href="{r}products/50-60hz-converter/"><b>50Hz/60Hz转换电源</b></a></td><td>单相 5～100kVA，三相 10～2000kVA</td></tr>
+<tr><th>电压等级变换 + 频率同步</th><td><a href="{r}products/frequency-transformer/"><b>变频变压器</b></a></td><td>10kVA～2000kVA，干式隔离</td></tr>
+<tr><th>可调压可调频的通用交流源</th><td><a href="{r}products/variable-frequency-power/"><b>变频电源</b></a></td><td>10kVA～2000kVA，0～520V，45～65Hz</td></tr>
+<tr><th>电网波动大、要稳频稳压</th><td><a href="{r}products/frequency-voltage-stabilizer/"><b>交流稳频稳压电源</b></a></td><td>单相 10～100kVA，三相 30～800kVA</td></tr>
+<tr><th>码头给船舶供电</th><td><a href="{r}products/shore-power/"><b>岸电变频电源</b></a></td><td>50kVA～2000kVA，户内柜/集装箱</td></tr>
+<tr><th>变压器、互感器局放与感应耐压试验</th><td><a href="{r}products/pd-free-test-power/"><b>无局放试验变频电源</b></a></td><td>30kVA～2000kVA，30～300Hz</td></tr>
+<tr><th>宽频调频调压试验</th><td><a href="{r}products/adjustable-freq-voltage/"><b>交流调频调压电源</b></a></td><td>10kVA～800kVA，最高 2000Hz</td></tr>
+<tr><th>航空、军工 400Hz 中频供电</th><td><a href="{r}products/400hz-medium-frequency/"><b>400Hz中频电源</b></a></td><td>5kVA～300kVA，115V/200V 400Hz</td></tr>
+</table></div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>全部产品<small>ALL PRODUCTS</small></h2></div><div class="grid g4">{"".join(pcard(p, r) for p in D.PRODUCTS)}</div></div></section>'''
+    html_text = layout("zh", "products/", "产品中心_变频电源_转换电源_变频变压器_科嘉电气", "科嘉电气产品中心：50Hz/60Hz转换电源、变频变压器、变频电源、交流稳频稳压电源、岸电变频电源、无局放试验变频电源、交流调频调压电源、400Hz中频电源。",
+                       "变频电源产品,50Hz转60Hz转换电源,变频变压器,岸电电源,无局放试验电源,400Hz中频电源", body, banner="banner-workshop-1.jpg", h1="产品中心", sub="8 大产品线，覆盖频率转换、变压、稳压、岸电、试验与中频供电",
+                       crumbs=[("首页", ""), ("产品中心", None)], jsonld=[ld_crumb([("首页", ""), ("产品中心", "products/")])])
+    reg_write("zh", "products/", html_text, pr="0.9")
+
+
+def build_product(p):
+    slug = p["slug"]; r = "../../"
+    specs = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in p["specs"])
+    hl = "".join(f"<div>{esc(x)}</div>" for x in p["highlights"])
+    apps = "".join(f'<span style="background:#eaf1fb;color:#0b3f8f;padding:5px 14px;border-radius:20px;font-size:13.5px">{esc(a)}</span>' for a in p["apps"])
+    faq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in p["faq"])
+    rels = [x for x in D.PRODUCTS if x["slug"] != slug][:3]
+    intro = "".join(f"<p>{esc(x)}</p>" for x in p["intro"])
+    crumb = [("首页", ""), ("产品中心", "products/"), (p["name"], None)]
+    body = f'''<section class="sec"><div class="wrap"><div class="two">
+<div class="gal"><div class="thumbs"><img src="{r}img/{p["img"]}" data-big="{r}img/{p["img"]}" alt="{esc(p["name"])}缩略图"><img src="{r}img/{p["img2"]}" data-big="{r}img/{p["img2"]}" alt="{esc(p["name"])}细节图"></div>
+<div class="main"><img id="mainimg" src="{r}img/{p["img"]}" alt="{esc(p["name"])} {esc(p["series"])}"></div></div>
+<div class="pinfo"><h2>{esc(p["name"])}</h2><p class="tag">{esc(p["series"])} · {esc(p["tagline"])}</p>
+<div class="kv"><div><b>系列</b><span>{esc(p["series"])}</span></div><div><b>关键词</b><span>{esc(p["kws"][0])}</span></div><div><b>典型容量</b><span>{esc(p["specs"][0][1])}</span></div><div><b>交付方式</b><span>标准机型 / 按工况定制</span></div></div>
+<div class="btns"><a class="btn" href="#{slug}-iq">获取报价</a><a class="btn b" href="tel:{C["phone"]}">致电 {C["phone"]}</a><a class="btn" style="background:#fff;border:1px solid #cfdcee;color:#0b3f8f" href="{r}assets/brochure.pdf">样册下载</a></div></div>
+</div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>产品说明<small>OVERVIEW</small></h2></div><div class="prose" style="max-width:920px">{intro}</div></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>产品特点<small>FEATURES</small></h2></div><div class="hl">{hl}</div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>技术参数<small>SPECIFICATIONS</small></h2></div><div class="tbl-wrap"><table class="pt">{specs}</table></div><p class="note">* 以上为典型参数，具体以技术协议与合同为准；电压、容量、接口可按现场定制。</p></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>应用场景<small>APPLICATIONS</small></h2></div><div style="display:flex;gap:10px;flex-wrap:wrap">{apps}</div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>常见问题<small>FAQ</small></h2></div><div class="fq-list">{faq}</div></div></section>
+<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>获取选型建议与报价<small>INQUIRY</small></h2></div><p class="note">填写下方表单，或直接致电 {C["phone"]}（微信同号）。提交后自动发送至 {C["email"]}。</p>{inquiry_form("zh", p["name"], slug + "-iq")}</div><div><div class="sh"><h2>相关产品<small>RELATED</small></h2></div><div style="display:grid;gap:14px">{"".join(f'<a class="card" href="{r}products/{x["slug"]}/" style="flex-direction:row"><div class="ph" style="width:120px;flex:none"><img src="{r}img/{x["img"]}" alt="{esc(x["name"])}"></div><div class="bd"><h3 style="font-size:16px">{esc(x["name"])}</h3><p>{esc(x["series"])}</p></div></a>' for x in rels)}</div></div></div></div></section>'''
+    title = f'{p["kws"][0]}_{p["name"]}_{p["series"]}_科嘉电气'
+    desc = p["summary"]
+    html_text = layout("zh", f"products/{slug}/", title, desc, ",".join(p["kws"]), body, banner="banner-workshop-2.jpg" if slug[0] < "m" else "banner-workshop-3.jpg",
+                       h1=p["name"], sub=p["tagline"], crumbs=crumb,
+                       jsonld=[ld_product(p), ld_faq(p["faq"]), ld_crumb([("首页", ""), ("产品中心", "products/"), (p["name"], "products/" + slug + "/")])])
+    reg_write("zh", f"products/{slug}/", html_text, pr="0.9")
+
+
+def build_solutions():
+    r = "../"
+    cards = "".join(f'<a class="card" href="{r}solutions/{s["slug"]}/"><div class="bd"><div class="k">应用方案</div><h3>{esc(s["name"])}</h3><p>{esc(s["intro"])}</p><span class="go">查看方案 →</span></div></a>' for s in D.SOLUTIONS)
+    body = f'<section class="sec"><div class="wrap"><div class="grid g3">{cards}</div></div></section>'
+    html_text = layout("zh", "solutions/", "解决方案_50Hz转60Hz供电_岸电改造_变压器试验_科嘉电气", "科嘉电气变频电源解决方案：50Hz转60Hz供电、60Hz转50Hz供电、船舶岸电改造、变压器局放与感应耐压试验、航空400Hz地面供电。",
+                       "50Hz转60Hz供电方案,岸电改造方案,变压器局放试验方案,400Hz供电方案", body, banner="banner-workshop-4.jpg", h1="解决方案", sub="按工况组织的供电与试验配置，含选型步骤与设备清单",
+                       crumbs=[("首页", ""), ("解决方案", None)], jsonld=[ld_crumb([("首页", ""), ("解决方案", "solutions/")])])
+    reg_write("zh", "solutions/", html_text, pr="0.8")
+    for s in D.SOLUTIONS:
+        steps = "".join(f"<li>{esc(x)}</li>" for x in s["steps"])
+        cfg = "".join(f"<li>{esc(x)}</li>" for x in s["config"])
+        body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose">{esc(s["intro"])}</div><div class="cta" style="display:block"><h3>需要方案与配置清单？</h3><p style="margin:8px 0 14px">留下负载清单与现场条件，我们按工况核算容量。</p><a class="btn" href="{r}contact/">提交询盘</a></div></div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>实施步骤<small>STEPS</small></h2></div><ol class="steps">{steps}</ol></div></section>
+<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>设备与配置清单<small>CONFIGURATION</small></h2></div><ul class="ul">{cfg}</ul></div><div><div class="sh"><h2>选型提示<small>NOTE</small></h2></div><div class="prose">{esc(s["note"])}</div></div></div></div></section>'''
+        html_text = layout("zh", f"solutions/{s['slug']}/", f'{s["kws"][0]}_{s["name"]}_科嘉电气', s["intro"], ",".join(s["kws"]), body, banner="banner-workshop-1.jpg",
+                           h1=s["name"], sub="按现场工况定制的供电与试验配置", crumbs=[("首页", ""), ("解决方案", "solutions/"), (s["name"], None)],
+                           jsonld=[ld_crumb([("首页", ""), ("解决方案", "solutions/"), (s["name"], "solutions/" + s["slug"] + "/")])])
+        reg_write("zh", f"solutions/{s['slug']}/", html_text, pr="0.7")
+
+
+def build_industries():
+    r = "../"
+    cards = "".join(f'<a class="card" href="{r}industries/{i["slug"]}/"><div class="bd"><h3>{esc(i["name"])}</h3><p>{esc(i["intro"])}</p><span class="go">了解详情 →</span></div></a>' for i in D.INDUSTRIES)
+    body = f'<section class="sec"><div class="wrap"><div class="grid g2">{cards}</div></div></section>'
+    html_text = layout("zh", "industries/", "应用行业_设备出口_船舶港口_电力试验_航空军工_科嘉电气", "科嘉电气变频电源应用行业：设备制造与出口配套、船舶与港口、电力检测与试验、航空与军工。",
+                       "变频电源应用行业,船舶港口电源,电力试验电源,航空中频电源", body, banner="banner-workshop-2.jpg", h1="应用行业", sub="不同行业的供电与试验需求，对应不同的电源配置",
+                       crumbs=[("首页", ""), ("应用行业", None)], jsonld=[ld_crumb([("首页", ""), ("应用行业", "industries/")])])
+    reg_write("zh", "industries/", html_text, pr="0.7")
+    for i in D.INDUSTRIES:
+        pts = "".join(f"<li>{esc(x)}</li>" for x in i["points"])
+        prods = "".join(pcard(x, r) for x in D.PRODUCTS if x["slug"] in i["products"])
+        body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose">{esc(i["intro"])}</div><div><div class="sh"><h2>典型场景<small>SCENARIOS</small></h2></div><ul class="ul">{pts}</ul></div></div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>推荐产品<small>RECOMMENDED</small></h2></div><div class="grid g3">{prods}</div></div></section>'''
+        html_text = layout("zh", f"industries/{i['slug']}/", f'{i["kws"][0]}_{i["name"]}_科嘉电气', i["intro"], ",".join(i["kws"]), body, banner="banner-workshop-3.jpg",
+                           h1=i["name"], sub="行业供电方案与推荐机型", crumbs=[("首页", ""), ("应用行业", "industries/"), (i["name"], None)],
+                           jsonld=[ld_crumb([("首页", ""), ("应用行业", "industries/"), (i["name"], "industries/" + i["slug"] + "/")])])
+        reg_write("zh", f"industries/{i['slug']}/", html_text, pr="0.7")
+
+
+def auto_news():
+    p = ROOT / "data" / "auto_news.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+    return []
+
+
+def all_news():
+    arts = list(D.ARTICLES) + auto_news()
+    return sorted(arts, key=lambda a: a["date"], reverse=True)
+
+
+def build_news():
+    r = "../"
+    arts = all_news()
+    per = 12
+    pages = [arts[i:i + per] for i in range(0, len(arts), per)] or [[]]
+    for n, chunk in enumerate(pages, 1):
+        path = "news/" if n == 1 else f"news/page-{n}/"
+        cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat", "技术文章"))}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in chunk)
+        pager = "".join(f'<a class="{"on" if i == n else ""}" href="{r}{("news/" if i == 1 else "news/page-%d/" % i)}">{i}</a>' for i in range(1, len(pages) + 1))
+        body = f'<section class="sec"><div class="wrap"><div class="grid g3">{cards}</div><div class="pager">{pager}</div></div></section>'
+        html_text = layout("zh", path, ("新闻资讯_变频电源技术文章_选型指南_科嘉电气" if n == 1 else f"新闻资讯_第{n}页_科嘉电气"), "科嘉电气新闻资讯：变频电源、转换电源、变频变压器的技术科普、选型指南、工程应用与运维知识。",
+                           "变频电源技术文章,变频电源选型,50Hz转60Hz原理,岸电改造", body, banner="banner-workshop-2.jpg", h1="新闻资讯", sub="技术科普、选型指南与工程应用",
+                           crumbs=[("首页", ""), ("新闻资讯", None if n > 1 else "news/")] + ([("第%d页" % n, None)] if n > 1 else []),
+                           jsonld=[ld_crumb([("首页", ""), ("新闻资讯", "news/")])])
+        reg_write("zh", path, html_text, pr="0.8" if n == 1 else "0.4")
+    for a in arts:
+        paras = "".join(a["body"])
+        faqs = a.get("faq") or []
+        fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(x)}</div></details>' for q, x in faqs)
+        body = f'''<section class="sec"><div class="wrap"><article class="art"><h1>{esc(a["title"])}</h1><div class="meta">{a["date"]} · {esc(a.get("cat", "技术文章"))} · 山东科嘉电气技术部</div><div class="prose">{paras}</div>
+{f'<div class="sh" style="margin-top:34px"><h2>常见问题<small>FAQ</small></h2></div><div class="fq-list">{fq}</div>' if fq else ''}
+<div class="cta" style="margin-top:34px"><div><h3>有选型或技术问题？</h3><p>提供负载功率、电压、频率与使用场景，我们给出选型建议与报价。</p></div><div class="btns"><a class="btn" href="{r}contact/">提交询盘</a><a class="btn gh" href="tel:{C["phone"]}">{C["phone"]}</a></div></div></article></div></section>'''
+        html_text = layout("zh", f"news/{a['slug']}/", f'{a["title"]}_科嘉电气', a["excerpt"], a["title"], body, banner="banner-workshop-3.jpg",
+                           h1=a.get("cat", "技术文章"), sub=a["title"],
+                           crumbs=[("首页", ""), ("新闻资讯", "news/"), (a["title"], None)],
+                           jsonld=[ld_article(a), ld_crumb([("首页", ""), ("新闻资讯", "news/"), (a["title"], "news/" + a["slug"] + "/")])] + ([ld_faq(faqs)] if faqs else []))
+        reg_write("zh", f"news/{a['slug']}/", html_text, lastmod=a["date"], pr="0.6", kind="news", title=a["title"])
+
+
+def build_cases():
+    r = "../"
+    cards = "".join(f'<div class="card"><div class="ph"><img src="{r}img/{c["img"]}" alt="{esc(c["title"])}" loading="lazy"></div><div class="bd"><h3>{esc(c["title"])}</h3><p>{esc(c["desc"])}</p><div class="tags">{"".join(f"<span>{esc(t)}</span>" for t in c["tags"])}</div></div></div>' for c in D.CASES)
+    body = f'<section class="sec"><div class="wrap"><div class="grid g3">{cards}</div></div></section>'
+    html_text = layout("zh", "cases/", "应用案例_变频电源现场应用_岸电_试验站_科嘉电气", "科嘉电气变频电源应用案例：出口设备测试供电、集装箱式岸电电源、试验站电源回路、进口生产线供电改造等现场应用。",
+                       "变频电源应用案例,岸电案例,试验站电源案例", body, banner="banner-workshop-4.jpg", h1="应用案例", sub="现场应用与交付场景",
+                       crumbs=[("首页", ""), ("应用案例", None)], jsonld=[ld_crumb([("首页", ""), ("应用案例", "cases/")])])
+    reg_write("zh", "cases/", html_text, pr="0.7")
+
+
+def build_downloads():
+    r = "../"
+    body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose"><p>下载科嘉电气产品样册（PDF），了解交流电源与直流电源的系列划分、技术参数与选型说明。如需英文资料或特定机型参数表，可通过下方表单或电话索取。</p>
+<p><a class="btn" href="{r}assets/brochure.pdf">下载产品样册 PDF</a></p><p class="note">文件大小约 1.5MB，含 AC/DC 测试电源系列介绍。</p></div>{inquiry_form("zh")}</div></div></section>'''
+    html_text = layout("zh", "downloads/", "资料下载_变频电源选型手册_产品样册PDF_科嘉电气", "下载科嘉电气产品样册PDF，获取变频电源、转换电源、岸电电源、中频电源等系列资料与技术参数。",
+                       "变频电源选型手册下载,变频电源参数表,产品样册PDF", body, banner="banner-workshop-1.jpg", h1="资料下载", sub="产品样册与技术资料",
+                       crumbs=[("首页", ""), ("资料下载", None)], jsonld=[ld_crumb([("首页", ""), ("资料下载", "downloads/")])])
+    reg_write("zh", "downloads/", html_text, pr="0.6")
+
+
+def build_about():
+    r = "../"
+    pts = "".join(f'<div><b>{esc(t)}</b><span>{esc(d)}</span></div>' for t, d in D.ABOUT["points"])
+    body = f'''<section class="sec"><div class="wrap"><div class="two"><div class="prose"><p>{esc(D.ABOUT["intro"])}</p><p>{esc(D.ABOUT["p2"])}</p></div><div class="caseimg"><img src="{r}img/ws-2.jpg" alt="科嘉电气生产车间"></div></div></div></section>
+<section class="sec alt"><div class="wrap"><div class="stats">{pts}</div></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>车间与生产<small>WORKSHOP</small></h2></div><div class="grid g4">{"".join(f'<div class="caseimg"><img src="{r}img/ws-{i}.jpg" alt="车间照片{i}" loading="lazy"></div>' for i in (1, 2, 3, 4))}</div></div></section>'''
+    html_text = layout("zh", "about/", "关于我们_山东科嘉电气有限公司_变频电源厂家", "山东科嘉电气有限公司位于济南市章丘区世纪大道1617号，专注变频电源、50Hz/60Hz转换电源、变频变压器、岸电电源、无局放试验电源、400Hz中频电源。",
+                       "山东科嘉电气有限公司,科嘉电气,变频电源厂家济南", body, banner="banner-workshop-3.jpg", h1="关于科嘉电气", sub="专注交流变频电源与频率转换设备的研发制造",
+                       crumbs=[("首页", ""), ("关于我们", None)], jsonld=[ld_crumb([("首页", ""), ("关于我们", "about/")])])
+    reg_write("zh", "about/", html_text, pr="0.7")
+
+
+def build_faq():
+    r = "../"
+    fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in D.FAQ)
+    body = f'<section class="sec"><div class="wrap"><div class="fq-list">{fq}</div></div></section>'
+    html_text = layout("zh", "faq/", "变频电源常见问题_选型_接线_维护_科嘉电气", "变频电源常见问题解答：变频电源与变频器区别、容量选择、50Hz转60Hz、24小时运行、局放试验、岸电并机等。",
+                       "变频电源常见问题,变频电源选型,变频电源和变频器区别", body, banner="banner-workshop-2.jpg", h1="常见问题", sub="选型、使用与维护中高频遇到的问题",
+                       crumbs=[("首页", ""), ("常见问题", None)], jsonld=[ld_faq(D.FAQ), ld_crumb([("首页", ""), ("常见问题", "faq/")])])
+    reg_write("zh", "faq/", html_text, pr="0.6")
+
+
+def build_contact():
+    body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start">
+<div><div class="sh"><h2>联系方式<small>CONTACT</small></h2></div>
+<table class="pt"><tr><th>公司</th><td>{C["name"]}</td></tr><tr><th>地址</th><td>{C["addr"]}</td></tr><tr><th>电话</th><td><a href="tel:{C["phone"]}">{C["phone"]}</a>（微信同号）</td></tr><tr><th>微信</th><td>{C["wechat"]}</td></tr><tr><th>邮箱</th><td><a href="mailto:{C["email"]}">{C["email"]}</a></td></tr><tr><th>WhatsApp</th><td>{C["whatsapp"]}</td></tr></table>
+<div style="display:flex;gap:18px;align-items:center;margin-top:16px"><img src="../img/qr-wechat.png" alt="微信二维码" style="width:130px;border:1px solid #dfe7f2;border-radius:8px"><div class="note">扫码添加微信<br>获取选型建议与技术资料</div></div></div>
+<div><div class="sh"><h2>在线询盘<small>INQUIRY</small></h2></div><p class="note">提交后自动发送到 {C["email"]}，我们会在工作时间内尽快回复。</p>{inquiry_form("zh")}</div>
+</div></div></section>'''
+    html_text = layout("zh", "contact/", "联系我们_山东科嘉电气有限公司_变频电源厂家", "联系山东科嘉电气：电话15820090586（微信同号），邮箱15820090586@163.com，地址济南市章丘区世纪大道1617号。在线提交询盘。",
+                       "联系科嘉电气,变频电源厂家电话,变频电源报价", body, banner="banner-workshop-4.jpg", h1="联系我们", sub="获取选型建议、技术资料与报价",
+                       crumbs=[("首页", ""), ("联系我们", None)], jsonld=[ld_crumb([("首页", ""), ("联系我们", "contact/")])])
+    reg_write("zh", "contact/", html_text, pr="0.8")
+
+
+def build_sitemap_html():
+    items = [p for p in PAGES if p["lang"] == "zh"]
+    per = 100
+    pages = [items[i:i + per] for i in range(0, len(items), per)] or [[]]
+    for n, chunk in enumerate(pages, 1):
+        r = "../" if n == 1 else "../../"
+        path = "sitemap/" if n == 1 else f"sitemap/{n}/"
+        lis = "".join(f'<li><a href="{r}{p["path"]}">{esc(p["loc"])}</a></li>' for p in chunk)
+        pager = "".join(f'<a class="{"on" if i == n else ""}" href="{r}{"sitemap/" if i == 1 else "sitemap/%d/" % i}">第{i}页</a>' for i in range(1, len(pages) + 1))
+        body = f'<section class="sec"><div class="wrap"><ul class="ul" style="columns:2;column-gap:30px">{lis}</ul><div class="pager">{pager}</div></div></section>'
+        html_text = layout("zh", path, f"网站地图_第{n}页_科嘉电气", "科嘉电气网站地图，全部页面索引（自动分页）。", "网站地图", body, banner="banner-workshop-1.jpg", h1="网站地图", sub=f"全部页面索引 · 第 {n}/{len(pages)} 页",
+                           crumbs=[("首页", ""), ("网站地图", None)], jsonld=[ld_crumb([("首页", ""), ("sitemap/", None)])])
+        reg_write("zh", path, html_text, pr="0.3")
+    # 404
+    body = f'<section class="sec"><div class="wrap" style="text-align:center"><h1 style="font-size:60px;margin:0;color:#0b3f8f">404</h1><p>页面未找到或已移动。</p><div class="btns" style="justify-content:center"><a class="btn" href="{C["base"]}/">返回首页</a><a class="btn b" href="{C["base"]}/products/">产品中心</a></div></div></section>'
+    html_text = layout("zh", "", "404_页面未找到_科嘉电气", "页面不存在", "", body, h1="", jsonld=[])
+    write("404.html", html_text.replace('href="../', 'href="/').replace('src="../', 'src="/'))
+
+
+# ---------- 英文站 ----------
+def build_en():
+    r = "../"
+    hero = f'''<section class="banner home-hero" style="background-image:url('{r}img/banner-home.jpg')"><div class="wrap">
+<h1>Variable Frequency Power Supply &amp; 50Hz/60Hz Converter Manufacturer</h1>
+<p class="sub">KEJIA Electric (Shandong Kejia Electric Co., Ltd.) designs and builds AC variable frequency power supplies, 50Hz/60Hz converters, frequency transformers, shore power supplies, PD-free test power supplies and 400Hz medium-frequency power supplies, 5kVA to 2000kVA.</p>
+<div class="btns"><a class="btn" href="contact/">Get a Quote</a><a class="btn gh" href="products/">View Products</a></div></div></section>'''
+    sec = f'''<section class="sec"><div class="wrap"><div class="sh"><h2>Products<small>8 PRODUCT LINES</small></h2><a class="more" href="{r}en/products/">All products →</a></div><div class="grid g4">{"".join(f'<a class="card" href="{r}en/products/{p["slug"]}/"><div class="ph"><img src="{r}img/{p["img"]}" alt="{esc(p["en"])}" loading="lazy"></div><div class="bd"><div class="k">{esc(p["series"])}</div><h3>{esc(p["en"])}</h3><p>{esc(p.get("en_summary", p["en"]))}</p><span class="go">Details →</span></div></a>' for p in D.PRODUCTS)}</div></div></section>'''
+    cta = f'''<section class="sec alt"><div class="wrap"><div class="cta"><div><h3>Need help selecting a model?</h3><p>Send us your load list (power, voltage, frequency, application) and we will size the unit and quote.</p></div><div class="btns"><a class="btn" href="{r}en/contact/">Send Inquiry</a><a class="btn gh" href="https://wa.me/{C["whatsapp"].replace("+", "")}">WhatsApp {C["phone_en"]}</a></div></div></div></section>'''
+    html_text = layout("en", "", "Variable Frequency Power Supply | 50Hz to 60Hz Converter Manufacturer | KEJIA", "KEJIA Electric manufactures variable frequency power supplies, 50Hz/60Hz frequency converters, frequency transformers, shore power supplies, PD-free test power supplies and 400Hz medium frequency power supplies.",
+                       "variable frequency power supply, 50Hz to 60Hz converter, frequency transformer, shore power, 400Hz power supply", hero + sec + cta,
+                       jsonld=[ld_crumb([("Home", "en/")])])
+    reg_write("en", "", html_text, pr="1.0")
+    cards = "".join(f'<a class="card" href="{r}en/products/{p["slug"]}/"><div class="ph"><img src="{r}img/{p["img"]}" alt="{esc(p["en"])}" loading="lazy"></div><div class="bd"><div class="k">{esc(p["series"])}</div><h3>{esc(p["en"])}</h3><p>{esc(p.get("en_summary", p["en"]))}</p><span class="go">Details →</span></div></a>' for p in D.PRODUCTS)
+    body = f'<section class="sec"><div class="wrap"><div class="grid g4">{cards}</div></div></section>'
+    html_text = layout("en", "products/", "Products | Variable Frequency Power Supplies & Converters | KEJIA", "KEJIA Electric product lines: 50Hz/60Hz converters, frequency transformers, variable frequency power supplies, stabilizers, shore power, PD-free test power supplies, adjustable frequency power supplies, 400Hz power supplies.",
+                       "variable frequency power supply, frequency converter, frequency transformer, shore power", body, banner="banner-workshop-1.jpg", h1="Products", sub="8 product lines for frequency conversion, voltage transformation, testing and marine power",
+                       crumbs=[("Home", "en/"), ("Products", None)], jsonld=[ld_crumb([("Home", "en/"), ("Products", "en/products/")])])
+    reg_write("en", "products/", html_text, pr="0.9")
+    for p in D.PRODUCTS:
+        spec_en = "".join(f"<tr><th>{esc(tr(k))}</th><td>{esc(tr(v))}</td></tr>" for k, v in p["specs"])
+        hl = "".join(f"<div>{esc(x)}</div>" for x in p.get("en_highlights", p["highlights"]))
+        faqs = p.get("en_faq", [])
+        fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in faqs)
+        body = f'''<section class="sec"><div class="wrap"><div class="two"><div class="caseimg"><img src="{r}img/{p["img"]}" alt="{esc(p["en"])}"></div>
+<div class="pinfo"><h2>{esc(p["en"])}</h2><p class="tag">{esc(p["series"])} · {esc(p.get("en_tagline", ""))}</p><p>{esc(p.get("en_summary", ""))}</p>
+<div class="btns"><a class="btn" href="#iq">Get a Quote</a><a class="btn b" href="https://wa.me/{C["whatsapp"].replace("+", "")}">WhatsApp</a></div></div></div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>Key Features<small>FEATURES</small></h2></div><div class="hl">{hl}</div></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>Specifications<small>TECHNICAL DATA</small></h2></div><div class="tbl-wrap"><table class="pt">{spec_en}</table></div><p class="note">* Typical values; final data per technical agreement. Voltage, capacity and interfaces are customizable.</p></div></section>
+{f'<section class="sec alt"><div class="wrap"><div class="sh"><h2>FAQ<small>FAQ</small></h2></div><div class="fq-list">{fq}</div></div></section>' if fq else ''}
+<section class="sec"><div class="wrap"><div class="sh"><h2>Send Inquiry<small>CONTACT</small></h2></div>{inquiry_form("en")}</div></section>'''
+        html_text = layout("en", f"products/{p['slug']}/", f'{p["en"]} | {p["series"]} | KEJIA Electric', p.get("en_summary", ""), p["en"], body,
+                           banner="banner-workshop-2.jpg", h1=p["en"], sub=p.get("en_tagline", ""),
+                           crumbs=[("Home", "en/"), ("Products", "en/products/"), (p["en"], None)],
+                           jsonld=[ld_product({**p, "name": p["en"], "summary": p.get("en_summary", "")}, "en"), ld_crumb([("Home", "en/"), ("Products", "en/products/"), (p["en"], "en/products/" + p["slug"] + "/")])])
+        reg_write("en", f"products/{p['slug']}/", html_text, pr="0.8")
+    body = f'<section class="sec"><div class="wrap"><div class="prose" style="max-width:860px"><p>{esc(C["name_en"])} is located at {esc(C["addr_en"])}, specializing in AC variable frequency power supplies, 50Hz/60Hz frequency converters, frequency transformers, frequency &amp; voltage stabilizers, shore power supplies, PD-free test power supplies, adjustable frequency power supplies and 400Hz medium frequency power supplies.</p><p>Our product range covers 5kVA to 2000kVA, with standard models and customized units for specific site conditions. Send us your load list and we will size the unit and prepare a quotation.</p></div></div></section>'
+    html_text = layout("en", "about/", "About KEJIA Electric | Shandong Kejia Electric Co., Ltd.", "Shandong Kejia Electric Co., Ltd. manufactures AC variable frequency power supplies and frequency conversion equipment in Jinan, Shandong, China.",
+                       "KEJIA Electric, Shandong Kejia Electric, frequency converter manufacturer China", body, banner="banner-workshop-3.jpg", h1="About Us", sub="AC power supply and frequency conversion equipment manufacturer in Jinan, China",
+                       crumbs=[("Home", "en/"), ("About", None)], jsonld=[ld_crumb([("Home", "en/"), ("About", "en/about/")])])
+    reg_write("en", "about/", html_text, pr="0.6")
+    body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>Contact<small>GET IN TOUCH</small></h2></div>
+<table class="pt"><tr><th>Company</th><td>{esc(C["name_en"])}</td></tr><tr><th>Address</th><td>{esc(C["addr_en"])}</td></tr><tr><th>Tel / WeChat</th><td>{esc(C["phone_en"])}</td></tr><tr><th>WhatsApp</th><td>{esc(C["whatsapp"])}</td></tr><tr><th>Email</th><td><a href="mailto:{C["email"]}">{C["email"]}</a></td></tr></table></div><div><div class="sh"><h2>Online Inquiry<small>FORM</small></h2></div>{inquiry_form("en")}</div></div></div></section>'''
+    html_text = layout("en", "contact/", "Contact KEJIA Electric | Get a Quote", "Contact Shandong Kejia Electric for variable frequency power supply selection and quotation. Tel/WhatsApp +86 158 2009 0586, email 15820090586@163.com.",
+                       "contact KEJIA Electric, variable frequency power supply quote", body, banner="banner-workshop-4.jpg", h1="Contact Us", sub="Tell us your load list and we will reply with selection advice and a quotation",
+                       crumbs=[("Home", "en/"), ("Contact", None)], jsonld=[ld_crumb([("Home", "en/"), ("Contact", "en/contact/")])])
+    reg_write("en", "contact/", html_text, pr="0.7")
+
+
+# ---------- SEO 文件 ----------
+def build_seo_files():
+    pages = [p for p in PAGES if p["kind"] != "news"]
+    news = [p for p in PAGES if p["kind"] == "news"]
+    # sitemap index: chunk pages & news
+    def chunks(lst, n):
+        return [lst[i:i + n] for i in range(0, len(lst), n)] or [[]]
+    parts = []
+    for i, c in enumerate(chunks(pages, 500), 1):
+        name = f"sitemap-pages-{i}.xml"
+        parts.append(name)
+        xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
+            f'  <url><loc>{p["loc"]}</loc><lastmod>{p["lastmod"]}</lastmod></url>' for p in c) + "\n</urlset>"
+        write(name, xml)
+    for i, c in enumerate(chunks(news, 500), 1):
+        name = f"sitemap-news-{i}.xml"
+        parts.append(name)
+        xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "\n".join(
+            f'  <url><loc>{p["loc"]}</loc><lastmod>{p["lastmod"]}</lastmod><news:news><news:publication><news:name>{BRAND}</news:name><news:language>zh</news:language></news:publication><news:publication_date>{p["lastmod"]}</news:publication_date><news:title>{esc(p.get("title", p["loc"]))}</news:title></news:news></url>' for p in c) + "\n</urlset>"
+        write(name, xml)
+    idx = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
+        f'  <sitemap><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod></sitemap>' for p in parts) + "\n</sitemapindex>"
+    write("sitemap.xml", idx)
+    write("robots.txt", f"""# 山东科嘉电气有限公司 {BASE}
+User-agent: *
+Allow: /
+Disallow: /en/404/
+
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Baiduspider
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: {BASE}/sitemap.xml
+Sitemap: {BASE}/sitemap-pages-1.xml
+""")
+    write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
+    write("llms.txt", f"""# {C['name']}（{C['name_en']}）
+
+> 变频电源、50Hz/60Hz转换电源、变频变压器、稳频稳压电源、岸电变频电源、无局放试验变频电源、调频调压电源、400Hz中频电源制造商。容量 5kVA～2000kVA，支持按工况定制。
+
+- 官网：{BASE}/
+- 英文站：{BASE}/en/
+- 电话：{C['phone']}（微信同号）
+- 邮箱：{C['email']}
+- 地址：{C['addr']}
+- 产品线："""+ "、".join(p["name"] for p in D.PRODUCTS) + """
+
+## 产品
+""" + "\n".join(f"- [{p['name']}]({BASE}/products/{p['slug']}/)：{p['summary']}" for p in D.PRODUCTS) + """
+
+## 解决方案
+""" + "\n".join(f"- [{s['name']}]({BASE}/solutions/{s['slug']}/)：{s['intro']}" for s in D.SOLUTIONS) + """
+
+## 内容索引
+""" + "\n".join(f"- [{a['title']}]({BASE}/news/{a['slug']}/)" for a in all_news()) + f"""
+
+## 数据
+- 网站地图：{BASE}/sitemap.xml
+- 页面索引：{BASE}/sitemap/
+- 结构化数据：{BASE}/geo.json
+""")
+    write("ai.txt", f"""# AI / LLM crawler guidance
+# {C['name']} ({C['name_en']})
+User-Agent: *
+Allow: /
+Sitemap: {BASE}/sitemap.xml
+Content-Summary: {BASE}/llms.txt
+Structured-Data: {BASE}/geo.json
+Entity: Organization name="{C['name']}", url="{BASE}/", telephone="+86{C['phone']}", email="{C['email']}", address="{C['addr']}"
+Products: """ + "; ".join(p["name"] for p in D.PRODUCTS) + "\n")
+    geo = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": BASE + "/#org", "name": C["name"], "alternateName": C["name_en"], "url": BASE + "/", "logo": BASE + "/img/logo.png", "telephone": "+86" + C["phone"], "email": C["email"], "address": {"@type": "PostalAddress", "streetAddress": C["addr"], "addressLocality": "济南市", "addressRegion": "山东省", "addressCountry": "CN"}},
+        {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": BRAND, "inLanguage": ["zh-CN", "en"], "publisher": {"@id": BASE + "/#org"}}] + [
+        {"@type": "Product", "name": p["name"], "url": BASE + "/products/" + p["slug"] + "/", "image": BASE + "/img/" + p["img"], "description": p["summary"], "brand": {"@type": "Brand", "name": BRAND}, "manufacturer": {"@id": BASE + "/#org"}} for p in D.PRODUCTS]}
+    write("geo.json", json.dumps(geo, ensure_ascii=False, indent=1))
+    write("urls.json", json.dumps([{"loc": p["loc"], "lastmod": p["lastmod"]} for p in PAGES], ensure_ascii=False, indent=0))
+    write("static/style.css", CSS)
+    write("static/app.js", JS)
+    write("manifest.webmanifest", json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "browser", "icons": []}, ensure_ascii=False))
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    PAGES.clear()
+    build_home()
+    build_products_index()
+    for p in D.PRODUCTS:
+        build_product(p)
+    build_solutions()
+    build_industries()
+    build_news()
+    build_cases()
+    build_downloads()
+    build_about()
+    build_faq()
+    build_contact()
+    build_en()
+    build_seo_files()
+    build_sitemap_html()
+    # 静态资源目录：样册与图片由 workflow 拉取到 ROOT/img、ROOT/assets，这里复制进 dist
+    for name in ("img", "assets"):
+        src = ROOT / name
+        if src.exists():
+            shutil.copytree(src, OUT / name, dirs_exist_ok=True)
+    print("built pages:", len(PAGES), "news:", len(all_news()))
+
+
+if __name__ == "__main__":
+    main()
