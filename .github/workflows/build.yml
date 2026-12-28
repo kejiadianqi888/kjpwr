@@ -37,6 +37,9 @@ jobs:
       - name: Build static site
         run: python3 scripts/build.py
 
+      - name: SEO audit (non-blocking)
+        run: python3 scripts/seo_audit.py || true
+
       - name: Commit fetched assets back to repo
         run: |
           git config user.name "kjpwr-bot"

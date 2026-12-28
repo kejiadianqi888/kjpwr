@@ -18,14 +18,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate today's 10 articles
-        run: python3 scripts/daily_publish.py 10
+      - name: Generate keyword-driven articles (10 zh + 3 en)
+        run: python3 scripts/kw_publish.py 10 3
 
       - name: Commit and push (triggers build-and-deploy)
         run: |
           git config user.name "kjpwr-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/auto_news.json data/auto_state.json
+          git add data/auto_news.json data/auto_news_en.json data/kw_state.json data/kw_ledger.tsv
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
