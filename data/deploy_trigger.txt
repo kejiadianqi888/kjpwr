@@ -1,1 +1,1 @@
-trigger deploy after enabling GitHub Pages (Actions source) 2026-12-28
+trigger=2026-12-28-dns-ready
