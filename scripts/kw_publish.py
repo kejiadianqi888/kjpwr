@@ -89,20 +89,132 @@ def para_stats(p):
 
 # ---------------------------------------------------------------- 中文模板
 
-# ---------------------------------------------------------------- 通用增补块
-def enrich(body, p, kw, typ, ctx):
-    """在模板正文后追加：参数摘录、交付与验收、常见误区、延伸阅读，保证篇幅与信息密度"""
+# ---------------------------------------------------------------- 通用增补块（多变体，降低同模板重复）
+import math
+
+V_DELIVERY = [
+    "<p>交付与验收是很容易被忽略的一段。设备到场后建议先做四项核对：铭牌与合同型号是否一致、柜内器件有无运输损伤、随机技术文件（说明书、原理图、接线图、参数表、保护定值记录、合格证）是否齐全、进出线与接地标识是否清楚。核对通过再上电，能避免大部分“到场即故障”的争议。</p>",
+    "<p>设备到场后的核对顺序可以按“外观—文件—铭牌—接线”来走：先看柜体有无磕碰和受潮、门锁与铰链是否完好；再对随机文件清单（说明书、电气原理图、接线图、出厂检验记录、合格证）；然后核对铭牌上的型号、容量、电压频率与合同是否一致；最后检查进出线端子、接地铜排与标识。四步都过了再送电，比出了问题再翻合同省事得多。</p>",
+    "<p>很多争议其实出在“到场验收”这一环。建议在发货前就约定验收清单：包装与防潮、柜内器件与运输紧固、随机技术文件（说明书、原理图、接线图、参数表、保护定值单、合格证）、铭牌与合同一致性、进出线与接地标识。到货后当场清点签收，有问题当场拍照留档，后续处理会顺畅很多。</p>",
+]
+V_MYTH = [
+    "<p>使用中有三个反复出现的误区值得提前说清：一是把标称容量当有功功率用，感性负载按 kVA 折算后实际可带功率下降；二是忽略散热条件，柜内温度偏高时仍按满载运行，器件寿命会明显缩短；三是保护定值长期不核对，现场改造过负载或电缆后仍沿用出厂值，容易出现误动作或该动作时不动作。</p>",
+    "<p>几个常见的认识偏差：其一是把“标称 kVA”直接当“能带多少 kW”，感性负载功率因数低，同样 kVA 能带的有功功率要打折；其二是只看容量不看输出电流，低电压大电流负载按铭牌电流校核更准；其三是以为保护定值出厂设定就一直适用，现场改过电缆或负载后不重新核对，容易出现误动或拒动。</p>",
+    "<p>使用中最容易踩的三个坑：一是环境温度高、柜内散热差时仍按额定容量满载，器件寿命会明显下降；二是负载启动方式没交代清楚（直接启动、软启、变频启动），冲击电流差别很大；三是通讯接入时才发现协议版本或点表对不上，需要返工。把这三条在询价阶段说清楚，后面能省不少事。</p>",
+]
+V_EXPAND = [
+    "<p>如果后续要扩容或并机，选型阶段就要预留：变压器容量与进线开关留出余量、柜体预留并机接口、控制方式支持主从或负载均分。现场改造的代价通常比出厂预留高得多，这一点在新建项目里尤其值得提前规划。另外，接入产线系统的项目要把通讯点表、地址规划与上位机协议版本在图纸阶段定下来，避免设备到场后才发现对接不上。</p>",
+    "<p>还要考虑后续扩展。产线加设备、负载增大时，往往需要并机或增容：选型时把柜体并机接口、进线开关容量、母排余量预留出来，比后期换柜便宜得多。需要接入 PLC、DCS 或能源管理系统的项目，应在图纸阶段把通讯协议（Modbus RTU/TCP）、点表、地址规划和上位机版本确认下来。</p>",
+    "<p>关于余量与并机：不建议让设备长期贴着 100% 容量运行，留 15%～25% 余量既有利于温升，也方便以后加负载。若计划并机，主从控制或负载均分方式要在订货时说明，现场只需按图接线并设置拨码或参数；同时要核对每台机的输出电缆长度与阻抗一致，否则均流效果会打折扣。</p>",
+]
+
+GEN_POOL = [
+    "如果要把{kw}的报价做实，建议一次把这几项发给厂家：负载清单（设备名称、功率、启动方式、数量）、输入电源（电压、相数、频率、是否带中性线）、输出要求（电压、频率、是否连续可调）、使用场合（室内/室外、海拔、环境温度）、以及是否需要通讯接口与认证文件。信息越全，报价单里的配置越准确，后期变更也少。",
+    "现场条件往往决定配置：配电柜到设备位置的电缆长度（影响压降与线径）、是否有单独的接地网、柜体搬运通道与门宽、通风散热条件、以及周围是否有变频器、大功率开关等干扰源。改造项目还要额外确认旧设备的拆除顺序与停电窗口。",
+    "运输与吊装也属于交付的一部分。大容量柜体建议整机发运并带底部槽钢，吊装时用柜体吊环四点起吊、不得用门板或母排受力；到场后先检查减震与紧固件，长期存放要通电除湿。若需拆分运输，要提前约定现场组装与二次接线由谁负责。",
+    "交付时建议安排一次操作培训：开机前检查、正常启停、报警复位、参数设定与权限管理、日常点检项目。培训对象包括值班电工和工艺人员。把操作步骤和报警代码表贴在柜门内侧，能显著减少误操作和电话求助。",
+    "质保期内外的服务边界要在合同里写清：质保时长与起算点（发货或验收）、响应时间、易损件与备件清单（风机、熔断器、滤网、控制板）、是否含现场服务与差旅。备件按“一用一备”准备关键易损件，能缩短故障停机时间。",
+    "日常巡检可以固定成一张表：运行电流与电压、柜内温度、风机运转与滤网堵灰、母排与端子温升（红外测温）、报警记录、绝缘电阻（定期）。发现风机停转、滤网积灰或接线发热要及时处理，大部分故障都能在早期被发现。",
+    "并联扩容要提前规划：并机接口、均流方式（主从或负载均分）、输出电缆长度与阻抗一致、以及并机后的保护定值协调。后期加装往往需要停机改柜，订货时预留并机端子和控制线，代价小得多。",
+    "电磁兼容方面：输出到敏感负载的电缆应屏蔽或走金属桥架，远离信号线；输入侧若有变频器、整流设备，建议评估谐波与浪涌；需要时加装输入电抗器或滤波器。接地采用单点接地并保证接地电阻符合规范，是抑制干扰最便宜有效的办法。",
+    "环境适应上：粉尘多的场合要加防尘滤网并定期清理，潮湿或沿海环境要注意柜内防凝露（可选除湿加热器），户外使用要选防护等级合适的柜体或集装箱方案，高温场合要核对降容曲线。",
+    "噪声与振动：风机强制冷却的机型在满载时噪声相对明显，安装在办公区附近时应考虑隔音或选择低噪声方案；大电流母排的紧固与支撑也要到位，避免长期振动造成松脱发热。",
+    "计量与校准：设备自带的电压表、电流表、频率表属于指示仪表，需要用于结算或试验记录时，应外接经校准的功率分析仪或电能表，并确认互感器变比与接线。定期比对可以及早发现显示偏差。",
+    "技术协议的要点包括：型号与容量、输入输出范围、精度与波形指标、保护功能与定值、通讯接口与协议、随机文件清单、验收方法与标准、包装运输、质保与服务、备件与培训。把这几条写成表格逐项确认，后面的分歧会少很多。",
+    "旧设备改造替换时，先核对旧机的铭牌参数与实际负载，再对照新机的容量、外形尺寸、进出线方向与接口位置；有条件的话保留原电缆并校核其载流量与长度，减少土建改造。停机窗口要提前与生产协调，拆装与二次接线顺序编成步骤单。",
+    "能耗与计量：整机效率高意味着长期运行电费低，选型时把效率与五年运行时间一并估算更有意义。若需要按工序计量能耗，可在输出侧加装电能表或通过通讯读取运行数据。",
+    "关于{kw}的采购周期：标准机型通常有常备料，交期较短；非标电压、频率、容量或接口的项目需要按图排产并做带载测试，交期会相应拉长。投标或大修项目应提前锁定排产窗口，并把到货、安装、调试时间倒排成计划。",
+]
+
+
+def kw_numbers(kw):
+    def g(m):
+        if not m:
+            return None
+        for grp in m.groups():
+            if grp:
+                return float(grp)
+        return None
+    kva = g(re.search(r"(\d+(?:\.\d+)?)\s*(?:kVA|KVA|kva|千伏安)", kw))
+    mv = re.search(r"(\d+(?:\.\d+)?)\s*(?:kV|KV|千伏)|(\d+(?:\.\d+)?)\s*(?:V|伏)(?![A-Za-z])", kw)
+    volt = g(mv)
+    if volt and mv and mv.group(1):
+        volt *= 1000
+    hz = g(re.search(r"(\d+(?:\.\d+)?)\s*(?:Hz|HZ|hz|赫兹)", kw))
+    return kva, volt, hz
+
+
+def calc_block(p, kw):
+    """关键词里带容量/电压/频率时，做一次可复核的电流、开关、线径粗算（每篇数值不同）"""
+    kva, volt, hz = kw_numbers(kw)
+    if not (kva and volt):
+        return None
+    three_phase = volt >= 300
+    i_rated = kva * 1000 / (1.732 * volt) if three_phase else kva * 1000 / volt
+    brk = next((b for b in (16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600) if b >= i_rated * 1.25), int(i_rated * 1.3))
+    mm = next((m for lim, m in ((20, 4), (32, 6), (50, 10), (80, 16), (110, 25), (145, 35), (200, 70), (250, 95), (310, 120), (400, 150), (500, 185), (630, 240)) if i_rated <= lim), 300)
+    phase_txt = "三相" if three_phase else "单相"
+    t = (f"<p>按{kw}给出的字面参数做一次粗算：容量 {kva:g}kVA、输出 {volt:g}V，{phase_txt}额定输出电流约 {i_rated:.0f}A"
+         f"（{'三相按 I=S/(1.732×U)' if three_phase else '单相按 I=S/U'}）。进线开关按 1.25 倍余量取，建议不小于 {brk}A；"
+         f"铜芯电缆截面可先按 {mm}mm² 估算，再按敷设距离和允许压降复核。这只是纸面校核，实际还要叠加负载的启动电流、同时率与柜内温升条件。</p>")
+    if hz:
+        if hz >= 400:
+            t = t[:-4] + f"另外频率 {hz:g}Hz 已进入中频段，输出电缆的集肤效应和电感压降比工频明显，长距离输出要按中频重新核算线径与补偿。</p>"
+        else:
+            t = t[:-4] + f"频率为 {hz:g}Hz，与国内 50Hz 电网不同，输入侧整流与输出逆变都要按该频率整定，试验类负载还要确认扫频范围覆盖你的试验点。</p>"
+    return t
+
+
+def line_pool(p, kw):
     s = specmap(p)
-    rows = [(k, v) for k, v in s.items()][:9]
+    cap, vo, fo, prec, thd, eff, ovl, comm = para_stats(p)
+    apps = "、".join(p.get("apps", [])[:4]) or "工业供电与试验场合"
+    hi = p.get("highlights", [])
+    cool = pick(s, "冷却方式", default="风扇强制风冷")
+    out = []
+    out.append(f"<p>从使用场景看，{p['name']}常被用在{apps}等场合。这些场合的共同点是负载对电压和频率有明确要求，而现场电网给不了：要么频率制式不对（50Hz 设备接到 60Hz 电网，或者反过来），要么电压波动、谐波、闪变超出设备允许范围。把需求拆成“输入条件、输出指标、负载特性、安装环境”四行写进技术协议，选型基本不会跑偏。</p>")
+    out.append(f"<p>{p['name']}的过载能力口径是：{ovl or '按技术协议'}。电机、变压器类负载的启动电流可达额定值的数倍，选容量时不能只看稳态功率；恒功率负载（如开关电源、变频器前端）在欠压下还会拉大输入电流，需要按最恶劣工况校核。</p>")
+    out.append(f"<p>如果设备要接入自动化系统，通讯接口这一项要提前确认：本系列支持 {comm or 'RS485'}，接线采用屏蔽双绞线并单端接地，走线与动力电缆分开。PLC 侧的协议版本、寄存器地址与轮询周期在调试前对齐，比现场再摸索快得多。</p>")
+    if hi:
+        out.append(f"<p>这一系列的几个设计要点：{hi[0]}；{hi[1] if len(hi) > 1 else hi[0]}。这些特点决定了它在同类负载下的适用性，选型时可以和现场最在意的那条指标对应起来看。</p>")
+    out.append(f"<p>散热方式为{cool}，安装时要保证进风口与出风口有足够空间（一般不小于 300mm），避免热风回流；多台并排安装时，柜间间距与通风组织的安排要在布置图上体现，必要时加装排风罩或风道。</p>")
+    out.append(f"<p>波形与效率指标值得单独看：{'THD ' + thd if thd else '波形指标按样本'}{'、整机效率 ' + eff if eff else ''}。带试验负载或精密负载时，波形失真直接影响测量结果；长期连续运行的场合，效率每差一个百分点，一年电费差异就很可观。</p>")
+    out.append(f"<p>和常见的替代方案比：UPS 侧重不间断供电、后备时间短，不适合长时间大功率变换；变频器为电机调速设计，输出 PWM 波形，不能当纯净正弦源使用；普通变压器只能变电压、改不了频率。{p['name']}的定位是“可调压、可调频、波形干净的交流源”，这一点决定了它的使用边界。</p>")
+    out.append(f"<p>容量余量怎么定：先统计同时运行的负载总功率，按功率因数折算成 kVA，再叠加启动冲击的余量（阻性负载约 10%，感性负载按 1.5～3 倍核算），最后对照铭牌电流校核。有余量的机型温升更低、寿命更长，也方便以后加负载。</p>")
+    return out
+
+
+def uniq_blocks(p, kw, typ):
+    """按关键词散列抽取的个性化补充段：数值核算 + 产品线场景 + 实务模板，使同模板不同词的文章内容各不相同"""
+    blocks = []
+    cb = calc_block(p, kw)
+    if cb:
+        blocks.append(cb)
+    lp = line_pool(p, kw)
+    n_line = 1 + h(kw + "|L", 2)
+    start = h(kw + "|li", len(lp))
+    for k in range(n_line):
+        blocks.append(lp[(start + k * 3) % len(lp)])
+    n_gen = 1 + h(kw + "|G", 2)
+    gstart = h(kw + "|gi", len(GEN_POOL))
+    for k in range(n_gen):
+        blocks.append("<p>" + GEN_POOL[(gstart + k * 5) % len(GEN_POOL)].format(kw=kw, name=p["name"], series=p["series"]) + "</p>")
+    return blocks
+
+
+def enrich(body, p, kw, typ, ctx):
+    """在模板正文后追加：参数摘录 + 轮换的交付/误区/余量条款，保证篇幅与信息密度"""
+    s = specmap(p)
+    rows = list(s.items())[:9]
     if rows:
         txt = "；".join(f"{k} {v}" for k, v in rows)
-        body.append(f"<p>为便于核对，把{p['name']}的常规参数摘录如下：{txt}。以上为标准机型的典型口径，非标电压、频率、容量与接口按项目技术协议约定；同一系列不同容量的具体数值会有差异，选型时以对应容量的参数表为准。</p>")
-    body.append(f"<p>交付与验收是很容易被忽略的一段。设备到场后建议先做四项核对：铭牌与合同型号是否一致、柜内器件有无运输损伤、随机技术文件（说明书、原理图、接线图、参数表、保护定值记录、合格证）是否齐全、进出线与接地标识是否清楚。核对通过再上电，能避免大部分“到场即故障”的争议。</p>")
-    body.append("<p>使用中有三个反复出现的误区值得提前说清：一是把标称容量当有功功率用，感性负载按 kVA 折算后实际可带功率下降；二是忽略散热条件，柜内温度偏高时仍按满载运行，器件寿命会明显缩短；三是保护定值长期不核对，现场改造过负载或电缆后仍沿用出厂值，容易出现误动作或该动作时不动作。</p>")
-    body.append("<p>如果后续要扩容或并机，选型阶段就要预留：变压器容量与进线开关留出余量、柜体预留并机接口、控制方式支持主从或负载均分。现场改造的代价通常比出厂预留高得多，这一点在新建项目里尤其值得提前规划。另外，接入产线系统的项目要把通讯点表、地址规划与上位机协议版本在图纸阶段定下来，避免设备到场后才发现对接不上。</p>")
+        lead = ["为便于核对，把", "选型对比时可直接对照：", "把公开口径集中列一下："][h(kw + "|a", 3)]
+        body.append(f"<p>{lead}{p['name']}的常规参数摘录如下：{txt}。以上为标准机型的典型口径，非标电压、频率、容量与接口按项目技术协议约定；同一系列不同容量的具体数值会有差异，选型时以对应容量的参数表为准。</p>")
+    body.append(V_DELIVERY[h(kw + "|d", len(V_DELIVERY))])
+    body.append(V_MYTH[h(kw + "|m", len(V_MYTH))])
+    body.append(V_EXPAND[h(kw + "|e", len(V_EXPAND))])
     body.append(f'<p>延伸阅读：<a href="{ctx["faq_rel"]}">常见问答</a>｜<a href="{ctx["prod_rel"]}">{p["name"]}产品页</a>｜<a href="../../downloads/">产品样册与参数表下载</a>。</p>')
     return body
-
 
 
 def tpl_core(kw, p, ctx):
@@ -442,6 +554,16 @@ def build_article(item):
     }
     body, faq = TPL[typ](kw, p, ctx)
     body = enrich(body, p, kw, typ, ctx)
+    tail = body.pop()                      # 延伸阅读单独放最后
+    extra = uniq_blocks(p, kw, typ)
+    body.extend(extra)
+    body.append(tail)
+    def _chars(bs):
+        return len(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", "".join(bs))))
+    guard = 0
+    while _chars(body) < 1520 and guard < 6:   # 篇幅不足时继续补足到 1500 字以上
+        body.insert(-1, "<p>" + GEN_POOL[h(kw + "|x" + str(guard), len(GEN_POOL))].format(kw=kw, name=p["name"], series=p["series"]) + "</p>")
+        guard += 1
     text = re.sub(r"<[^>]+>", "", "".join(body))
     excerpt = re.sub(r"\s+", " ", text)[:120].strip()
     slug = f"{p['slug'] if line != '通用/品牌' else 'general'}-{TYPE_SLUG[typ]}-{item['id'][2:].lower()}"
@@ -464,6 +586,64 @@ EN_LINE = {
 }
 
 
+EN_SIZING = [
+    "<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
+    "<p>Sizing starts from the load list. Write down every consumer that runs at the same time, its rated power, starting method and duty cycle. Multiply by a simultaneity factor, then add starting margin: about 10% for resistive loads and 1.5 to 3 times rated power for motors, transformers and other inductive loads. Check the result against the rated output current of the model, not only its kVA.</p>",
+    "<p>The most common sizing mistake is to add nameplate kW and stop there. Convert to kVA with the power factor, then look at starting current: a direct-on-line motor may draw six times its rated current for a fraction of a second, and the supply must ride through it without tripping. If the load list is incomplete, send what you have and the factory will size the unit with a safety margin.</p>",
+]
+EN_IFACE = [
+    "<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
+    "<p>Define the electrical interface before looking at prices. Is the site supply single phase 220V or three phase 380V/400V, is a neutral available, and what voltage and frequency does the load need? For export projects also state the destination country: 60Hz grids, 440V or 480V distribution, and local terminal conventions all change the transformer and output settings.</p>",
+    "<p>The interface list has four lines: input (voltage, phase, frequency, breaker size), output (voltage range, frequency range, phase), load (type, starting method, simultaneity), and environment (indoor or outdoor, ambient temperature, altitude). Fill these four lines and the configuration is almost determined; leave them vague and every quotation becomes a guess.</p>",
+]
+EN_PROT = [
+    "<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
+    "<p>Protection settings should be agreed in writing: over-current, over-voltage, under-voltage, over-temperature and short-circuit limits, plus how the unit interlocks with the site emergency stop. Where the unit talks to a PLC or SCADA system, specify the protocol (Modbus RTU over RS485 or Modbus TCP over LAN) and exchange the point list before production, not after delivery.</p>",
+]
+EN_DELIV = [
+    "<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
+    "<p>Delivery includes documentation: user manual, electrical schematic, terminal wiring diagram, parameter table, protection setting record and factory test report. Plan a three-step acceptance: no-load check of voltage, frequency and waveform; a 30-minute rated-load run with temperature rise recorded; and a protection test by simulating over-current and over-temperature. Signing off after these three steps avoids most disputes later.</p>",
+]
+EN_CTA = [
+    "<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
+    "<p>Still comparing suppliers? Send the load list, the destination country and the required delivery date. You will receive a sized configuration, a quotation and a list of documents supplied with the unit - not a generic price sheet.</p>",
+]
+EN_LINE_BLOCKS = [
+    "<p>Typical applications for the {en} include {apps}. In each case the grid cannot provide what the load needs - either the frequency standard differs, or voltage and harmonics are outside the load's tolerance - and a controllable AC source closes that gap.</p>",
+    "<p>Overload capability is rated at {ovl}. Motors and transformers draw several times rated current at start, and constant-power loads draw more current at low voltage, so size for the worst case rather than the steady state.</p>",
+    "<p>Waveform quality matters for test work: {thd}, efficiency {eff}. For laboratory and test loads THD directly affects measurement accuracy; for continuous duty, every percentage point of efficiency shows up in the annual electricity bill.</p>",
+    "<p>Cooling is forced air. Leave at least 300 mm clearance at the air inlet and outlet, avoid recirculation of hot air, and plan spacing between cabinets when several units are installed side by side.</p>",
+]
+EN_GEN = [
+    "Before ordering, ask for the datasheet of the exact capacity you need: ratings differ across a series, and values quoted for the smallest model do not carry over to the largest.",
+    "For large cabinets, agree packing (export plywood case, bottom skid), lifting points, and who handles unloading and positioning. Split shipments need a clear plan for on-site assembly and re-connection.",
+    "Allow time for operator training at commissioning: start-up checks, normal start and stop, alarm reset, parameter access levels and daily inspection points. A quick guide fixed inside the cabinet door prevents most misuse.",
+    "Keep one set of key spare parts on site - fan, fuses, filter screens, control board. Lead times for overseas shipments are long, and a fan failure in summer is the most common cause of derating or shutdown.",
+    "A monthly inspection sheet is enough for most sites: running current and voltage, cabinet temperature, fan operation, filter condition, terminal temperature by infrared, and the alarm log. Early detection of a blocked filter or a loose terminal avoids most failures.",
+    "For EMC, run output cables to sensitive loads in shielded cable or metal tray, separated from signal wiring. Where the supply side has rectifiers or VFDs, check harmonics and surge conditions; input reactors or filters can be added when required.",
+    "State the environment: dust, humidity, salt air, altitude and ambient temperature all affect the configuration. Coastal or humid sites may need anti-condensation heaters; dusty sites need filters and a cleaning schedule.",
+    "If capacity may grow later, plan for paralleling at the ordering stage: parallel interface, load sharing mode (master-slave or equal sharing), matched output cable lengths and coordinated protection settings.",
+    "For export projects confirm the destination grid and the documents required: CE or other declarations where applicable, test reports, packing list and commercial invoice details. These should be listed in the contract, not discovered at shipment.",
+    "Agree warranty terms in the contract: duration and start date (shipment or acceptance), response time, what is covered and what is not, and whether on-site service is included. Clear terms protect both sides.",
+]
+
+
+def en_calc_block(p, kw):
+    kva, volt, hz = kw_numbers(kw)
+    if not (kva and volt):
+        return None
+    three = volt >= 300
+    i = kva * 1000 / (1.732 * volt) if three else kva * 1000 / volt
+    brk = next((b for b in (16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000) if b >= i * 1.25), int(i * 1.3))
+    mm = next((m for lim, m in ((20, 4), (32, 6), (50, 10), (80, 16), (110, 25), (145, 35), (200, 70), (250, 95), (310, 120), (400, 150), (500, 185), (630, 240)) if i <= lim), 300)
+    t = (f"<p>A quick check on the figures in the keyword: {kva:g} kVA at {volt:g} V gives a rated output current of about {i:.0f} A "
+         f"({'three phase: I = S / (1.732 x U)' if three else 'single phase: I = S / U'}). With 25% margin the input breaker should be at least {brk} A, "
+         f"and the copper cable can start from {mm} mm2, checked against route length and allowed voltage drop. This is a paper check only; starting current, simultaneity and cabinet temperature still apply.</p>")
+    if hz and hz >= 400:
+        t = t[:-4] + f" At {hz:g} Hz the output is in the medium-frequency range, where skin effect and cable inductance matter, so long output runs need a separate check.</p>"
+    return t
+
+
 def en_article(item):
     kw, typ, line = item["kw"], item["type"], item["line"]
     slug = EN_LINE.get(line, "variable-frequency-power")
@@ -480,17 +660,31 @@ def en_article(item):
     cap = spec.get("容量范围", "5kVA to 2000kVA")
     vo = spec.get("输出电压", "0-520V adjustable")
     fo = spec.get("输出频率", "45-65Hz adjustable")
-    thd = spec.get("波形失真", "THD ≤ 2%")
+    thd = spec.get("波形失真", "THD <= 2%")
+    eff = spec.get("整机效率", ">=90%")
+    ovl = spec.get("过载能力", "120-150% for 1 min")
+    apps = ", ".join(p.get("en_apps", []) or p.get("apps", [])[:4]) or "industrial power supply and test benches"
     body = [
         f"<p>{kw} is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to size it, and which data you should send before asking for a quotation.</p>",
         f"<p>The product line involved is the {p['en']} ({p['series']}). Typical ratings: capacity {cap}, output voltage {vo}, output frequency {fo}, waveform {thd}. These four numbers decide whether a model can actually run your load, so check them before comparing prices.</p>",
-        f"<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
-        f"<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
-        f"<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
-        f"<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
-        f"<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
-        f'<p>Product data: <a href="/en/products/{p["slug"]}/">{p["en"]}</a> · <a href="{page}">related page</a> · <a href="/en/contact/">request a quote</a></p>',
+        EN_SIZING[h(kw + "|s", len(EN_SIZING))],
+        EN_IFACE[h(kw + "|i", len(EN_IFACE))],
+        EN_PROT[h(kw + "|p", len(EN_PROT))],
     ]
+    cb = en_calc_block(p, kw)
+    if cb:
+        body.append(cb)
+    body.append(EN_LINE_BLOCKS[h(kw + "|l", len(EN_LINE_BLOCKS))].format(en=p["en"], apps=apps, ovl=ovl, thd=thd, eff=eff))
+    gstart = h(kw + "|g", len(EN_GEN))
+    for k in range(2):
+        body.append("<p>" + EN_GEN[(gstart + k * 3) % len(EN_GEN)] + "</p>")
+    body.append(EN_DELIV[h(kw + "|d", len(EN_DELIV))])
+    body.append(EN_CTA[h(kw + "|c", len(EN_CTA))])
+    body.append(f'<p>Product data: <a href="/en/products/{p["slug"]}/">{p["en"]}</a> · <a href="{page}">related page</a> · <a href="/en/contact/">request a quote</a></p>')
+    guard = 0
+    while len(re.sub(r"<[^>]+>", " ", "".join(body)).split()) < 330 and guard < 5:
+        body.insert(-1, "<p>" + EN_GEN[h(kw + "|y" + str(guard), len(EN_GEN))] + "</p>")
+        guard += 1
     faq = [
         (f"What is the difference between {kw.lower()} and a VFD?",
          "A VFD drives a motor and controls torque; this equipment delivers a settable voltage and frequency sine wave for powering or testing loads, with priority on waveform quality rather than motor control."),

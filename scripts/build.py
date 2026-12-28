@@ -554,7 +554,7 @@ def build_solutions():
     for s in D.SOLUTIONS:
         steps = "".join(f"<li>{esc(x)}</li>" for x in s["steps"])
         cfg = "".join(f"<li>{esc(x)}</li>" for x in s["config"])
-        body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose">{esc(s["intro"])}</div><div class="cta" style="display:block"><h3>需要方案与配置清单？</h3><p style="margin:8px 0 14px">留下负载清单与现场条件，我们按工况核算容量。</p><a class="btn" href="{r}contact/">提交询盘</a></div></div></div></section>
+        body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose">{esc(s["intro"])}</div><div class="cta" style="display:block"><h3>需要方案与配置清单？</h3><p style="margin:8px 0 14px">留下负载清单与现场条件，我们按工况核算容量。</p><a class="btn" href="../../contact/">提交询盘</a></div></div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>实施步骤<small>STEPS</small></h2></div><ol class="steps">{steps}</ol></div></section>
 <section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>设备与配置清单<small>CONFIGURATION</small></h2></div><ul class="ul">{cfg}</ul></div><div><div class="sh"><h2>选型提示<small>NOTE</small></h2></div><div class="prose">{esc(s["note"])}</div></div></div></div></section>'''
         html_text = layout("zh", f"solutions/{s['slug']}/", f'{s["kws"][0]}_{s["name"]}_科嘉电气', s["intro"], ",".join(s["kws"]), body, banner="banner-workshop-1.jpg",
@@ -573,7 +573,7 @@ def build_industries():
     reg_write("zh", "industries/", html_text, pr="0.7")
     for i in D.INDUSTRIES:
         pts = "".join(f"<li>{esc(x)}</li>" for x in i["points"])
-        prods = "".join(pcard(x, r) for x in D.PRODUCTS if x["slug"] in i["products"])
+        prods = "".join(pcard(x, "../../") for x in D.PRODUCTS if x["slug"] in i["products"])
         body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose">{esc(i["intro"])}</div><div><div class="sh"><h2>典型场景<small>SCENARIOS</small></h2></div><ul class="ul">{pts}</ul></div></div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>推荐产品<small>RECOMMENDED</small></h2></div><div class="grid g3">{prods}</div></div></section>'''
         html_text = layout("zh", f"industries/{i['slug']}/", f'{i["kws"][0]}_{i["name"]}_科嘉电气', i["intro"], ",".join(i["kws"]), body, banner="banner-workshop-3.jpg",
@@ -637,9 +637,10 @@ def build_news():
     per = 12
     pages = [arts[i:i + per] for i in range(0, len(arts), per)] or [[]]
     for n, chunk in enumerate(pages, 1):
+        r = "../" if n == 1 else "../../"
         path = "news/" if n == 1 else f"news/page-{n}/"
         cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat", "技术文章"))}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in chunk)
-        pager = "".join(f'<a class="{"on" if i == n else ""}" href="{"/en/news/" if i == 1 else "/en/news/page-%d/" % i}">{i}</a>' for i in range(1, len(pages) + 1))
+        pager = "".join(f'<a class="{"on" if i == n else ""}" href="{"/news/" if i == 1 else "/news/page-%d/" % i}">{i}</a>' for i in range(1, len(pages) + 1))
         chips = ""
         if n == 1:
             ch = "".join(f'<a href="{r}news/topic/{CAT_SLUG.get(c, "other")}/">{esc(c)}<b>{len(v)}</b></a>' for c, v in news_by_cat())
@@ -651,6 +652,7 @@ def build_news():
                            jsonld=[ld_crumb([("首页", ""), ("新闻资讯", "news/")])])
         reg_write("zh", path, html_text, pr="0.8" if n == 1 else "0.4")
     for a in arts:
+        r = "../../"
         paras = "".join(a["body"])
         faqs = a.get("faq") or []
         fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(x)}</div></details>' for q, x in faqs)
@@ -665,7 +667,7 @@ def build_news():
 
 
 def build_news_topics():
-    r = "../"
+    r = "../../"
     groups = news_by_cat()
     if not groups:
         return
@@ -685,6 +687,7 @@ def build_news_topics():
         slug = CAT_SLUG.get(cat, "other")
         pages = [arts[i:i + per] for i in range(0, len(arts), per)] or [[]]
         for n, chunk in enumerate(pages, 1):
+            r = "../../../" if n == 1 else "../../../../"
             path = f"news/topic/{slug}/" if n == 1 else f"news/topic/{slug}/page-{n}/"
             cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat", ""))}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in chunk)
             pager = "".join(f'<a class="{"on" if i == n else ""}" href="{r}{("news/topic/%s/" % slug if i == 1 else "news/topic/%s/page-%d/" % (slug, i))}">{i}</a>' for i in range(1, len(pages) + 1))
@@ -1018,13 +1021,15 @@ def build_en():
                        "variable frequency power supply, 50Hz to 60Hz converter, frequency transformer, shore power, 400Hz power supply", hero + sec + cta,
                        jsonld=[ld_crumb([("Home", "en/")])])
     reg_write("en", "", html_text, pr="1.0")
-    cards = "".join(f'<a class="card" href="{r}en/products/{p["slug"]}/"><div class="ph">{pic(r, "img/" + p["img"], p["en"], "(max-width:620px) 50vw, (max-width:960px) 50vw, 290px")}</div><div class="bd"><div class="k">{esc(p["series"])}</div><h3>{esc(p["en"])}</h3><p>{esc(p.get("en_summary", p["en"]))}</p><span class="go">Details →</span></div></a>' for p in D.PRODUCTS)
+    r2 = "../../"
+    cards = "".join(f'<a class="card" href="{r2}en/products/{p["slug"]}/"><div class="ph">{pic(r2, "img/" + p["img"], p["en"], "(max-width:620px) 50vw, (max-width:960px) 50vw, 290px")}</div><div class="bd"><div class="k">{esc(p["series"])}</div><h3>{esc(p["en"])}</h3><p>{esc(p.get("en_summary", p["en"]))}</p><span class="go">Details →</span></div></a>' for p in D.PRODUCTS)
     body = f'<section class="sec"><div class="wrap"><div class="grid g4">{cards}</div></div></section>'
     html_text = layout("en", "products/", "Products | Variable Frequency Power Supplies & Converters | KEJIA", "KEJIA Electric product lines: 50Hz/60Hz converters, frequency transformers, variable frequency power supplies, stabilizers, shore power, PD-free test power supplies, adjustable frequency power supplies, 400Hz power supplies.",
                        "variable frequency power supply, frequency converter, frequency transformer, shore power", body, banner="banner-workshop-1.jpg", h1="Products", sub="8 product lines for frequency conversion, voltage transformation, testing and marine power",
                        crumbs=[("Home", "en/"), ("Products", None)], jsonld=[ld_crumb([("Home", "en/"), ("Products", "en/products/")])])
     reg_write("en", "products/", html_text, pr="0.9")
     for p in D.PRODUCTS:
+        r = "../../../"
         spec_en = "".join(f"<tr><th>{esc(tr(k))}</th><td>{esc(tr(v))}</td></tr>" for k, v in p["specs"])
         hl = "".join(f"<div>{esc(x)}</div>" for x in p.get("en_highlights", p["highlights"]))
         faqs = p.get("en_faq", [])
