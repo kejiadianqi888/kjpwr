@@ -15,16 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Probe
+      - name: Import site bundle
         run: |
-          code=$(curl -sSL -A "Mozilla/5.0" -m 120 -o /tmp/kjpwr.tar.gz -w "%{http_code}" "https://aka.doubaocdn.com/s/kxObADAfal" 2>/dev/null || echo "ERR$?")
+          code=$(curl -sSL -A "Mozilla/5.0" -m 180 -o /tmp/kjpwr.tar.gz -w "%{http_code}" "https://aka.doubaocdn.com/s/kxObADAfal" 2>/dev/null || echo "ERR$?")
           sz=$(stat -c %s /tmp/kjpwr.tar.gz 2>/dev/null || echo 0)
           tarok=fail
           tar tzf /tmp/kjpwr.tar.gz >/dev/null 2>&1 && tarok=ok
-          if [ "$tarok" = "ok" ]; then tar xzf /tmp/kjpwr.tar.gz -C . && rm -f .github/workflows/bootstrap.yml; fi
+          if [ "$tarok" = "ok" ]; then
+            tar xzf /tmp/kjpwr.tar.gz -C . --exclude='.github/workflows/*'
+            rm -f .github/workflows/bootstrap.yml .github/workflows/build.yml .github/workflows/daily.yml
+          fi
           git config user.name "kjpwr-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "chore: probe" >/tmp/commit.log 2>&1 || true
+          git commit -m "feat: import kjpwr site source, scripts, images and data" >/tmp/commit.log 2>&1 || true
           git push origin HEAD:main >/tmp/push.log 2>&1 && pushok=yes || pushok=no
-          echo "::error::REPORT curl=$code size=$sz tar=$tarok push=$pushok | $(tail -c 200 /tmp/push.log | tr '\n' ' ')"
+          echo "::error::REPORT curl=$code size=$sz tar=$tarok push=$pushok | $(tail -c 250 /tmp/push.log | tr '\n' ' ')"
