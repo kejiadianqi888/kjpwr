@@ -5,7 +5,7 @@ CSS = """
 :root{--b:#30a01a;--b2:#26890f;--bd:#1f6b10;--acc:#f39800;--ink:#333;--mut:#666;--line:#e5e5e5;--bg:#f5f5f5}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:15px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);background:#fff;min-width:0}
-a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}img{max-width:100%;height:auto;display:block}
 .wrap{width:1200px;max-width:100%;margin:0 auto;padding:0 20px}
 .topbar{background:#f5f5f5;border-bottom:1px solid #ececec;color:#777;font-size:13px;padding:7px 0}
 .topbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -33,7 +33,14 @@ header.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px sol
 .btn.gh:hover{background:rgba(255,255,255,.14)}
 .banner{position:relative;background:#12300a center/cover no-repeat;color:#fff;padding:66px 0 56px}
 .banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,40,6,.92) 0%,rgba(20,64,10,.8) 55%,rgba(26,80,14,.42) 100%)}
-.banner .wrap{position:relative}
+.banner .wrap{position:relative;z-index:2}
+.banner>picture,.banner>img.bg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.banner>picture>img,.banner>img.bg{width:100%;height:100%;object-fit:cover}
+.banner:before{z-index:1}
+picture{display:block}
+.ph picture,.caseimg picture{width:100%;height:100%}
+.logo picture{display:flex;align-items:center}
+.slider .slide{background-size:cover;background-position:center}
 .banner .crumb{font-size:13px;color:#c6e3b9;margin-bottom:10px}
 .banner .crumb a{color:#c6e3b9}.banner .crumb a:hover{color:#fff}
 .banner h1{margin:0 0 10px;font-size:33px;line-height:1.35;font-weight:700}
@@ -42,7 +49,7 @@ header.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px sol
 .slider .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:center/cover no-repeat}
 .slider .slide.on{opacity:1}
 .slider .mask{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,40,6,.88) 0%,rgba(20,64,10,.7) 52%,rgba(26,80,14,.25) 100%)}
-.slider .txt{position:relative;z-index:2;color:#fff;padding:96px 0 0}
+.slider .txt{position:relative;z-index:2;color:#fff;padding:96px 20px 0}
 .slider .txt h1{margin:0 0 14px;font-size:42px;line-height:1.25;font-weight:700}
 .slider .txt p{margin:0 0 26px;font-size:17px;color:#e2f2db;max-width:760px}
 .slider .dots{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;gap:10px}
@@ -167,12 +174,12 @@ footer.ft{background:#2b2b2b;color:#adadad;font-size:13.5px;margin-top:0}
 .nav .sub{position:static;display:block;border-top:0;box-shadow:none;padding:0 0 0 18px;min-width:0}
 .nav .sub a{padding:10px 18px;border-bottom:1px solid #f7f7f7;font-size:14px;color:#666;white-space:normal}
 .hd .btn{display:none}
-.slider{height:400px}.slider .txt{padding:70px 0 0}.slider .txt h1{font-size:30px}.banner h1{font-size:25px}
+.slider{height:400px}.slider .txt{padding:70px 20px 0}.slider .txt h1{font-size:30px}.banner h1{font-size:25px}
 .subnav a{padding:11px 14px;font-size:13.5px}}
 @media(max-width:620px){.g4,.g3,.g2{grid-template-columns:1fr}.ft .cols{grid-template-columns:1fr}form.iq{grid-template-columns:1fr}
 .gal{grid-template-columns:1fr}.gal .thumbs{flex-direction:row}
 .topbar{font-size:12px}.topbar .wrap{display:block}.topbar .lang{display:none}
-.slider{height:360px}.slider .txt{padding:56px 0 0}.slider .txt h1{font-size:24px}.slider .txt p{font-size:15px}
+.slider{height:360px}.slider .txt{padding:56px 20px 0}.slider .txt h1{font-size:24px}.slider .txt p{font-size:15px}
 .banner{padding:44px 0 36px}.sec{padding:40px 0}.sh h2{font-size:22px}.stats{grid-template-columns:1fr 1fr}}
 """
 
@@ -186,8 +193,9 @@ document.addEventListener('click',function(e){
  var dt=e.target.closest('[data-slide]');if(dt){show(+dt.dataset.slide);}
 });
 var sIdx=0,sEls=document.querySelectorAll('.slider .slide'),sDots=document.querySelectorAll('.slider .dots i');
-function show(i){if(!sEls.length)return;sIdx=i%sEls.length;sEls.forEach(function(s,k){s.classList.toggle('on',k===sIdx)});sDots.forEach(function(d,k){d.classList.toggle('on',k===sIdx)});}
-if(sEls.length){show(0);setInterval(function(){show(sIdx+1)},5000);}
+function _bg(s){if(s&&s.dataset.bg){s.style.backgroundImage="url('"+s.dataset.bg+"')";delete s.dataset.bg;}}
+function show(i){if(!sEls.length)return;sIdx=i%sEls.length;sEls.forEach(function(s,k){if(k===sIdx)_bg(s);s.classList.toggle('on',k===sIdx)});sDots.forEach(function(d,k){d.classList.toggle('on',k===sIdx)});}
+if(sEls.length){show(0);setTimeout(function(){for(var k=1;k<sEls.length;k++)_bg(sEls[k]);},1500);setInterval(function(){show(sIdx+1)},5000);}
 document.querySelectorAll('form.js-iq').forEach(function(f){
  f.addEventListener('submit',function(ev){
   ev.preventDefault();var m=f.querySelector('.msg');m.textContent='正在提交…';
@@ -212,6 +220,16 @@ NAV_ZH = [
 ]
 NAV_EN = [("Home", "", []), ("About Us", "about/", []),
           ("Products", "products/", []), ("Contact", "contact/", [])]
+
+
+pic_fn = None
+
+
+def _pic(r, src, alt, sizes, lazy=True, extra=""):
+    """由 build.py 注入的 pic()；未注入时退化为普通 <img>"""
+    if pic_fn:
+        return pic_fn(r, src, alt, sizes, lazy=lazy, extra=extra)
+    return f'<img src="{r}{src}" alt="{alt}"' + (' loading="lazy"' if lazy else '') + ' decoding="async">'
 
 
 def _rel(path):
@@ -248,13 +266,13 @@ def header(lang, path, C, D):
         top = f'<a class="tel" href="tel:{C["phone"]}">服务热线：{C["phone"]}</a><a href="mailto:{C["email"]}">{C["email"]}</a>'
         aux = f'<a href="{r}cases/">应用案例</a><a href="{r}downloads/">资料下载</a><a href="{r}sitemap/">网站地图</a>'
         langsw = f'<a class="on" href="javascript:;" data-lang="zh">中文</a><a href="{r}en/" data-lang="en">EN</a>'
-        logo = f'<a class="logo" href="{home}"><img src="{r}img/logo.png" alt="山东科嘉电气有限公司 KEJIA"></a>'
+        logo = f'<a class="logo" href="{home}">{_pic(r, "img/logo.png", "山东科嘉电气有限公司 KEJIA", "218px", lazy=False)}</a>'
         cta = f'<a class="btn" href="{r}contact/">获取报价</a>'
     else:
         top = f'<a class="tel" href="tel:{C["phone_en"]}">Tel: {C["phone_en"]}</a><a href="mailto:{C["email"]}">{C["email"]}</a>'
         aux = ""
         langsw = f'<a href="{r}" data-lang="zh">中文</a><a class="on" href="javascript:;" data-lang="en">EN</a>'
-        logo = f'<a class="logo" href="{home}"><img src="{r}img/logo.png" alt="Shandong Kejia Electric Co., Ltd."></a>'
+        logo = f'<a class="logo" href="{home}">{_pic(r, "img/logo.png", "Shandong Kejia Electric Co., Ltd.", "218px", lazy=False)}</a>'
         cta = f'<a class="btn" href="{r}en/contact/">Get a Quote</a>'
     return f'''<div class="topbar"><div class="wrap"><div>{top}</div><div>{aux}<span class="lang">{langsw}</span></div></div></div>
 <header class="hd"><div class="wrap">{logo}<button class="menu-btn" data-nav>☰</button><nav class="nav" id="nav">{nav}</nav>{cta}</div></header>'''
@@ -262,7 +280,7 @@ def header(lang, path, C, D):
 
 FLOAT = """
 <div class="kf">
- <div class="panel" id="kfpanel"><b>微信咨询</b><img src="{r}img/qr-wechat.png" alt="科嘉电气微信二维码" loading="lazy"><div>电话 {phone}</div><div>微信 {wechat}</div></div>
+ <div class="panel" id="kfpanel"><b>微信咨询</b>{qr}<div>电话 {phone}</div><div>微信 {wechat}</div></div>
  <button data-panel title="微信咨询">微信</button>
  <a class="k acc" href="tel:{phone}" title="拨打电话">电话</a>
  <a class="k" href="{r}assets/brochure.pdf" title="样册下载" style="font-size:12px">样册</a>
@@ -276,14 +294,14 @@ def footer(lang, path, C, D):
         cols = f'''<div><h4>{C["name"]}</h4><p>地址：{C["addr"]}</p><p>电话：{C["phone"]}（微信同号）</p><p>邮箱：{C["email"]}</p><p>WhatsApp：{C["whatsapp"]}</p></div>
 <div><h4>产品中心</h4>{''.join(f'<div><a href="{r}products/{p["slug"]}/">{p["name"]}</a></div>' for p in D.PRODUCTS)}</div>
 <div><h4>关于与支持</h4><div><a href="{r}about/">公司简介</a></div><div><a href="{r}about/factory/">工厂概况</a></div><div><a href="{r}about/honor/">荣誉资质</a></div><div><a href="{r}news/gs/">公司新闻</a></div><div><a href="{r}news/faq/">常见问答</a></div><div><a href="{r}contact/order/">订购流程</a></div><div><a href="{r}contact/service/">服务支持</a></div><div><a href="{r}cases/">应用案例</a></div><div><a href="{r}downloads/">资料下载</a></div></div>
-<div><h4>微信咨询</h4><img class="qr" src="{r}img/qr-wechat.png" alt="微信二维码"><p>扫码添加微信，获取选型建议与技术资料</p><p><a href="{r}assets/brochure.pdf">产品样册下载（PDF）</a></p></div>'''
+<div><h4>微信咨询</h4>{_pic(r, "img/qr-wechat.png", "微信二维码", "160px")}<p>扫码添加微信，获取选型建议与技术资料</p><p><a href="{r}assets/brochure.pdf">产品样册下载（PDF）</a></p></div>'''
         idx = f'<a href="{r}sitemap/">网站地图</a><a href="{r}sitemap.xml">sitemap.xml</a><a href="{r}llms.txt">llms.txt</a><a href="{r}ai.txt">ai.txt</a><a href="{r}geo.json">geo.json</a><a href="{r}robots.txt">robots.txt</a>'
         bot = f'© 2026 {C["name"]} 版权所有　地址：{C["addr"]}　电话：{C["phone"]}　邮箱：{C["email"]}'
     else:
         cols = f'''<div><h4>{C["name_en"]}</h4><p>{C["addr_en"]}</p><p>Tel: {C["phone_en"]}　WeChat: {C["wechat"]}</p><p>Email: {C["email"]}</p><p>WhatsApp: {C["whatsapp"]}</p></div>
 <div><h4>Products</h4>{''.join(f'<div><a href="{r}en/products/{p["slug"]}/">{p["en"]}</a></div>' for p in D.PRODUCTS)}</div>
 <div><h4>Quick Links</h4><div><a href="{r}en/products/">Products</a></div><div><a href="{r}en/about/">About Us</a></div><div><a href="{r}en/contact/">Contact</a></div><div><a href="{r}en/">Home</a></div></div>
-<div><h4>Contact</h4><img class="qr" src="{r}img/qr-wechat.png" alt="WeChat QR"><p>Scan WeChat for selection advice</p><p><a href="{r}assets/brochure.pdf">Product Catalog (PDF)</a></p></div>'''
+<div><h4>Contact</h4>{_pic(r, "img/qr-wechat.png", "WeChat QR", "160px")}<p>Scan WeChat for selection advice</p><p><a href="{r}assets/brochure.pdf">Product Catalog (PDF)</a></p></div>'''
         idx = f'<a href="{r}sitemap/">Sitemap</a><a href="{r}sitemap.xml">sitemap.xml</a><a href="{r}llms.txt">llms.txt</a><a href="{r}ai.txt">ai.txt</a><a href="{r}geo.json">geo.json</a>'
         bot = f'© 2026 {C["name_en"]}　Tel: {C["phone_en"]}　Email: {C["email"]}'
-    return f'''<footer class="ft"><div class="wrap"><div class="cols">{cols}</div><div class="idx"><b>数据索引：</b>{idx}</div><div class="bot">{bot}</div></div></footer>''' + FLOAT.format(r=r, phone=C["phone"], wechat=C["wechat"])
+    return f'''<footer class="ft"><div class="wrap"><div class="cols">{cols}</div><div class="idx"><b>数据索引：</b>{idx}</div><div class="bot">{bot}</div></div></footer>''' + FLOAT.format(r=r, phone=C["phone"], wechat=C["wechat"], qr=_pic(r, "img/qr-wechat.png", "科嘉电气微信二维码", "160px"))
