@@ -286,7 +286,7 @@ def layout(lang, path, title, desc, kws, body, banner=None, h1="", sub="", crumb
         ld += "\n" + json.dumps(j, ensure_ascii=False)
     crumb = ""
     if crumbs:
-        inner = "".join((f'<a href="{r}{u}">{t}</a> / ' if u is not None else f"<span>{t}</span>") for t, u in crumbs)
+        inner = "".join((f'<a href="/{(u or "").lstrip("/")}">{t}</a> / ' if u is not None else f"<span>{t}</span>") for t, u in crumbs)
         crumb = f'<div class="crumb">{inner}</div>'
     banner_html = ""
     if banner:
@@ -515,9 +515,43 @@ def auto_news():
     return []
 
 
+def auto_news_en():
+    p = ROOT / "data" / "auto_news_en.json"
+    if p.exists():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            return d if isinstance(d, list) else []
+        except Exception:
+            return []
+    return []
+
+
 def all_news():
     arts = list(D.ARTICLES) + auto_news()
     return sorted(arts, key=lambda a: a["date"], reverse=True)
+
+
+# 自动归类：文章 cat → 专题页 slug
+CAT_SLUG = {"术语与选型": "what", "参数解读": "spec", "工程应用": "app", "选型问答": "qa", "价格与采购": "price",
+            "厂家与交付": "factory", "对比分析": "compare", "运维与故障": "trouble", "定制服务": "custom",
+            "标准与认证": "cert", "行业方案": "solution", "出口与认证": "export", "选型指南": "choose",
+            "技术科普": "tech", "常见误区": "mistake", "运维知识": "maint", "公司动态": "company"}
+CAT_DESC = {"术语与选型": "名称、别名与产品边界", "参数解读": "容量、电压、频率与精度指标",
+            "工程应用": "现场工况配置与验收", "选型问答": "选型和使用中的具体问题",
+            "价格与采购": "价格构成、比价与询价资料", "厂家与交付": "供应商判断、交期与交付文件",
+            "对比分析": "技术路线与相邻设备的差别", "运维与故障": "巡检、故障排查与维护",
+            "定制服务": "非标需求、周期与验收", "标准与认证": "执行标准、文件与验证方法",
+            "行业方案": "系统构成与配置清单", "出口与认证": "出口制式、文件与海外售后",
+            "选型指南": "按步骤确定容量与型号", "技术科普": "原理、成因与处理思路",
+            "常见误区": "使用环节的常见问题", "运维知识": "日常维护与排查清单", "公司动态": "公司公告与动态"}
+
+
+def news_by_cat():
+    groups = {}
+    for a in all_news():
+        groups.setdefault(a.get("cat", "技术文章"), []).append(a)
+    order = sorted(groups.items(), key=lambda kv: -len(kv[1]))
+    return order
 
 
 def build_news():
@@ -528,8 +562,12 @@ def build_news():
     for n, chunk in enumerate(pages, 1):
         path = "news/" if n == 1 else f"news/page-{n}/"
         cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat", "技术文章"))}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in chunk)
-        pager = "".join(f'<a class="{"on" if i == n else ""}" href="{r}{("news/" if i == 1 else "news/page-%d/" % i)}">{i}</a>' for i in range(1, len(pages) + 1))
-        body = f'<section class="sec"><div class="wrap"><div class="grid g3">{cards}</div><div class="pager">{pager}</div></div></section>'
+        pager = "".join(f'<a class="{"on" if i == n else ""}" href="{"/en/news/" if i == 1 else "/en/news/page-%d/" % i}">{i}</a>' for i in range(1, len(pages) + 1))
+        chips = ""
+        if n == 1:
+            ch = "".join(f'<a href="{r}news/topic/{CAT_SLUG.get(c, "other")}/">{esc(c)}<b>{len(v)}</b></a>' for c, v in news_by_cat())
+            chips = f'<div class="chips">{ch}</div>'
+        body = f'<section class="sec"><div class="wrap">{chips}<div class="grid g3">{cards}</div><div class="pager">{pager}</div></div></section>'
         html_text = layout("zh", path, ("新闻资讯_变频电源技术文章_选型指南_科嘉电气" if n == 1 else f"新闻资讯_第{n}页_科嘉电气"), "科嘉电气新闻资讯：变频电源、转换电源、变频变压器的技术科普、选型指南、工程应用与运维知识。",
                            "变频电源技术文章,变频电源选型,50Hz转60Hz原理,岸电改造", body, banner="banner-workshop-2.jpg", h1="新闻资讯", sub="技术科普、选型指南与工程应用",
                            crumbs=[("首页", ""), ("新闻资讯", None if n > 1 else "news/")] + ([("第%d页" % n, None)] if n > 1 else []),
@@ -547,6 +585,81 @@ def build_news():
                            crumbs=[("首页", ""), ("新闻资讯", "news/"), (a["title"], None)],
                            jsonld=[ld_article(a), ld_crumb([("首页", ""), ("新闻资讯", "news/"), (a["title"], "news/" + a["slug"] + "/")])] + ([ld_faq(faqs)] if faqs else []))
         reg_write("zh", f"news/{a['slug']}/", html_text, lastmod=a["date"], pr="0.6", kind="news", title=a["title"])
+
+
+def build_news_topics():
+    r = "../"
+    groups = news_by_cat()
+    if not groups:
+        return
+    # 专题总览
+    cards = "".join(f'<a class="card" href="{r}news/topic/{CAT_SLUG.get(c, "other")}/"><div class="bd"><div class="k">{len(v)} 篇</div><h3>{esc(c)}</h3><p>{esc(CAT_DESC.get(c, "相关技术文章"))}</p><span class="go">查看专题 →</span></div></a>' for c, v in groups)
+    body = f'<section class="sec"><div class="wrap"><div class="grid g3">{cards}</div></div></section>'
+    html_text = layout("zh", "news/topic/", "技术专题_变频电源选型与参数解读_科嘉电气",
+                       "科嘉电气技术专题：术语与选型、参数解读、工程应用、选型问答、价格与采购、厂家与交付、对比分析、运维与故障、定制服务、标准与认证。",
+                       "变频电源技术专题,选型指南,参数解读,工程应用", body, banner="banner-workshop-4.jpg", h1="技术专题",
+                       sub="按主题归类的技术文章，便于按问题找答案",
+                       crumbs=[("首页", ""), ("新闻资讯", "news/"), ("技术专题", "news/topic/")],
+                       jsonld=[ld_crumb([("首页", ""), ("新闻资讯", "news/"), ("技术专题", "news/topic/")])])
+    reg_write("zh", "news/topic/", html_text, pr="0.6")
+
+    per = 12
+    for cat, arts in groups:
+        slug = CAT_SLUG.get(cat, "other")
+        pages = [arts[i:i + per] for i in range(0, len(arts), per)] or [[]]
+        for n, chunk in enumerate(pages, 1):
+            path = f"news/topic/{slug}/" if n == 1 else f"news/topic/{slug}/page-{n}/"
+            cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat", ""))}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in chunk)
+            pager = "".join(f'<a class="{"on" if i == n else ""}" href="{r}{("news/topic/%s/" % slug if i == 1 else "news/topic/%s/page-%d/" % (slug, i))}">{i}</a>' for i in range(1, len(pages) + 1))
+            side = "".join(f'<a class="{"on" if c == cat else ""}" href="{r}news/topic/{CAT_SLUG.get(c, "other")}/">{esc(c)}<b>{len(v)}</b></a>' for c, v in groups)
+            inner = f'<div class="side"><div class="box"><h3>技术专题</h3>{side}<div class="tel">选型咨询<b>{C["phone"]}</b>微信同号</div></div><div><div class="grid g3">{cards}</div><div class="pager">{pager}</div></div></div>'
+            body = f'<section class="sec"><div class="wrap">{inner}</div></section>'
+            title = f"{cat}_技术专题_科嘉电气" if n == 1 else f"{cat}_技术专题_第{n}页_科嘉电气"
+            html_text = layout("zh", path, title, f"{cat}：{CAT_DESC.get(cat, '相关技术文章')}，共 {len(arts)} 篇，含选型要点、参数口径与现场做法。",
+                               f"{cat},{arts[0]['title']}", body, banner="banner-workshop-1.jpg", h1=cat,
+                               sub=CAT_DESC.get(cat, "相关技术文章"),
+                               crumbs=[("首页", ""), ("新闻资讯", "news/"), ("技术专题", "news/topic/"), (cat, None if n > 1 else f"news/topic/{slug}/")] + ([("第%d页" % n, None)] if n > 1 else []),
+                               jsonld=[ld_crumb([("首页", ""), ("新闻资讯", "news/"), ("技术专题", "news/topic/"), (cat, f"news/topic/{slug}/")])])
+            reg_write("zh", path, html_text, pr="0.7" if n == 1 else "0.4")
+
+
+def build_en_news():
+    arts = auto_news_en()
+    if not arts:
+        return
+    r = "../"
+    per = 12
+    arts = sorted(arts, key=lambda a: a["date"], reverse=True)
+    pages = [arts[i:i + per] for i in range(0, len(arts), per)] or [[]]
+    for n, chunk in enumerate(pages, 1):
+        path = "news/" if n == 1 else f"news/page-{n}/"
+        cards = "".join(f'<a class="card" href="/en/news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat", "Guide"))}</div><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">Read more →</span></div></a>' for a in chunk)
+        pager = "".join(f'<a class="{"on" if i == n else ""}" href="{"/en/news/" if i == 1 else "/en/news/page-%d/" % i}">{i}</a>' for i in range(1, len(pages) + 1))
+        body = f'<section class="sec"><div class="wrap"><div class="grid g3">{cards}</div><div class="pager">{pager}</div></div></section>'
+        html_text = layout("en", path, ("Technical Articles | Frequency Converter Selection | KEJIA" if n == 1 else f"Technical Articles - Page {n} | KEJIA"),
+                           "Selection guides, specifications and application notes for variable frequency power supplies, 50Hz/60Hz converters, frequency transformers, shore power and 400Hz power supplies.",
+                           "frequency converter selection, variable frequency power supply guide, 50Hz to 60Hz converter application", body,
+                           banner="banner-workshop-2.jpg", h1="Technical Articles" if n == 1 else f"Technical Articles · Page {n}",
+                           sub="Selection guides, specifications and application notes",
+                           crumbs=[("Home", "en/"), ("Articles", None if n > 1 else "en/news/")],
+                           jsonld=[ld_crumb([("Home", "en/"), ("Articles", "en/news/")])])
+        reg_write("en", path, html_text, pr="0.7" if n == 1 else "0.4")
+    for a in arts:
+        paras = "".join(a["body"])
+        faqs = a.get("faq") or []
+        fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(x)}</div></details>' for q, x in faqs)
+        body = f'''<section class="sec"><div class="wrap"><article class="art"><h1>{esc(a["title"])}</h1><div class="meta">{a["date"]} · {esc(a.get("cat", "Guide"))} · KEJIA Technical Team</div><div class="prose">{paras}</div>
+{f'<div class="sh" style="margin-top:34px"><h2>FAQ<small>FAQ</small></h2></div><div class="fq-list">{fq}</div>' if fq else ''}
+<div class="cta" style="margin-top:34px"><div><h3>Need a sized configuration?</h3><p>Send your load list and destination country, we reply with selection advice and a quotation.</p></div><div class="btns"><a class="btn" href="/en/contact/">Send Inquiry</a></div></div></article></div></section>'''
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"],
+               "author": {"@type": "Organization", "name": C["name_en"]}, "publisher": {"@type": "Organization", "@id": BASE + "/#org"},
+               "mainEntityOfPage": BASE + "/en/news/" + a["slug"] + "/"}
+        ttl = a["title"] if len(a["title"]) <= 68 else a["title"][:66].rstrip(" ,-") + "…"
+        html_text = layout("en", f"news/{a['slug']}/", f'{ttl}', a["excerpt"], a["title"], body,
+                           banner="banner-workshop-3.jpg", h1=a.get("cat", "Guide"), sub=a["title"],
+                           crumbs=[("Home", "en/"), ("Articles", "en/news/"), (a["title"], None)],
+                           jsonld=[art, ld_crumb([("Home", "en/"), ("Articles", "en/news/"), (a["title"], "en/news/" + a["slug"] + "/")])] + ([ld_faq(faqs)] if faqs else []))
+        reg_write("en", f"news/{a['slug']}/", html_text, pr="0.6", kind="news")
 
 
 def build_cases():
@@ -821,7 +934,7 @@ def build_en():
 <p class="sub">KEJIA Electric (Shandong Kejia Electric Co., Ltd.) designs and builds AC variable frequency power supplies, 50Hz/60Hz converters, frequency transformers, shore power supplies, PD-free test power supplies and 400Hz medium-frequency power supplies, 5kVA to 2000kVA.</p>
 <div class="btns"><a class="btn" href="contact/">Get a Quote</a><a class="btn gh" href="products/">View Products</a></div></div></section>'''
     sec = f'''<section class="sec"><div class="wrap"><div class="sh"><h2>Products<small>8 PRODUCT LINES</small></h2><a class="more" href="{r}en/products/">All products →</a></div><div class="grid g4">{"".join(f'<a class="card" href="{r}en/products/{p["slug"]}/"><div class="ph"><img src="{r}img/{p["img"]}" alt="{esc(p["en"])}" loading="lazy"></div><div class="bd"><div class="k">{esc(p["series"])}</div><h3>{esc(p["en"])}</h3><p>{esc(p.get("en_summary", p["en"]))}</p><span class="go">Details →</span></div></a>' for p in D.PRODUCTS)}</div></div></section>'''
-    cta = f'''<section class="sec alt"><div class="wrap"><div class="cta"><div><h3>Need help selecting a model?</h3><p>Send us your load list (power, voltage, frequency, application) and we will size the unit and quote.</p></div><div class="btns"><a class="btn" href="{r}en/contact/">Send Inquiry</a><a class="btn gh" href="https://wa.me/{C["whatsapp"].replace("+", "")}">WhatsApp {C["phone_en"]}</a></div></div></div></section>'''
+    cta = f'''<section class="sec alt"><div class="wrap"><div class="cta"><div><h3>Need help selecting a model?</h3><p>Send us your load list (power, voltage, frequency, application) and we will size the unit and quote.</p></div><div class="btns"><a class="btn" href="/en/contact/">Send Inquiry</a><a class="btn gh" href="https://wa.me/{C["whatsapp"].replace("+", "")}">WhatsApp {C["phone_en"]}</a></div></div></div></section>'''
     html_text = layout("en", "", "Variable Frequency Power Supply | 50Hz to 60Hz Converter Manufacturer | KEJIA", "KEJIA Electric manufactures variable frequency power supplies, 50Hz/60Hz frequency converters, frequency transformers, shore power supplies, PD-free test power supplies and 400Hz medium frequency power supplies.",
                        "variable frequency power supply, 50Hz to 60Hz converter, frequency transformer, shore power, 400Hz power supply", hero + sec + cta,
                        jsonld=[ld_crumb([("Home", "en/")])])
@@ -966,6 +1079,7 @@ def main():
     build_solutions()
     build_industries()
     build_news()
+    build_news_topics()
     build_cases()
     build_downloads()
     build_about()
@@ -975,6 +1089,7 @@ def main():
     build_contact_pages()
     build_news_sections()
     build_en()
+    build_en_news()
     build_seo_files()
     build_sitemap_html()
     # 静态资源目录：样册与图片由 workflow 拉取到 ROOT/img、ROOT/assets，这里复制进 dist

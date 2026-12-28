@@ -1,0 +1,31 @@
+date	lang	kw_id	keyword	type	cat	slug	chars	status
+2026-12-29	zh	KW0246	50Hz变60Hz电源	核心词	术语与选型	50-60hz-converter-what-0246	1875	submitted
+2026-12-29	zh	KW0247	60Hz变50Hz电源	核心词	术语与选型	50-60hz-converter-what-0247	1875	submitted
+2026-12-29	zh	KW0295	50Hz转60Hz电源多少钱一台	价格询价长尾	价格与采购	50-60hz-converter-price-0295	1745	submitted
+2026-12-29	zh	KW0301	50Hz转60Hz电源生产厂家	厂家供应商长尾	厂家与交付	50-60hz-converter-factory-0301	1691	submitted
+2026-12-29	zh	KW0327	50Hz变60Hz变压器	核心词	术语与选型	frequency-transformer-what-0327	1778	submitted
+2026-12-29	zh	KW0360	变频变压器价格多少钱一台	价格询价长尾	价格与采购	frequency-transformer-price-0360	1662	submitted
+2026-12-29	zh	KW0364	变频变压器生产厂家	厂家供应商长尾	厂家与交付	frequency-transformer-factory-0364	1622	submitted
+2026-12-29	zh	KW0429	变频电源多少钱一台	价格询价长尾	价格与采购	variable-frequency-power-price-0429	1690	submitted
+2026-12-29	zh	KW0437	三相变频电源厂家	厂家供应商长尾	厂家与交付	variable-frequency-power-factory-0437	1636	submitted
+2026-12-29	zh	KW0257	220V 50Hz转110V 60Hz电源	规格参数长尾	参数解读	50-60hz-converter-spec-0257	1936	submitted
+2026-12-29	zh	KW0258	110V 60Hz转220V 50Hz电源	规格参数长尾	参数解读	50-60hz-converter-spec-0258	1936	submitted
+2026-12-29	zh	KW0259	380V 50Hz转220V 60Hz电源	规格参数长尾	参数解读	50-60hz-converter-spec-0259	1936	submitted
+2026-12-29	zh	KW0275	出口电机测试电源	应用场景长尾	工程应用	50-60hz-converter-app-0275	1688	submitted
+2026-12-29	zh	KW0276	出口机械设备测试电源	应用场景长尾	工程应用	50-60hz-converter-app-0276	1690	submitted
+2026-12-29	zh	KW0277	进口设备国内供电电源	应用场景长尾	工程应用	50-60hz-converter-app-0277	1689	submitted
+2026-12-29	zh	KW0286	50Hz转60Hz用什么设备	疑问解答长尾	选型问答	50-60hz-converter-qa-0286	1560	submitted
+2026-12-29	zh	KW0287	50Hz转60Hz电源能带电机吗	疑问解答长尾	选型问答	50-60hz-converter-qa-0287	1562	submitted
+2026-12-29	zh	KW0288	50Hz转60Hz电源效率多少	疑问解答长尾	选型问答	50-60hz-converter-qa-0288	1561	submitted
+2026-12-29	zh	KW0310	50Hz转60Hz电源和变频器区别	对比辨析长尾	对比分析	50-60hz-converter-compare-0310	1593	submitted
+2026-12-29	zh	KW0311	50Hz转60Hz电源和变压器区别	对比辨析长尾	对比分析	50-60hz-converter-compare-0311	1593	submitted
+2026-12-29	zh	KW0312	频率转换器和变频电源区别	对比辨析长尾	对比分析	50-60hz-converter-compare-0312	1588	submitted
+2026-12-29	zh	KW0318	50Hz转60Hz电源非标定制	定制属性长尾	定制服务	50-60hz-converter-custom-0318	1557	submitted
+2026-12-29	zh	KW0319	大功率频率转换电源定制	定制属性长尾	定制服务	50-60hz-converter-custom-0319	1553	submitted
+2026-12-29	zh	KW0376	非标变频变压器定制	定制属性长尾	定制服务	frequency-transformer-custom-0376	1443	submitted
+2026-12-29	en	EN028	50Hz to 60Hz power converter	核心词	Terminology	variable-frequency-power-what-028	366w	submitted
+2026-12-29	en	EN029	60Hz to 50Hz power converter	核心词	Terminology	variable-frequency-power-what-029	366w	submitted
+2026-12-29	en	EN030	50Hz to 60Hz frequency converter	核心词	Terminology	variable-frequency-power-what-030	366w	submitted
+2026-12-29	en	EN038	50Hz to 60Hz converter manufacturer China	厂家供应商长尾	Supplier	variable-frequency-power-factory-038	367w	submitted
+2026-12-29	en	EN052	three phase variable frequency power supply	规格参数长尾	Specification	variable-frequency-power-spec-052	367w	submitted
+2026-12-29	en	EN058	variable frequency power supply manufacturer	厂家供应商长尾	Supplier	variable-frequency-power-factory-058	366w	submitted

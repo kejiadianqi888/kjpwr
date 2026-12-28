@@ -1,0 +1,4736 @@
+{
+ "updated": "2026-12-29",
+ "count": 473,
+ "items": [
+  {
+   "id": "KW0246",
+   "kw": "50Hz变60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0247",
+   "kw": "60Hz变50Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0248",
+   "kw": "50Hz转60Hz转换器",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "Meta keywords / 正文"
+  },
+  {
+   "id": "KW0249",
+   "kw": "60Hz转50Hz转换器",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "Meta keywords / 正文"
+  },
+  {
+   "id": "KW0250",
+   "kw": "工频转换电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0251",
+   "kw": "静态变频电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0252",
+   "kw": "电源频率转换装置",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0253",
+   "kw": "交流频率转换器",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0254",
+   "kw": "50Hz/60Hz电源转换器",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0255",
+   "kw": "变频变压电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0256",
+   "kw": "旋转变频机组替代电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P2",
+   "pos": "FAQ / 正文"
+  },
+  {
+   "id": "KW0257",
+   "kw": "220V 50Hz转110V 60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0258",
+   "kw": "110V 60Hz转220V 50Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0259",
+   "kw": "380V 50Hz转220V 60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0260",
+   "kw": "380V 50Hz转440V 60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0261",
+   "kw": "380V 50Hz转480V 60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0262",
+   "kw": "440V 60Hz转380V 50Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0263",
+   "kw": "480V 60Hz转380V 50Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0264",
+   "kw": "三相四线50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0265",
+   "kw": "单相50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "参数表上方H2 / 选型表"
+  },
+  {
+   "id": "KW0266",
+   "kw": "5kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0267",
+   "kw": "10kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0268",
+   "kw": "20kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0269",
+   "kw": "30kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0270",
+   "kw": "50kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0271",
+   "kw": "100kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0272",
+   "kw": "200kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0273",
+   "kw": "500kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0274",
+   "kw": "1000kVA 50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "容量选型表 / 正文"
+  },
+  {
+   "id": "KW0275",
+   "kw": "出口电机测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "解决方案页场景H2"
+  },
+  {
+   "id": "KW0276",
+   "kw": "出口机械设备测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "解决方案页场景H2"
+  },
+  {
+   "id": "KW0277",
+   "kw": "进口设备国内供电电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "解决方案页场景H2"
+  },
+  {
+   "id": "KW0278",
+   "kw": "家电出口测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "解决方案页场景H2"
+  },
+  {
+   "id": "KW0279",
+   "kw": "实验室60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "解决方案页场景H2"
+  },
+  {
+   "id": "KW0280",
+   "kw": "质检中心60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "解决方案页场景H2"
+  },
+  {
+   "id": "KW0281",
+   "kw": "电动工具测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表 / 文章"
+  },
+  {
+   "id": "KW0282",
+   "kw": "变压器出口测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表 / 文章"
+  },
+  {
+   "id": "KW0283",
+   "kw": "军工产品测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表 / 文章"
+  },
+  {
+   "id": "KW0284",
+   "kw": "机床出口测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表 / 文章"
+  },
+  {
+   "id": "KW0285",
+   "kw": "电梯设备测试电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表 / 文章"
+  },
+  {
+   "id": "KW0286",
+   "kw": "50Hz转60Hz用什么设备",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0287",
+   "kw": "50Hz转60Hz电源能带电机吗",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0288",
+   "kw": "50Hz转60Hz电源效率多少",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0289",
+   "kw": "50Hz转60Hz电源可以连续运行吗",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0290",
+   "kw": "50Hz转60Hz电源输出纯正弦波吗",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0291",
+   "kw": "50Hz转60Hz电源容量怎么计算",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0292",
+   "kw": "单相220V能转成60Hz吗",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0293",
+   "kw": "50Hz转60Hz电源发热大吗",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0294",
+   "kw": "50Hz转60Hz电源有几种类型",
+   "line": "50Hz/60Hz转换电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0295",
+   "kw": "50Hz转60Hz电源多少钱一台",
+   "line": "50Hz/60Hz转换电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0296",
+   "kw": "50Hz转60Hz电源批发价格",
+   "line": "50Hz/60Hz转换电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0297",
+   "kw": "50Hz/60Hz转换电源厂价",
+   "line": "50Hz/60Hz转换电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0298",
+   "kw": "10kVA 50Hz转60Hz电源价格",
+   "line": "50Hz/60Hz转换电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "产品页报价CTA"
+  },
+  {
+   "id": "KW0299",
+   "kw": "30kVA 50Hz转60Hz电源价格",
+   "line": "50Hz/60Hz转换电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "产品页报价CTA"
+  },
+  {
+   "id": "KW0300",
+   "kw": "100kVA 50Hz转60Hz电源报价",
+   "line": "50Hz/60Hz转换电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "产品页报价CTA"
+  },
+  {
+   "id": "KW0301",
+   "kw": "50Hz转60Hz电源生产厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "联系页 / 页脚"
+  },
+  {
+   "id": "KW0302",
+   "kw": "50Hz转60Hz转换器厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "联系页 / 页脚"
+  },
+  {
+   "id": "KW0303",
+   "kw": "静态变频电源生产厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "联系页 / 页脚"
+  },
+  {
+   "id": "KW0304",
+   "kw": "频率转换电源生产厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "联系页 / 页脚"
+  },
+  {
+   "id": "KW0305",
+   "kw": "三相频率转换电源厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "联系页 / 页脚"
+  },
+  {
+   "id": "KW0306",
+   "kw": "山东频率转换电源厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页地址区"
+  },
+  {
+   "id": "KW0307",
+   "kw": "济南市变频电源生产厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页地址区"
+  },
+  {
+   "id": "KW0308",
+   "kw": "山东静态变频电源厂家",
+   "line": "50Hz/60Hz转换电源",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页地址区"
+  },
+  {
+   "id": "KW0309",
+   "kw": "山东50Hz转60Hz电源供应商",
+   "line": "50Hz/60Hz转换电源",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页地址区"
+  },
+  {
+   "id": "KW0310",
+   "kw": "50Hz转60Hz电源和变频器区别",
+   "line": "50Hz/60Hz转换电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0311",
+   "kw": "50Hz转60Hz电源和变压器区别",
+   "line": "50Hz/60Hz转换电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0312",
+   "kw": "频率转换器和变频电源区别",
+   "line": "50Hz/60Hz转换电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0313",
+   "kw": "静态变频电源和旋转变频机组区别",
+   "line": "50Hz/60Hz转换电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0314",
+   "kw": "50Hz转60Hz电源输出电压不稳",
+   "line": "50Hz/60Hz转换电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "服务支持FAQ / 文章"
+  },
+  {
+   "id": "KW0315",
+   "kw": "频率转换电源过流报警",
+   "line": "50Hz/60Hz转换电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "服务支持FAQ / 文章"
+  },
+  {
+   "id": "KW0316",
+   "kw": "频率转换电源频率漂移",
+   "line": "50Hz/60Hz转换电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "服务支持FAQ / 文章"
+  },
+  {
+   "id": "KW0317",
+   "kw": "50Hz转60Hz电源跳闸原因",
+   "line": "50Hz/60Hz转换电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "服务支持FAQ / 文章"
+  },
+  {
+   "id": "KW0318",
+   "kw": "50Hz转60Hz电源非标定制",
+   "line": "50Hz/60Hz转换电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "定制说明H2"
+  },
+  {
+   "id": "KW0319",
+   "kw": "大功率频率转换电源定制",
+   "line": "50Hz/60Hz转换电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P1",
+   "pos": "定制说明H2"
+  },
+  {
+   "id": "KW0320",
+   "kw": "机架式频率转换电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P2",
+   "pos": "定制说明H2"
+  },
+  {
+   "id": "KW0321",
+   "kw": "户外型50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P2",
+   "pos": "定制说明H2"
+  },
+  {
+   "id": "KW0322",
+   "kw": "船用50Hz转60Hz电源",
+   "line": "50Hz/60Hz转换电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/50-60hz-converter/",
+   "pri": "P2",
+   "pos": "定制说明H2"
+  },
+  {
+   "id": "KW0323",
+   "kw": "50Hz转60Hz电源执行标准",
+   "line": "50Hz/60Hz转换电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0324",
+   "kw": "变频电源CE认证",
+   "line": "50Hz/60Hz转换电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0325",
+   "kw": "频率转换电源出口",
+   "line": "50Hz/60Hz转换电源",
+   "type": "出口外贸词",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "关于我们 / 英文站互链"
+  },
+  {
+   "id": "KW0326",
+   "kw": "静态变频电源外贸",
+   "line": "50Hz/60Hz转换电源",
+   "type": "出口外贸词",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "关于我们 / 英文站互链"
+  },
+  {
+   "id": "KW0327",
+   "kw": "50Hz变60Hz变压器",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0328",
+   "kw": "60Hz变50Hz变压器",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0329",
+   "kw": "变频干式变压器",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0330",
+   "kw": "干式变频变压器",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0331",
+   "kw": "单相变频变压器",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0332",
+   "kw": "三相隔离变频变压器",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0333",
+   "kw": "频率转换用变压器",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0334",
+   "kw": "变频变压器KJ-FT系列",
+   "line": "变频变压器",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P2",
+   "pos": "型号区 / 正文"
+  },
+  {
+   "id": "KW0335",
+   "kw": "380V转440V 60Hz变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0336",
+   "kw": "380V转480V 60Hz变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0337",
+   "kw": "660V变380V 60Hz变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0338",
+   "kw": "600V 60Hz转380V 50Hz变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0339",
+   "kw": "440V 60Hz转380V 50Hz变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0340",
+   "kw": "三相变频隔离变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0341",
+   "kw": "10kVA 变频变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0342",
+   "kw": "30kVA 变频变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0343",
+   "kw": "50kVA 变频变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0344",
+   "kw": "100kVA 变频变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0345",
+   "kw": "200kVA 变频变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0346",
+   "kw": "500kVA 变频变压器",
+   "line": "变频变压器",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0347",
+   "kw": "出口设备用50Hz转60Hz变压器",
+   "line": "变频变压器",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "场景H2"
+  },
+  {
+   "id": "KW0348",
+   "kw": "船用变频变压器",
+   "line": "变频变压器",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "场景H2"
+  },
+  {
+   "id": "KW0349",
+   "kw": "试验站电源变压器",
+   "line": "变频变压器",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P1",
+   "pos": "场景H2"
+  },
+  {
+   "id": "KW0350",
+   "kw": "60Hz电网模拟变压器",
+   "line": "变频变压器",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表"
+  },
+  {
+   "id": "KW0351",
+   "kw": "半导体设备配套变压器",
+   "line": "变频变压器",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表"
+  },
+  {
+   "id": "KW0352",
+   "kw": "光伏逆变器测试用变压器",
+   "line": "变频变压器",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/50-to-60hz/",
+   "pri": "P2",
+   "pos": "场景列表"
+  },
+  {
+   "id": "KW0353",
+   "kw": "变频变压器和普通变压器区别",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0354",
+   "kw": "变频变压器能做稳压吗",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0355",
+   "kw": "变频变压器效率多少",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0356",
+   "kw": "50Hz转60Hz用变压器还是变频电源",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0357",
+   "kw": "变频变压器容量怎么计算",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "对比表 / FAQ"
+  },
+  {
+   "id": "KW0358",
+   "kw": "变频变压器温升多少",
+   "line": "变频变压器",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0359",
+   "kw": "变频变压器能带变频器吗",
+   "line": "变频变压器",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0360",
+   "kw": "变频变压器价格多少钱一台",
+   "line": "变频变压器",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/frequency-transformer/",
+   "pri": "P0",
+   "pos": "产品页报价CTA"
+  },
+  {
+   "id": "KW0361",
+   "kw": "100kVA变频变压器价格",
+   "line": "变频变压器",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "产品页报价CTA"
+  },
+  {
+   "id": "KW0362",
+   "kw": "50Hz转60Hz变压器报价",
+   "line": "变频变压器",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "产品页报价CTA"
+  },
+  {
+   "id": "KW0363",
+   "kw": "变频隔离变压器报价",
+   "line": "变频变压器",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "产品页报价CTA"
+  },
+  {
+   "id": "KW0364",
+   "kw": "变频变压器生产厂家",
+   "line": "变频变压器",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0365",
+   "kw": "干式变频变压器厂家",
+   "line": "变频变压器",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0366",
+   "kw": "三相变频变压器厂家",
+   "line": "变频变压器",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0367",
+   "kw": "山东变频变压器生产厂家",
+   "line": "变频变压器",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0368",
+   "kw": "济南变频变压器生产厂家",
+   "line": "变频变压器",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页"
+  },
+  {
+   "id": "KW0369",
+   "kw": "山东变频隔离变压器厂家",
+   "line": "变频变压器",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页"
+  },
+  {
+   "id": "KW0370",
+   "kw": "变频变压器和自耦变压器区别",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0371",
+   "kw": "干式变频变压器和油浸式区别",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0372",
+   "kw": "变频变压器和普通隔离变压器区别",
+   "line": "变频变压器",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0373",
+   "kw": "变频变压器过热原因",
+   "line": "变频变压器",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0374",
+   "kw": "变频变压器异响原因",
+   "line": "变频变压器",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0375",
+   "kw": "变频变压器绝缘电阻低",
+   "line": "变频变压器",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0376",
+   "kw": "非标变频变压器定制",
+   "line": "变频变压器",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0377",
+   "kw": "690V变频变压器",
+   "line": "变频变压器",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0378",
+   "kw": "大容量变频变压器定制",
+   "line": "变频变压器",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-transformer/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0379",
+   "kw": "变频变压器GB1094标准",
+   "line": "变频变压器",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0380",
+   "kw": "变频变压器IEC60076",
+   "line": "变频变压器",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0381",
+   "kw": "精密变频电源",
+   "line": "变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0382",
+   "kw": "程控变频电源",
+   "line": "变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0383",
+   "kw": "正弦波变频电源",
+   "line": "变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0384",
+   "kw": "数字式变频电源",
+   "line": "变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0385",
+   "kw": "单相变频电源",
+   "line": "变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0386",
+   "kw": "交流变频电源装置",
+   "line": "变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P2",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0387",
+   "kw": "可调频交流电源",
+   "line": "变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P2",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0388",
+   "kw": "0-520V变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0389",
+   "kw": "45-65Hz变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0390",
+   "kw": "三相380V变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0391",
+   "kw": "单相220V变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0392",
+   "kw": "480V变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "参数表 / 选型表"
+  },
+  {
+   "id": "KW0393",
+   "kw": "10kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0394",
+   "kw": "20kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0395",
+   "kw": "30kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0396",
+   "kw": "50kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0397",
+   "kw": "100kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0398",
+   "kw": "200kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0399",
+   "kw": "300kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0400",
+   "kw": "500kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0401",
+   "kw": "1000kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0402",
+   "kw": "2000kVA 变频电源",
+   "line": "变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0403",
+   "kw": "电机出厂测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P1",
+   "pos": "行业/场景H2"
+  },
+  {
+   "id": "KW0404",
+   "kw": "电机老化测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P1",
+   "pos": "行业/场景H2"
+  },
+  {
+   "id": "KW0405",
+   "kw": "新能源汽车电机测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P1",
+   "pos": "行业/场景H2"
+  },
+  {
+   "id": "KW0406",
+   "kw": "高校实验室变频电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P1",
+   "pos": "行业/场景H2"
+  },
+  {
+   "id": "KW0407",
+   "kw": "质检实验室变频电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P1",
+   "pos": "行业/场景H2"
+  },
+  {
+   "id": "KW0408",
+   "kw": "水泵测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0409",
+   "kw": "风机测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0410",
+   "kw": "压缩机测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0411",
+   "kw": "空调测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0412",
+   "kw": "汽车零部件测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0413",
+   "kw": "充电桩测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0414",
+   "kw": "开关电源老化测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0415",
+   "kw": "变压器测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0416",
+   "kw": "军工测试电源",
+   "line": "变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/",
+   "pri": "P2",
+   "pos": "场景卡片"
+  },
+  {
+   "id": "KW0417",
+   "kw": "变频电源和UPS区别",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0418",
+   "kw": "变频电源和逆变器区别",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0419",
+   "kw": "变频电源和稳压电源区别",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0420",
+   "kw": "单相变频电源和三相变频电源区别",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0421",
+   "kw": "变频电源输出是纯正弦波吗",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0422",
+   "kw": "变频电源能带感性负载吗",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0423",
+   "kw": "变频电源可以24小时运行吗",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0424",
+   "kw": "变频电源使用寿命",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0425",
+   "kw": "变频电源能省电吗",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0426",
+   "kw": "变频电源输出电压不稳定怎么办",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0427",
+   "kw": "变频电源需要接地吗",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0428",
+   "kw": "变频电源谐波大吗",
+   "line": "变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答"
+  },
+  {
+   "id": "KW0429",
+   "kw": "变频电源多少钱一台",
+   "line": "变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P0",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0430",
+   "kw": "30kVA变频电源价格",
+   "line": "变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0431",
+   "kw": "100kVA变频电源报价",
+   "line": "变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0432",
+   "kw": "三相变频电源多少钱",
+   "line": "变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0433",
+   "kw": "20kVA变频电源价格",
+   "line": "变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P2",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0434",
+   "kw": "变频电源厂家直销价格",
+   "line": "变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P2",
+   "pos": "报价区块 / 联系页"
+  },
+  {
+   "id": "KW0435",
+   "kw": "变频电源生产厂家排名",
+   "line": "变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页厂家优势区 / 联系页"
+  },
+  {
+   "id": "KW0436",
+   "kw": "国内变频电源厂家",
+   "line": "变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页厂家优势区 / 联系页"
+  },
+  {
+   "id": "KW0437",
+   "kw": "三相变频电源厂家",
+   "line": "变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页厂家优势区 / 联系页"
+  },
+  {
+   "id": "KW0438",
+   "kw": "大功率变频电源厂家",
+   "line": "变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页厂家优势区 / 联系页"
+  },
+  {
+   "id": "KW0439",
+   "kw": "可编程变频电源厂家",
+   "line": "变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "首页厂家优势区 / 联系页"
+  },
+  {
+   "id": "KW0440",
+   "kw": "山东变频电源生产厂家",
+   "line": "变频电源",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页"
+  },
+  {
+   "id": "KW0441",
+   "kw": "济南变频电源生产厂家",
+   "line": "变频电源",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页"
+  },
+  {
+   "id": "KW0442",
+   "kw": "青岛变频电源厂家",
+   "line": "变频电源",
+   "type": "地域长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "关于我们 / 联系页"
+  },
+  {
+   "id": "KW0443",
+   "kw": "变频电源与UPS电源区别",
+   "line": "变频电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0444",
+   "kw": "数字式变频电源与模拟式区别",
+   "line": "变频电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0445",
+   "kw": "变频电源和变压器区别",
+   "line": "变频电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0446",
+   "kw": "变频电源过流保护",
+   "line": "变频电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0447",
+   "kw": "变频电源过压报警",
+   "line": "变频电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0448",
+   "kw": "变频电源过热",
+   "line": "变频电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0449",
+   "kw": "变频电源输出无电压",
+   "line": "变频电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0450",
+   "kw": "变频电源跳闸",
+   "line": "变频电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0451",
+   "kw": "变频电源输入缺相",
+   "line": "变频电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0452",
+   "kw": "可编程变频电源定制",
+   "line": "变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0453",
+   "kw": "非标变频电源定制",
+   "line": "变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0454",
+   "kw": "机柜式变频电源",
+   "line": "变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0455",
+   "kw": "户外变频电源",
+   "line": "变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0456",
+   "kw": "一体式变频电源",
+   "line": "变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/variable-frequency-power/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0457",
+   "kw": "电机试验站电源方案",
+   "line": "变频电源",
+   "type": "行业方案词",
+   "intent": "技术方案",
+   "page": "/solutions/",
+   "pri": "P1",
+   "pos": "方案列表 / 方案页H2"
+  },
+  {
+   "id": "KW0458",
+   "kw": "电机检测线变频电源方案",
+   "line": "变频电源",
+   "type": "行业方案词",
+   "intent": "技术方案",
+   "page": "/solutions/",
+   "pri": "P1",
+   "pos": "方案列表 / 方案页H2"
+  },
+  {
+   "id": "KW0459",
+   "kw": "汽车实验室电源方案",
+   "line": "变频电源",
+   "type": "行业方案词",
+   "intent": "技术方案",
+   "page": "/solutions/",
+   "pri": "P1",
+   "pos": "方案列表 / 方案页H2"
+  },
+  {
+   "id": "KW0460",
+   "kw": "家电检测实验室电源",
+   "line": "变频电源",
+   "type": "行业方案词",
+   "intent": "技术方案",
+   "page": "/solutions/",
+   "pri": "P1",
+   "pos": "方案列表 / 方案页H2"
+  },
+  {
+   "id": "KW0461",
+   "kw": "精密稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0462",
+   "kw": "恒压恒频电源",
+   "line": "交流稳频稳压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0463",
+   "kw": "CVCF电源",
+   "line": "交流稳频稳压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0464",
+   "kw": "交流稳压稳频电源",
+   "line": "交流稳频稳压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0465",
+   "kw": "三相交流稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "正文H2 / Meta"
+  },
+  {
+   "id": "KW0466",
+   "kw": "交流恒频电源",
+   "line": "交流稳频稳压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P2",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0467",
+   "kw": "稳压稳频电源柜",
+   "line": "交流稳频稳压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P2",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0468",
+   "kw": "10kVA 稳频稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0469",
+   "kw": "30kVA 稳频稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0470",
+   "kw": "50kVA 稳频稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0471",
+   "kw": "100kVA 稳频稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0472",
+   "kw": "200kVA 稳频稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0473",
+   "kw": "三相380V稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "参数表"
+  },
+  {
+   "id": "KW0474",
+   "kw": "单相稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "参数表"
+  },
+  {
+   "id": "KW0475",
+   "kw": "0.1%精度稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "参数表"
+  },
+  {
+   "id": "KW0476",
+   "kw": "计量检测稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0477",
+   "kw": "高校实验室稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0478",
+   "kw": "CT设备稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0479",
+   "kw": "通信机房稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0480",
+   "kw": "检测中心稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0481",
+   "kw": "稳压电源怎么选",
+   "line": "交流稳频稳压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0482",
+   "kw": "稳频稳压电源原理",
+   "line": "交流稳频稳压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0483",
+   "kw": "三相稳压电源怎么接线",
+   "line": "交流稳频稳压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0484",
+   "kw": "稳频稳压电源是UPS吗",
+   "line": "交流稳频稳压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0485",
+   "kw": "稳压电源能带电机吗",
+   "line": "交流稳频稳压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0486",
+   "kw": "稳压电源响应时间",
+   "line": "交流稳频稳压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0487",
+   "kw": "稳压电源稳压精度多少",
+   "line": "交流稳频稳压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0488",
+   "kw": "稳压电源价格",
+   "line": "交流稳频稳压电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P0",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0489",
+   "kw": "三相稳压电源价格",
+   "line": "交流稳频稳压电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0490",
+   "kw": "50kVA稳压电源多少钱",
+   "line": "交流稳频稳压电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0491",
+   "kw": "稳频稳压电源生产厂家",
+   "line": "交流稳频稳压电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0492",
+   "kw": "三相稳压电源厂家",
+   "line": "交流稳频稳压电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0493",
+   "kw": "山东稳压电源生产厂家",
+   "line": "交流稳频稳压电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0494",
+   "kw": "稳频稳压电源和隔离变压器区别",
+   "line": "交流稳频稳压电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0495",
+   "kw": "稳压电源和调压器区别",
+   "line": "交流稳频稳压电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0496",
+   "kw": "交流稳压器和稳压电源区别",
+   "line": "交流稳频稳压电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0497",
+   "kw": "稳压电源输出电压波动",
+   "line": "交流稳频稳压电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0498",
+   "kw": "稳压电源报警",
+   "line": "交流稳频稳压电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0499",
+   "kw": "稳压电源跳闸",
+   "line": "交流稳频稳压电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0500",
+   "kw": "非标稳压电源定制",
+   "line": "交流稳频稳压电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0501",
+   "kw": "三相大功率稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0502",
+   "kw": "机架式稳压电源",
+   "line": "交流稳频稳压电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/frequency-voltage-stabilizer/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0503",
+   "kw": "稳压电源CE认证",
+   "line": "交流稳频稳压电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0504",
+   "kw": "船舶岸电电源",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0505",
+   "kw": "港口岸电电源",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0506",
+   "kw": "码头岸电电源",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0507",
+   "kw": "船用岸电装置",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0508",
+   "kw": "船舶岸电箱",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0509",
+   "kw": "低压岸电装置",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0510",
+   "kw": "高压岸电装置",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0511",
+   "kw": "岸电变频装置",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0512",
+   "kw": "岸电电源系统",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0513",
+   "kw": "船岸连接装置",
+   "line": "岸电变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P2",
+   "pos": "正文"
+  },
+  {
+   "id": "KW0514",
+   "kw": "380V转440V 60Hz岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "参数表 / 电压选型表"
+  },
+  {
+   "id": "KW0515",
+   "kw": "380V转400V 50Hz岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "参数表 / 电压选型表"
+  },
+  {
+   "id": "KW0516",
+   "kw": "6kV岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "参数表 / 电压选型表"
+  },
+  {
+   "id": "KW0517",
+   "kw": "10kV岸电变频电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "参数表 / 电压选型表"
+  },
+  {
+   "id": "KW0518",
+   "kw": "60Hz转50Hz岸电改造",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "参数表 / 电压选型表"
+  },
+  {
+   "id": "KW0519",
+   "kw": "400V 50Hz岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "参数表 / 电压选型表"
+  },
+  {
+   "id": "KW0520",
+   "kw": "440V 60Hz岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "参数表 / 电压选型表"
+  },
+  {
+   "id": "KW0521",
+   "kw": "100kVA 岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0522",
+   "kw": "200kVA 岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0523",
+   "kw": "400kVA 岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0524",
+   "kw": "500kVA 岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0525",
+   "kw": "1000kVA 岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0526",
+   "kw": "2000kVA 岸电电源",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "容量选型表"
+  },
+  {
+   "id": "KW0527",
+   "kw": "50Hz转60Hz岸电",
+   "line": "岸电变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P2",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0528",
+   "kw": "集装箱码头岸电",
+   "line": "岸电变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/shore-power-retrofit/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0529",
+   "kw": "港口岸电工程",
+   "line": "岸电变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/shore-power-retrofit/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0530",
+   "kw": "船舶岸电受电装置",
+   "line": "岸电变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/shore-power-retrofit/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0531",
+   "kw": "岸电接入箱",
+   "line": "岸电变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/shore-power-retrofit/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0532",
+   "kw": "散货码头岸电",
+   "line": "岸电变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/shore-power-retrofit/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0533",
+   "kw": "修船厂岸电",
+   "line": "岸电变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/shore-power-retrofit/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0534",
+   "kw": "码头船舶供电",
+   "line": "岸电变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/shore-power-retrofit/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0535",
+   "kw": "岸电电源和岸电箱区别",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0536",
+   "kw": "岸电变频电源原理",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0537",
+   "kw": "岸电电源容量怎么选",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0538",
+   "kw": "船舶岸电为什么用60Hz",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0539",
+   "kw": "岸电电源能并网吗",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0540",
+   "kw": "岸电电源逆功率保护",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0541",
+   "kw": "岸电系统怎么接地",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0542",
+   "kw": "岸电电源标准",
+   "line": "岸电变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0543",
+   "kw": "港口岸电电源价格",
+   "line": "岸电变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0544",
+   "kw": "岸电变频电源多少钱一套",
+   "line": "岸电变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0545",
+   "kw": "岸电变频电源生产厂家",
+   "line": "岸电变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0546",
+   "kw": "岸电改造设备厂家",
+   "line": "岸电变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0547",
+   "kw": "港口岸电设备供应商",
+   "line": "岸电变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0548",
+   "kw": "移动式岸电电源",
+   "line": "岸电变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0549",
+   "kw": "集装箱式岸电电源",
+   "line": "岸电变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0550",
+   "kw": "户外岸电一体柜",
+   "line": "岸电变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0551",
+   "kw": "岸电电源防护等级",
+   "line": "岸电变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0552",
+   "kw": "岸电电源IP54",
+   "line": "岸电变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/shore-power/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0553",
+   "kw": "岸电电源国标",
+   "line": "岸电变频电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0554",
+   "kw": "岸电系统技术标准",
+   "line": "岸电变频电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0555",
+   "kw": "岸电变频电源和普通变频电源区别",
+   "line": "岸电变频电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0556",
+   "kw": "岸电改造用变压器还是变频电源",
+   "line": "岸电变频电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0557",
+   "kw": "局部放电试验电源",
+   "line": "无局放试验变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0558",
+   "kw": "变压器局放试验电源",
+   "line": "无局放试验变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0559",
+   "kw": "无局放高压试验电源",
+   "line": "无局放试验变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0560",
+   "kw": "高压试验变频电源",
+   "line": "无局放试验变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0561",
+   "kw": "倍频试验电源",
+   "line": "无局放试验变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P2",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0562",
+   "kw": "无局放电源装置",
+   "line": "无局放试验变频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0563",
+   "kw": "100kVA无局放变频电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0564",
+   "kw": "200kVA局放试验电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0565",
+   "kw": "300kVA无局放试验电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0566",
+   "kw": "500kVA局放试验变频电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0567",
+   "kw": "150Hz局放试验电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0568",
+   "kw": "200Hz感应耐压电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0569",
+   "kw": "100Hz倍频试验电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0570",
+   "kw": "50-200Hz试验电源",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0571",
+   "kw": "无局放电源THD要求",
+   "line": "无局放试验变频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P2",
+   "pos": "参数表"
+  },
+  {
+   "id": "KW0572",
+   "kw": "变压器出厂试验电源",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0573",
+   "kw": "变压器感应耐压试验",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0574",
+   "kw": "变压器局放试验",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0575",
+   "kw": "GIS局放试验",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0576",
+   "kw": "互感器局部放电试验",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0577",
+   "kw": "试验站电源系统",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0578",
+   "kw": "电抗器试验电源",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0579",
+   "kw": "高压开关柜试验",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0580",
+   "kw": "电缆耐压试验",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0581",
+   "kw": "电力变压器试验",
+   "line": "无局放试验变频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/transformer-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0582",
+   "kw": "局放试验电源和普通变频电源区别",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0583",
+   "kw": "无局放变频电源原理",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0584",
+   "kw": "局放试验电源频率怎么选",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0585",
+   "kw": "局放试验电源容量怎么算",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0586",
+   "kw": "局放试验电源干扰怎么解决",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0587",
+   "kw": "感应耐压试验频率多少",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0588",
+   "kw": "局放试验电源THD要求",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0589",
+   "kw": "局放试验电源选型",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0590",
+   "kw": "局放试验电源和发电机组区别",
+   "line": "无局放试验变频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0591",
+   "kw": "局放试验电源价格",
+   "line": "无局放试验变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P0",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0592",
+   "kw": "无局放变频电源多少钱",
+   "line": "无局放试验变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0593",
+   "kw": "100kVA局放试验电源价格",
+   "line": "无局放试验变频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P2",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0594",
+   "kw": "无局放试验电源生产厂家",
+   "line": "无局放试验变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0595",
+   "kw": "局放试验电源厂家",
+   "line": "无局放试验变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0596",
+   "kw": "无局放变频电源哪家好",
+   "line": "无局放试验变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0597",
+   "kw": "山东局放试验电源厂家",
+   "line": "无局放试验变频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0598",
+   "kw": "局放试验电源和普通电源区别",
+   "line": "无局放试验变频电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0599",
+   "kw": "局放试验电源定制",
+   "line": "无局放试验变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0600",
+   "kw": "无局放试验电源改造",
+   "line": "无局放试验变频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/pd-free-test-power/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0601",
+   "kw": "局放试验电源局放量要求",
+   "line": "无局放试验变频电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0602",
+   "kw": "局放试验电源标准",
+   "line": "无局放试验变频电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0603",
+   "kw": "宽频电源",
+   "line": "交流调频调压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0604",
+   "kw": "宽频变频电源",
+   "line": "交流调频调压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0605",
+   "kw": "高频变频电源",
+   "line": "交流调频调压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0606",
+   "kw": "可调频率电源",
+   "line": "交流调频调压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0607",
+   "kw": "调频电源",
+   "line": "交流调频调压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0608",
+   "kw": "交流调频调压装置",
+   "line": "交流调频调压电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P2",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0609",
+   "kw": "1000Hz变频电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0610",
+   "kw": "2000Hz变频电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0611",
+   "kw": "0-1000Hz可调电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0612",
+   "kw": "45-2000Hz变频电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0613",
+   "kw": "0-400Hz变频电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0614",
+   "kw": "0-500Hz变频电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0615",
+   "kw": "宽频交流电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0616",
+   "kw": "三相调频调压电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "参数表 / 频率选型表"
+  },
+  {
+   "id": "KW0617",
+   "kw": "单相调频电源",
+   "line": "交流调频调压电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P2",
+   "pos": "参数表"
+  },
+  {
+   "id": "KW0618",
+   "kw": "传感器测试电源",
+   "line": "交流调频调压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0619",
+   "kw": "变压器宽频试验电源",
+   "line": "交流调频调压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0620",
+   "kw": "电机高频测试电源",
+   "line": "交流调频调压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0621",
+   "kw": "军工宽频电源",
+   "line": "交流调频调压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0622",
+   "kw": "科研宽频电源",
+   "line": "交流调频调压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0623",
+   "kw": "航空电子测试电源",
+   "line": "交流调频调压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0624",
+   "kw": "高校科研变频电源",
+   "line": "交流调频调压电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/industries/power-test/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0625",
+   "kw": "调频调压电源和变频电源区别",
+   "line": "交流调频调压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0626",
+   "kw": "宽频电源频率范围",
+   "line": "交流调频调压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0627",
+   "kw": "调频电源怎么调频率",
+   "line": "交流调频调压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0628",
+   "kw": "变频电源最高频率多少",
+   "line": "交流调频调压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0629",
+   "kw": "宽频电源可以带什么负载",
+   "line": "交流调频调压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0630",
+   "kw": "调频调压电源输出波形",
+   "line": "交流调频调压电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0631",
+   "kw": "宽频电源价格",
+   "line": "交流调频调压电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0632",
+   "kw": "2000Hz变频电源价格",
+   "line": "交流调频调压电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0633",
+   "kw": "1000Hz变频电源价格",
+   "line": "交流调频调压电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P2",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0634",
+   "kw": "调频调压电源生产厂家",
+   "line": "交流调频调压电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0635",
+   "kw": "宽频电源厂家",
+   "line": "交流调频调压电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0636",
+   "kw": "山东宽频电源厂家",
+   "line": "交流调频调压电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0637",
+   "kw": "调频调压电源定制",
+   "line": "交流调频调压电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0638",
+   "kw": "2000Hz变频电源定制",
+   "line": "交流调频调压电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/adjustable-freq-voltage/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0639",
+   "kw": "调频调压电源过流",
+   "line": "交流调频调压电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0640",
+   "kw": "宽频电源CE认证",
+   "line": "交流调频调压电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0641",
+   "kw": "400Hz航空地面电源",
+   "line": "400Hz中频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P0",
+   "pos": "Title / H1"
+  },
+  {
+   "id": "KW0642",
+   "kw": "400Hz中频静变电源",
+   "line": "400Hz中频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0643",
+   "kw": "航空地面静变电源",
+   "line": "400Hz中频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0644",
+   "kw": "飞机地面电源",
+   "line": "400Hz中频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0645",
+   "kw": "400Hz地面电源",
+   "line": "400Hz中频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0646",
+   "kw": "400Hz逆变电源",
+   "line": "400Hz中频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0647",
+   "kw": "中频电源装置",
+   "line": "400Hz中频电源",
+   "type": "核心词",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "正文H2"
+  },
+  {
+   "id": "KW0648",
+   "kw": "30kVA 400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0649",
+   "kw": "60kVA 400Hz中频电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0650",
+   "kw": "90kVA 400Hz地面电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0651",
+   "kw": "120kVA 400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0652",
+   "kw": "200kVA 400Hz中频电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0653",
+   "kw": "400Hz 115V电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0654",
+   "kw": "400Hz 200V电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0655",
+   "kw": "三相400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "参数表 / 容量选型表"
+  },
+  {
+   "id": "KW0656",
+   "kw": "单相400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P2",
+   "pos": "参数表"
+  },
+  {
+   "id": "KW0657",
+   "kw": "400Hz 0-520V可调",
+   "line": "400Hz中频电源",
+   "type": "规格参数长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P2",
+   "pos": "参数表"
+  },
+  {
+   "id": "KW0658",
+   "kw": "机场地面电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0659",
+   "kw": "机库400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0660",
+   "kw": "飞机维修400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0661",
+   "kw": "航空测试400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0662",
+   "kw": "飞机地面保障电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P1",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0663",
+   "kw": "航空电子设备测试",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0664",
+   "kw": "航空电机测试电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0665",
+   "kw": "军工400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0666",
+   "kw": "直升机地面电源",
+   "line": "400Hz中频电源",
+   "type": "应用场景长尾",
+   "intent": "技术方案",
+   "page": "/solutions/aviation-400hz/",
+   "pri": "P2",
+   "pos": "应用场景H2 / 行业页"
+  },
+  {
+   "id": "KW0667",
+   "kw": "400Hz电源为什么用400Hz",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0668",
+   "kw": "400Hz中频电源原理",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0669",
+   "kw": "400Hz电源和50Hz电源区别",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0670",
+   "kw": "400Hz电源容量怎么选",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0671",
+   "kw": "400Hz静变电源和旋转式区别",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P1",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0672",
+   "kw": "飞机地面电源标准",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0673",
+   "kw": "400Hz电源能带多大负载",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0674",
+   "kw": "400Hz电源115V还是200V",
+   "line": "400Hz中频电源",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0675",
+   "kw": "400Hz电源价格",
+   "line": "400Hz中频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P0",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0676",
+   "kw": "90kVA 400Hz地面电源价格",
+   "line": "400Hz中频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0677",
+   "kw": "机场400Hz电源多少钱",
+   "line": "400Hz中频电源",
+   "type": "价格询价长尾",
+   "intent": "价格询价",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "报价区块"
+  },
+  {
+   "id": "KW0678",
+   "kw": "400Hz中频电源生产厂家",
+   "line": "400Hz中频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0679",
+   "kw": "机场400Hz电源厂家",
+   "line": "400Hz中频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0680",
+   "kw": "山东400Hz电源厂家",
+   "line": "400Hz中频电源",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0681",
+   "kw": "400Hz电源定制",
+   "line": "400Hz中频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0682",
+   "kw": "移动式400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P1",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0683",
+   "kw": "拖车式400Hz电源",
+   "line": "400Hz中频电源",
+   "type": "定制属性长尾",
+   "intent": "选型采购",
+   "page": "/products/400hz-medium-frequency/",
+   "pri": "P2",
+   "pos": "产品页定制说明H2"
+  },
+  {
+   "id": "KW0684",
+   "kw": "400Hz电源过载保护",
+   "line": "400Hz中频电源",
+   "type": "故障维护长尾",
+   "intent": "售后维修",
+   "page": "/contact/service/",
+   "pri": "P2",
+   "pos": "FAQ / 服务支持页"
+  },
+  {
+   "id": "KW0685",
+   "kw": "400Hz电源标准",
+   "line": "400Hz中频电源",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  },
+  {
+   "id": "KW0686",
+   "kw": "400Hz静变电源和旋转式电源区别",
+   "line": "400Hz中频电源",
+   "type": "对比辨析长尾",
+   "intent": "选型采购",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 对比表H2"
+  },
+  {
+   "id": "KW0687",
+   "kw": "科嘉电气",
+   "line": "通用/品牌",
+   "type": "品牌词",
+   "intent": "品牌认知",
+   "page": "/",
+   "pri": "P1",
+   "pos": "首页Title / 页脚"
+  },
+  {
+   "id": "KW0688",
+   "kw": "科嘉变频电源",
+   "line": "通用/品牌",
+   "type": "品牌词",
+   "intent": "品牌认知",
+   "page": "/",
+   "pri": "P1",
+   "pos": "首页Title / 页脚"
+  },
+  {
+   "id": "KW0689",
+   "kw": "科嘉电气官网",
+   "line": "通用/品牌",
+   "type": "品牌词",
+   "intent": "品牌认知",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "关于我们 / 页脚"
+  },
+  {
+   "id": "KW0690",
+   "kw": "山东科嘉电气",
+   "line": "通用/品牌",
+   "type": "品牌词",
+   "intent": "品牌认知",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "关于我们 / 页脚"
+  },
+  {
+   "id": "KW0691",
+   "kw": "山东科嘉电气有限公司",
+   "line": "通用/品牌",
+   "type": "品牌词",
+   "intent": "品牌认知",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "关于我们 / 页脚"
+  },
+  {
+   "id": "KW0692",
+   "kw": "科嘉电气怎么样",
+   "line": "通用/品牌",
+   "type": "品牌词",
+   "intent": "品牌认知",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "关于我们 / 页脚"
+  },
+  {
+   "id": "KW0693",
+   "kw": "科嘉电气变频电源",
+   "line": "通用/品牌",
+   "type": "品牌词",
+   "intent": "品牌认知",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "关于我们 / 页脚"
+  },
+  {
+   "id": "KW0694",
+   "kw": "变频电源十大品牌",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P1",
+   "pos": "品牌文章 / 关于我们"
+  },
+  {
+   "id": "KW0695",
+   "kw": "变频电源品牌排行",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P1",
+   "pos": "品牌文章 / 关于我们"
+  },
+  {
+   "id": "KW0696",
+   "kw": "稳频稳压电源品牌",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "品牌文章 / 关于我们"
+  },
+  {
+   "id": "KW0697",
+   "kw": "工业变频电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P0",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0698",
+   "kw": "特种电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0699",
+   "kw": "交流电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0700",
+   "kw": "试验电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0701",
+   "kw": "电源柜成套厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0702",
+   "kw": "大功率交流电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0703",
+   "kw": "电力试验设备厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0704",
+   "kw": "船用电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0705",
+   "kw": "航空地面电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0706",
+   "kw": "中频电源厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/contact/",
+   "pri": "P1",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0707",
+   "kw": "变频电源OEM代工",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0708",
+   "kw": "变频电源系统集成商",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0709",
+   "kw": "变频电源维修厂家",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0710",
+   "kw": "变频电源出口厂家",
+   "line": "通用/品牌",
+   "type": "出口外贸词",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "英文站 / 关于我们"
+  },
+  {
+   "id": "KW0711",
+   "kw": "变频电源外贸出口",
+   "line": "通用/品牌",
+   "type": "出口外贸词",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "英文站 / 关于我们"
+  },
+  {
+   "id": "KW0712",
+   "kw": "变频变压器厂家排名",
+   "line": "通用/品牌",
+   "type": "厂家供应商长尾",
+   "intent": "厂家比选",
+   "page": "/about/",
+   "pri": "P2",
+   "pos": "首页优势区 / 联系页"
+  },
+  {
+   "id": "KW0713",
+   "kw": "变频电源选型",
+   "line": "通用/品牌",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0714",
+   "kw": "变频电源参数表",
+   "line": "通用/品牌",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/downloads/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0715",
+   "kw": "变频电源说明书",
+   "line": "通用/品牌",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/downloads/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0716",
+   "kw": "变频电源原理图",
+   "line": "通用/品牌",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0717",
+   "kw": "变频电源保养",
+   "line": "通用/品牌",
+   "type": "疑问解答长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ问答 / 文章小标题"
+  },
+  {
+   "id": "KW0718",
+   "kw": "电源设备出口认证",
+   "line": "通用/品牌",
+   "type": "标准认证长尾",
+   "intent": "技术方案",
+   "page": "/faq/",
+   "pri": "P2",
+   "pos": "FAQ / 文章"
+  }
+ ]
+}

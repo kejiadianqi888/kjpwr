@@ -144,9 +144,14 @@ footer.ft{background:#2b2b2b;color:#adadad;font-size:13.5px;margin-top:0}
 .subnav .wrap{display:flex;gap:2px;flex-wrap:wrap}
 .subnav a{display:block;padding:13px 22px;font-size:14.5px;color:#555}
 .subnav a.on,.subnav a:hover{background:var(--b);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.chips a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #e2e8dc;border-radius:3px;font-size:14px;color:#3d4a34;background:#fff}
+.chips a:hover{border-color:var(--b);color:var(--b);background:#f6fbf3}
+.chips a b{font-size:12px;color:#8c9a84;font-weight:400}
 .side{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start}
 .side .box{border:1px solid #e9e9e9}
 .side .box h3{margin:0;padding:14px 18px;background:var(--b);color:#fff;font-size:16px;font-weight:700}
+.side .box a b{margin-left:6px;color:#8c9a84;font-size:12px;font-weight:400}
 .side .box a{display:block;padding:12px 18px;border-bottom:1px solid #f0f0f0;font-size:14.5px;color:#444}
 .side .box a:hover,.side .box a.on{background:#f4faf1;color:var(--b)}
 .side .box .tel{padding:16px 18px;background:#f7fbf4;font-size:13px;color:#666}

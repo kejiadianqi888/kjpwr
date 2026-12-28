@@ -1,0 +1,212 @@
+[
+ {
+  "kw_id": "EN028",
+  "kw": "50Hz to 60Hz power converter",
+  "type": "核心词",
+  "cat": "Terminology",
+  "slug": "variable-frequency-power-what-028",
+  "title": "50Hz to 60Hz power converter | Selection Guide | KEJIA Electric",
+  "excerpt": "50Hz to 60Hz power converter is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to si",
+  "date": "2026-12-29",
+  "body": [
+   "<p>50Hz to 60Hz power converter is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to size it, and which data you should send before asking for a quotation.</p>",
+   "<p>The product line involved is the Variable Frequency Power Supply (KJ-VF 系列). Typical ratings: capacity 10kVA～2000kVA, output voltage 0～300V（相电压）／0～520V（线电压）连续可调, output frequency 45～65Hz 连续可调，定频 50/60Hz, waveform 纯正弦波，THD≤2%. These four numbers decide whether a model can actually run your load, so check them before comparing prices.</p>",
+   "<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
+   "<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
+   "<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
+   "<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
+   "<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
+   "<p>Product data: <a href=\"/en/products/variable-frequency-power/\">Variable Frequency Power Supply</a> · <a href=\"/en/products/50-60hz-converter/\">related page</a> · <a href=\"/en/contact/\">request a quote</a></p>"
+  ],
+  "faq": [
+   [
+    "What is the difference between 50hz to 60hz power converter and a VFD?",
+    "A VFD drives a motor and controls torque; this equipment delivers a settable voltage and frequency sine wave for powering or testing loads, with priority on waveform quality rather than motor control."
+   ],
+   [
+    "How do I choose the capacity?",
+    "Total the simultaneous load, add 10% for resistive loads or 1.5-3x for inductive loads with high starting current, then verify against nameplate current."
+   ],
+   [
+    "Can the output voltage and frequency be customized?",
+    "Yes. Standard output is 0～300V（相电压）／0～520V（线电压）连续可调 at 45～65Hz 连续可调，定频 50/60Hz; non-standard voltage, frequency and interface requirements are agreed in the technical annex."
+   ]
+  ],
+  "words": 366
+ },
+ {
+  "kw_id": "EN029",
+  "kw": "60Hz to 50Hz power converter",
+  "type": "核心词",
+  "cat": "Terminology",
+  "slug": "variable-frequency-power-what-029",
+  "title": "60Hz to 50Hz power converter | Selection Guide | KEJIA Electric",
+  "excerpt": "60Hz to 50Hz power converter is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to si",
+  "date": "2026-12-29",
+  "body": [
+   "<p>60Hz to 50Hz power converter is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to size it, and which data you should send before asking for a quotation.</p>",
+   "<p>The product line involved is the Variable Frequency Power Supply (KJ-VF 系列). Typical ratings: capacity 10kVA～2000kVA, output voltage 0～300V（相电压）／0～520V（线电压）连续可调, output frequency 45～65Hz 连续可调，定频 50/60Hz, waveform 纯正弦波，THD≤2%. These four numbers decide whether a model can actually run your load, so check them before comparing prices.</p>",
+   "<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
+   "<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
+   "<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
+   "<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
+   "<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
+   "<p>Product data: <a href=\"/en/products/variable-frequency-power/\">Variable Frequency Power Supply</a> · <a href=\"/en/products/50-60hz-converter/\">related page</a> · <a href=\"/en/contact/\">request a quote</a></p>"
+  ],
+  "faq": [
+   [
+    "What is the difference between 60hz to 50hz power converter and a VFD?",
+    "A VFD drives a motor and controls torque; this equipment delivers a settable voltage and frequency sine wave for powering or testing loads, with priority on waveform quality rather than motor control."
+   ],
+   [
+    "How do I choose the capacity?",
+    "Total the simultaneous load, add 10% for resistive loads or 1.5-3x for inductive loads with high starting current, then verify against nameplate current."
+   ],
+   [
+    "Can the output voltage and frequency be customized?",
+    "Yes. Standard output is 0～300V（相电压）／0～520V（线电压）连续可调 at 45～65Hz 连续可调，定频 50/60Hz; non-standard voltage, frequency and interface requirements are agreed in the technical annex."
+   ]
+  ],
+  "words": 366
+ },
+ {
+  "kw_id": "EN030",
+  "kw": "50Hz to 60Hz frequency converter",
+  "type": "核心词",
+  "cat": "Terminology",
+  "slug": "variable-frequency-power-what-030",
+  "title": "50Hz to 60Hz frequency converter | Selection Guide | KEJIA Electric",
+  "excerpt": "50Hz to 60Hz frequency converter is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how t",
+  "date": "2026-12-29",
+  "body": [
+   "<p>50Hz to 60Hz frequency converter is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to size it, and which data you should send before asking for a quotation.</p>",
+   "<p>The product line involved is the Variable Frequency Power Supply (KJ-VF 系列). Typical ratings: capacity 10kVA～2000kVA, output voltage 0～300V（相电压）／0～520V（线电压）连续可调, output frequency 45～65Hz 连续可调，定频 50/60Hz, waveform 纯正弦波，THD≤2%. These four numbers decide whether a model can actually run your load, so check them before comparing prices.</p>",
+   "<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
+   "<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
+   "<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
+   "<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
+   "<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
+   "<p>Product data: <a href=\"/en/products/variable-frequency-power/\">Variable Frequency Power Supply</a> · <a href=\"/en/products/50-60hz-converter/\">related page</a> · <a href=\"/en/contact/\">request a quote</a></p>"
+  ],
+  "faq": [
+   [
+    "What is the difference between 50hz to 60hz frequency converter and a VFD?",
+    "A VFD drives a motor and controls torque; this equipment delivers a settable voltage and frequency sine wave for powering or testing loads, with priority on waveform quality rather than motor control."
+   ],
+   [
+    "How do I choose the capacity?",
+    "Total the simultaneous load, add 10% for resistive loads or 1.5-3x for inductive loads with high starting current, then verify against nameplate current."
+   ],
+   [
+    "Can the output voltage and frequency be customized?",
+    "Yes. Standard output is 0～300V（相电压）／0～520V（线电压）连续可调 at 45～65Hz 连续可调，定频 50/60Hz; non-standard voltage, frequency and interface requirements are agreed in the technical annex."
+   ]
+  ],
+  "words": 366
+ },
+ {
+  "kw_id": "EN038",
+  "kw": "50Hz to 60Hz converter manufacturer China",
+  "type": "厂家供应商长尾",
+  "cat": "Supplier",
+  "slug": "variable-frequency-power-factory-038",
+  "title": "50Hz to 60Hz converter manufacturer China | Selection Guide | KEJIA Electric",
+  "excerpt": "50Hz to 60Hz converter manufacturer China is one of the questions we receive most often from overseas buyers. This page explains what the equipment do",
+  "date": "2026-12-29",
+  "body": [
+   "<p>50Hz to 60Hz converter manufacturer China is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to size it, and which data you should send before asking for a quotation.</p>",
+   "<p>The product line involved is the Variable Frequency Power Supply (KJ-VF 系列). Typical ratings: capacity 10kVA～2000kVA, output voltage 0～300V（相电压）／0～520V（线电压）连续可调, output frequency 45～65Hz 连续可调，定频 50/60Hz, waveform 纯正弦波，THD≤2%. These four numbers decide whether a model can actually run your load, so check them before comparing prices.</p>",
+   "<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
+   "<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
+   "<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
+   "<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
+   "<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
+   "<p>Product data: <a href=\"/en/products/variable-frequency-power/\">Variable Frequency Power Supply</a> · <a href=\"/en/contact/\">related page</a> · <a href=\"/en/contact/\">request a quote</a></p>"
+  ],
+  "faq": [
+   [
+    "What is the difference between 50hz to 60hz converter manufacturer china and a VFD?",
+    "A VFD drives a motor and controls torque; this equipment delivers a settable voltage and frequency sine wave for powering or testing loads, with priority on waveform quality rather than motor control."
+   ],
+   [
+    "How do I choose the capacity?",
+    "Total the simultaneous load, add 10% for resistive loads or 1.5-3x for inductive loads with high starting current, then verify against nameplate current."
+   ],
+   [
+    "Can the output voltage and frequency be customized?",
+    "Yes. Standard output is 0～300V（相电压）／0～520V（线电压）连续可调 at 45～65Hz 连续可调，定频 50/60Hz; non-standard voltage, frequency and interface requirements are agreed in the technical annex."
+   ]
+  ],
+  "words": 367
+ },
+ {
+  "kw_id": "EN052",
+  "kw": "three phase variable frequency power supply",
+  "type": "规格参数长尾",
+  "cat": "Specification",
+  "slug": "variable-frequency-power-spec-052",
+  "title": "three phase variable frequency power supply | Selection Guide | KEJIA Electric",
+  "excerpt": "three phase variable frequency power supply is one of the questions we receive most often from overseas buyers. This page explains what the equipment",
+  "date": "2026-12-29",
+  "body": [
+   "<p>three phase variable frequency power supply is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to size it, and which data you should send before asking for a quotation.</p>",
+   "<p>The product line involved is the Variable Frequency Power Supply (KJ-VF 系列). Typical ratings: capacity 10kVA～2000kVA, output voltage 0～300V（相电压）／0～520V（线电压）连续可调, output frequency 45～65Hz 连续可调，定频 50/60Hz, waveform 纯正弦波，THD≤2%. These four numbers decide whether a model can actually run your load, so check them before comparing prices.</p>",
+   "<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
+   "<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
+   "<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
+   "<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
+   "<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
+   "<p>Product data: <a href=\"/en/products/variable-frequency-power/\">Variable Frequency Power Supply</a> · <a href=\"/en/products/variable-frequency-power/\">related page</a> · <a href=\"/en/contact/\">request a quote</a></p>"
+  ],
+  "faq": [
+   [
+    "What is the difference between three phase variable frequency power supply and a VFD?",
+    "A VFD drives a motor and controls torque; this equipment delivers a settable voltage and frequency sine wave for powering or testing loads, with priority on waveform quality rather than motor control."
+   ],
+   [
+    "How do I choose the capacity?",
+    "Total the simultaneous load, add 10% for resistive loads or 1.5-3x for inductive loads with high starting current, then verify against nameplate current."
+   ],
+   [
+    "Can the output voltage and frequency be customized?",
+    "Yes. Standard output is 0～300V（相电压）／0～520V（线电压）连续可调 at 45～65Hz 连续可调，定频 50/60Hz; non-standard voltage, frequency and interface requirements are agreed in the technical annex."
+   ]
+  ],
+  "words": 367
+ },
+ {
+  "kw_id": "EN058",
+  "kw": "variable frequency power supply manufacturer",
+  "type": "厂家供应商长尾",
+  "cat": "Supplier",
+  "slug": "variable-frequency-power-factory-058",
+  "title": "variable frequency power supply manufacturer | Selection Guide | KEJIA Electric",
+  "excerpt": "variable frequency power supply manufacturer is one of the questions we receive most often from overseas buyers. This page explains what the equipment",
+  "date": "2026-12-29",
+  "body": [
+   "<p>variable frequency power supply manufacturer is one of the questions we receive most often from overseas buyers. This page explains what the equipment does, how to size it, and which data you should send before asking for a quotation.</p>",
+   "<p>The product line involved is the Variable Frequency Power Supply (KJ-VF 系列). Typical ratings: capacity 10kVA～2000kVA, output voltage 0～300V（相电压）／0～520V（线电压）连续可调, output frequency 45～65Hz 连续可调，定频 50/60Hz, waveform 纯正弦波，THD≤2%. These four numbers decide whether a model can actually run your load, so check them before comparing prices.</p>",
+   "<p>Sizing comes first. Add up every load that will run at the same time, apply a simultaneity factor, and then add margin for starting current. Resistive loads need about 10% headroom; motors, transformers and other inductive loads usually need 1.5 to 3 times their rated power for starting. If the load list is unclear, the safest approach is to send the nameplate data and let the factory calculate.</p>",
+   "<p>Next, define the electrical interface. Confirm whether the site supply is single phase 220V or three phase 380V, whether a neutral is required, and what output voltage and frequency the load expects. For export projects, the destination grid standard matters: 60Hz countries, 400V/440V/480V distribution, and local plug or terminal conventions all affect the configuration.</p>",
+   "<p>Protection and communication are configuration items rather than afterthoughts. Over-current, over-voltage, under-voltage, over-temperature and short-circuit protection should be coordinated with the site emergency stop circuit. Where the unit must report to a PLC or SCADA system, RS485 or LAN with Modbus is available and the point list is agreed in the technical annex.</p>",
+   "<p>On delivery you should receive more than a cabinet: the user manual, electrical schematic, wiring diagram, parameter table, protection settings record and factory test record. These documents make on-site maintenance possible without waiting for a service visit. We recommend a three-stage acceptance test: no-load (voltage, frequency, waveform), on-load (rated load for 30 minutes with temperature rise recorded), and protection (simulated over-current and over-temperature).</p>",
+   "<p>If you are still comparing options, send us the load list (power, starting method, voltage, frequency, duty cycle) plus the destination country. We will come back with a sized configuration and a quotation instead of a generic price list.</p>",
+   "<p>Product data: <a href=\"/en/products/variable-frequency-power/\">Variable Frequency Power Supply</a> · <a href=\"/en/contact/\">related page</a> · <a href=\"/en/contact/\">request a quote</a></p>"
+  ],
+  "faq": [
+   [
+    "What is the difference between variable frequency power supply manufacturer and a VFD?",
+    "A VFD drives a motor and controls torque; this equipment delivers a settable voltage and frequency sine wave for powering or testing loads, with priority on waveform quality rather than motor control."
+   ],
+   [
+    "How do I choose the capacity?",
+    "Total the simultaneous load, add 10% for resistive loads or 1.5-3x for inductive loads with high starting current, then verify against nameplate current."
+   ],
+   [
+    "Can the output voltage and frequency be customized?",
+    "Yes. Standard output is 0～300V（相电压）／0～520V（线电压）连续可调 at 45～65Hz 连续可调，定频 50/60Hz; non-standard voltage, frequency and interface requirements are agreed in the technical annex."
+   ]
+  ],
+  "words": 366
+ }
+]
