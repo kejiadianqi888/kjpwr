@@ -15,25 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download site bundle
-        continue-on-error: true
+      - name: Probe
         run: |
-          code=$(curl -sSL -A "Mozilla/5.0" -m 120 -o /tmp/kjpwr.tar.gz -w "%{http_code}" "https://aka.doubaocdn.com/s/kxObADAfal" || echo "ERR$?")
-          echo "curl=$code size=$(stat -c %s /tmp/kjpwr.tar.gz 2>/dev/null || echo 0)" > bootstrap-status.txt
-      - name: Extract
-        continue-on-error: true
-        run: |
-          if tar tzf /tmp/kjpwr.tar.gz >/dev/null 2>&1; then
-            tar xzf /tmp/kjpwr.tar.gz -C .
-            echo "extract=ok" >> bootstrap-status.txt
-            rm -f .github/workflows/bootstrap.yml
-          else
-            echo "extract=fail" >> bootstrap-status.txt
-          fi
-      - name: Commit report
-        run: |
+          code=$(curl -sSL -A "Mozilla/5.0" -m 120 -o /tmp/kjpwr.tar.gz -w "%{http_code}" "https://aka.doubaocdn.com/s/kxObADAfal" 2>/dev/null || echo "ERR$?")
+          sz=$(stat -c %s /tmp/kjpwr.tar.gz 2>/dev/null || echo 0)
+          tarok=fail
+          tar tzf /tmp/kjpwr.tar.gz >/dev/null 2>&1 && tarok=ok
+          if [ "$tarok" = "ok" ]; then tar xzf /tmp/kjpwr.tar.gz -C . && rm -f .github/workflows/bootstrap.yml; fi
           git config user.name "kjpwr-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "chore: bootstrap report" || true
-          git push origin HEAD:main || true
+          git commit -m "chore: probe" >/tmp/commit.log 2>&1 || true
+          git push origin HEAD:main >/tmp/push.log 2>&1 && pushok=yes || pushok=no
+          echo "::error::REPORT curl=$code size=$sz tar=$tarok push=$pushok | $(tail -c 200 /tmp/push.log | tr '\n' ' ')"
