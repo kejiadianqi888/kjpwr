@@ -8,6 +8,16 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import data as D  # noqa
+from product_aliases import ALIASES, ALIASES_EN  # noqa
+
+# 别名词 → 已有「术语与选型」文章，用于产品页内链
+ALIAS_ART = {}
+try:
+    for _a in json.loads((ROOT / "data" / "auto_news.json").read_text(encoding="utf-8")):
+        if _a.get("cat") == "术语与选型" and _a.get("line") and _a.get("kw"):
+            ALIAS_ART.setdefault((_a["line"], _a["kw"]), _a["slug"])
+except Exception:
+    pass
 import tpl  # noqa  shhgdq 版式模板（CSS / 六大板块导航 / 页脚）
 
 OUT = ROOT / "dist"
@@ -284,6 +294,18 @@ def layout(lang, path, title, desc, kws, body, banner=None, h1="", sub="", crumb
         "telephone": C["phone_en"], "email": C["email"], "address": {"@type": "PostalAddress", "streetAddress": C["addr_en"], "addressCountry": "CN"}}], ensure_ascii=False)
     for j in (jsonld or []):
         ld += "\n" + json.dumps(j, ensure_ascii=False)
+    _parts = []
+    for _line in ld.split("\n"):
+        _t = _line.strip().rstrip(",")
+        if not _t:
+            continue
+        if _t.startswith("[") and _t.endswith("]"):
+            _t = _t[1:-1].strip()
+            if not _t:
+                continue
+        _t = _t.replace('"@context": "https://schema.org", ', "").replace('"@context": "https://schema.org"', "")
+        _parts.append(_t)
+    ld = '{"@context":"https://schema.org","@graph":[' + ",".join(_parts) + "]}"
     crumb = ""
     if crumbs:
         inner = "".join((f'<a href="/{(u or "").lstrip("/")}">{t}</a> / ' if u is not None else f"<span>{t}</span>") for t, u in crumbs)
@@ -325,7 +347,10 @@ def reg_write(lang, path, htmltext, lastmod=TODAY, pr="0.6", kind="page", title=
 
 # ---------- 结构化数据 ----------
 def ld_product(p, lang="zh"):
-    return {"@context": "https://schema.org", "@type": "Product", "name": p["name"] if lang == "zh" else p["en"], "brand": {"@type": "Brand", "name": BRAND if lang == "zh" else "KEJIA"},
+    al = (ALIASES if lang == "zh" else ALIASES_EN).get(p.get("slug", ""), [])
+    return {"@context": "https://schema.org", "@type": "Product", "name": p["name"] if lang == "zh" else p["en"],
+            **({"alternateName": al} if al else {}),
+            "brand": {"@type": "Brand", "name": BRAND if lang == "zh" else "KEJIA"},
             "image": BASE + "/img/" + p["img"], "description": p["summary"] if lang == "zh" else p.get("en_summary", p["en"]),
             "category": "变频电源/频率转换电源", "manufacturer": {"@type": "Organization", "@id": BASE + "/#org"},
             "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in p.get("en_specs" if lang == "en" else "specs", p.get("specs", []))]}
@@ -519,6 +544,16 @@ def build_product(p):
     hl = "".join(f"<div>{esc(x)}</div>" for x in p["highlights"])
     apps = "".join(f'<span style="background:#eaf1fb;color:#0b3f8f;padding:5px 14px;border-radius:20px;font-size:13.5px">{esc(a)}</span>' for a in p["apps"])
     faq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in p["faq"])
+    al = ALIASES.get(slug, [])
+    al_links = []
+    for name_ in al[:5]:
+        sl = ALIAS_ART.get((p["name"], name_))
+        if sl:
+            al_links.append(f'<a href="{r}news/{sl}/">{esc(name_)}</a>')
+    al_block = ""
+    if al:
+        hot = "、".join(esc(x) for x in al[:4])
+        al_block = f'''<section class="sec alt"><div class="wrap"><div class="sh"><h2>名称与常见叫法<small>NAMES</small></h2></div><div class="prose" style="max-width:920px"><p>这台设备在行业里还有几种叫法：{hot}。名称不同，指的都是同一类「可调压、可调频的交流电源」，采购时按现场需要的输入电压、输出频率与容量确认即可。{("相关说明：" + "、".join(al_links) + "。") if al_links else ""}</p></div></div></section>'''
     rels = [x for x in D.PRODUCTS if x["slug"] != slug][:3]
     intro = "".join(f"<p>{esc(x)}</p>" for x in p["intro"])
     crumb = [("首页", ""), ("产品中心", "products/"), (p["name"], None)]
@@ -532,12 +567,21 @@ def build_product(p):
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>产品说明<small>OVERVIEW</small></h2></div><div class="prose" style="max-width:920px">{intro}</div></div></section>
 <section class="sec"><div class="wrap"><div class="sh"><h2>产品特点<small>FEATURES</small></h2></div><div class="hl">{hl}</div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>技术参数<small>SPECIFICATIONS</small></h2></div><div class="tbl-wrap"><table class="pt">{specs}</table></div><p class="note">* 以上为典型参数，具体以技术协议与合同为准；电压、容量、接口可按现场定制。</p></div></section>
+{al_block}
 <section class="sec"><div class="wrap"><div class="sh"><h2>应用场景<small>APPLICATIONS</small></h2></div><div style="display:flex;gap:10px;flex-wrap:wrap">{apps}</div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>常见问题<small>FAQ</small></h2></div><div class="fq-list">{faq}</div></div></section>
 <section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>获取选型建议与报价<small>INQUIRY</small></h2></div><p class="note">填写下方表单，或直接致电 {C["phone"]}（微信同号）。提交后自动发送至 {C["email"]}。</p>{inquiry_form("zh", p["name"], slug + "-iq")}</div><div><div class="sh"><h2>相关产品<small>RELATED</small></h2></div><div style="display:grid;gap:14px">{"".join(f'<a class="card" href="{r}products/{x["slug"]}/" style="flex-direction:row"><div class="ph" style="width:120px;flex:none">{pic(r, "img/" + x["img"], x["name"], "120px")}</div><div class="bd"><h3 style="font-size:16px">{esc(x["name"])}</h3><p>{esc(x["series"])}</p></div></a>' for x in rels)}</div></div></div></div></section>'''
-    title = f'{p["kws"][0]}_{p["name"]}_{p["series"]}_科嘉电气'
+    al = ALIASES.get(slug, [])
+    al_kw = "（" + "、".join(al[:2]) + "）" if al else ""
+    title = f'{p["kws"][0]}{al_kw}_{p["name"]}_{p["series"]}_科嘉电气'
     desc = p["summary"]
-    html_text = layout("zh", f"products/{slug}/", title, desc, ",".join(p["kws"]), body, banner="banner-workshop-2.jpg" if slug[0] < "m" else "banner-workshop-3.jpg",
+    if al:
+        pre = "别名：" + "、".join(al[:3]) + "等；"
+        desc = pre + desc
+        if len(desc) > 196:                 # 控制在 200 字以内，避免搜索引擎截断
+            desc = desc[:195].rstrip("，、；") + "。"
+    kws = ",".join(p["kws"] + al)
+    html_text = layout("zh", f"products/{slug}/", title, desc, kws, body, banner="banner-workshop-2.jpg" if slug[0] < "m" else "banner-workshop-3.jpg",
                        h1=p["name"], sub=p["tagline"], crumbs=crumb,
                        jsonld=[ld_product(p), ld_faq(p["faq"]), ld_crumb([("首页", ""), ("产品中心", "products/"), (p["name"], "products/" + slug + "/")])])
     reg_write("zh", f"products/{slug}/", html_text, pr="0.9")
@@ -1041,7 +1085,12 @@ def build_en():
 <section class="sec"><div class="wrap"><div class="sh"><h2>Specifications<small>TECHNICAL DATA</small></h2></div><div class="tbl-wrap"><table class="pt">{spec_en}</table></div><p class="note">* Typical values; final data per technical agreement. Voltage, capacity and interfaces are customizable.</p></div></section>
 {f'<section class="sec alt"><div class="wrap"><div class="sh"><h2>FAQ<small>FAQ</small></h2></div><div class="fq-list">{fq}</div></div></section>' if fq else ''}
 <section class="sec"><div class="wrap"><div class="sh"><h2>Send Inquiry<small>CONTACT</small></h2></div>{inquiry_form("en")}</div></section>'''
-        html_text = layout("en", f"products/{p['slug']}/", f'{p["en"]} | {p["series"]} | KEJIA Electric', p.get("en_summary", ""), p["en"], body,
+        al_en = ALIASES_EN.get(p["slug"], [])
+        en_title = f'{p["en"]} ({al_en[0]}) | {p["series"]} | KEJIA Electric' if al_en else f'{p["en"]} | {p["series"]} | KEJIA Electric'
+        en_desc = (("Also known as " + ", ".join(al_en[:3]) + ". ") if al_en else "") + p.get("en_summary", "")
+        if len(en_desc) > 196:
+            en_desc = en_desc[:195].rstrip(",;. ") + "."
+        html_text = layout("en", f"products/{p['slug']}/", en_title, en_desc, ",".join([p["en"]] + al_en), body,
                            banner="banner-workshop-2.jpg", h1=p["en"], sub=p.get("en_tagline", ""),
                            crumbs=[("Home", "en/"), ("Products", "en/products/"), (p["en"], None)],
                            jsonld=[ld_product({**p, "name": p["en"], "summary": p.get("en_summary", "")}, "en"), ld_crumb([("Home", "en/"), ("Products", "en/products/"), (p["en"], "en/products/" + p["slug"] + "/")])])
