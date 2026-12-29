@@ -1,0 +1,21 @@
+name: fixlinks
+on:
+  push:
+    paths:
+      - ".github/workflows/fixlinks.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          sed -i 's/body += band_block(s, "..\/")/body += band_block(s, "..\/..\/")/' scripts/build.py
+          grep -n 'band_block(s' scripts/build.py
+          git config user.name kejiadianqi888
+          git config user.email 15820090586@163.com
+          git add scripts/build.py
+          git commit -m "fix(links): band hub article cards use ../../ relative depth"
+          git push
