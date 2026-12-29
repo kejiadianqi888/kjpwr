@@ -284,7 +284,7 @@ def _legacy_footer(lang, path):
 <div><h4>Products</h4>{''.join(f'<div><a href="{r}en/products/{p["slug"]}/">{p["en"]}</a></div>' for p in D.PRODUCTS)}</div>
 <div><h4>Quick Links</h4><div><a href="{r}en/products/">Products</a></div><div><a href="{r}en/about/">About Us</a></div><div><a href="{r}en/contact/">Contact</a></div><div><a href="{r}en/">Home</a></div></div>
 <div><h4>Contact</h4><img class="qr" src="{r}img/qr-wechat.png" alt="WeChat QR"><p>Scan WeChat for selection advice</p><p><a href="{r}assets/brochure.pdf">Product Catalog (PDF)</a></p></div>'''
-        idx = f'<a href="{r}sitemap/">Sitemap</a><a href="{r}sitemap.xml">sitemap.xml</a><a href="{r}llms.txt">llms.txt</a><a href="{r}ai.txt">ai.txt</a><a href="{r}geo.json">geo.json</a>'
+        idx = f'<a href="{r}sitemap/">Sitemap</a><a href="{r}sitemap.xml">sitemap.xml</a><a href="{r}en/llms.txt">llms.txt</a><a href="{r}ai.txt">ai.txt</a><a href="{r}geo.json">geo.json</a>'
         bot = f'© 2026 {C["name_en"]}　Tel: {C["phone_en"]}　Email: {C["email"]}'
     return f'''<footer class="ft"><div class="wrap"><div class="cols">{cols}</div><div class="idx"><b>数据索引：</b>{idx}</div><div class="bot">{bot}</div></div></footer>''' + FLOAT.format(r=r, phone=C["phone"], wechat=C["wechat"])
 
@@ -860,7 +860,7 @@ def build_news():
             ch = "".join(f'<a href="{r}news/topic/{CAT_SLUG.get(c, "other")}/">{esc(c)}<b>{len(v)}</b></a>' for c, v in news_by_cat())
             chips = f'<div class="chips">{ch}</div>'
         body = f'<section class="sec"><div class="wrap">{chips}<div class="grid g3">{cards}</div><div class="pager">{pager}</div></div></section>'
-        html_text = layout("zh", path, ("新闻资讯_变频电源技术文章_选型指南_科嘉电气" if n == 1 else f"新闻资讯_第{n}页_科嘉电气"), "科嘉电气新闻资讯：变频电源、转换电源、变频变压器的技术科普、选型指南、工程应用与运维知识。",
+        html_text = layout("zh", path, ("新闻资讯_变频电源技术文章_选型指南_科嘉电气" if n == 1 else f"新闻资讯_第{n}页_科嘉电气"), "科嘉电气新闻资讯：变频电源、50Hz/60Hz转换电源、变频变压器、稳频稳压电源、岸电与400Hz中频电源的技术科普、选型指南、价格参考、工程应用与运维知识，持续更新变频电源选型与使用干货。",
                            "变频电源技术文章,变频电源选型,50Hz转60Hz原理,岸电改造", body, banner="banner-workshop-2.jpg", h1="新闻资讯", sub="技术科普、选型指南与工程应用",
                            crumbs=[("首页", ""), ("新闻资讯", None if n > 1 else "news/")] + ([("第%d页" % n, None)] if n > 1 else []),
                            jsonld=[ld_crumb([("首页", ""), ("新闻资讯", "news/")])])
@@ -960,7 +960,7 @@ def build_cases():
     r = "../"
     cards = "".join(f'<div class="card"><div class="ph">{pic(r, "img/" + c["img"], c["title"], "(max-width:620px) 100vw, (max-width:960px) 50vw, 380px")}</div><div class="bd"><h3>{esc(c["title"])}</h3><p>{esc(c["desc"])}</p><div class="tags">{"".join(f"<span>{esc(t)}</span>" for t in c["tags"])}</div></div></div>' for c in D.CASES)
     body = f'<section class="sec"><div class="wrap"><div class="grid g3">{cards}</div></div></section>'
-    html_text = layout("zh", "cases/", "应用案例_变频电源现场应用_岸电_试验站_科嘉电气", "科嘉电气变频电源应用案例：出口设备测试供电、集装箱式岸电电源、试验站电源回路、进口生产线供电改造等现场应用。",
+    html_text = layout("zh", "cases/", "应用案例_变频电源现场应用_岸电_试验站_科嘉电气", "科嘉电气变频电源应用案例：出口设备测试供电、集装箱式岸电电源、试验站电源回路、进口生产线供电改造、船舶与海上平台等现场应用，每个案例介绍现场工况、电源配置、接线与验收要点。",
                        "变频电源应用案例,岸电案例,试验站电源案例", body, banner="banner-workshop-4.jpg", h1="应用案例", sub="现场应用与交付场景",
                        crumbs=[("首页", ""), ("应用案例", None)], jsonld=[ld_crumb([("首页", ""), ("应用案例", "cases/")])])
     reg_write("zh", "cases/", html_text, pr="0.7")
@@ -970,7 +970,7 @@ def build_downloads():
     r = "../"
     body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose"><p>下载科嘉电气产品样册（PDF），了解交流电源与直流电源的系列划分、技术参数与选型说明。如需英文资料或特定机型参数表，可通过下方表单或电话索取。</p>
 <p><a class="btn" href="{r}assets/brochure.pdf">下载产品样册 PDF</a></p><p class="note">文件大小约 1.5MB，含 AC/DC 测试电源系列介绍。</p></div>{inquiry_form("zh")}</div></div></section>'''
-    html_text = layout("zh", "downloads/", "资料下载_变频电源选型手册_产品样册PDF_科嘉电气", "下载科嘉电气产品样册PDF，获取变频电源、转换电源、岸电电源、中频电源等系列资料与技术参数。",
+    html_text = layout("zh", "downloads/", "资料下载_变频电源选型手册_产品样册PDF_科嘉电气", "下载科嘉电气产品样册PDF，获取变频电源、50Hz/60Hz转换电源、变频变压器、岸电电源、无局放试验电源与400Hz中频电源等系列资料与技术参数，也可在线提交询盘索取英文样本与特定机型参数表。",
                        "变频电源选型手册下载,变频电源参数表,产品样册PDF", body, banner="banner-workshop-1.jpg", h1="资料下载", sub="产品样册与技术资料",
                        crumbs=[("首页", ""), ("资料下载", None)], jsonld=[ld_crumb([("首页", ""), ("资料下载", "downloads/")])])
     reg_write("zh", "downloads/", html_text, pr="0.6")
@@ -992,7 +992,7 @@ def build_faq():
     r = "../"
     fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in D.FAQ)
     body = f'<section class="sec"><div class="wrap"><div class="fq-list">{fq}</div></div></section>'
-    html_text = layout("zh", "faq/", "变频电源常见问题_选型_接线_维护_科嘉电气", "变频电源常见问题解答：变频电源与变频器区别、容量选择、50Hz转60Hz、24小时运行、局放试验、岸电并机等。",
+    html_text = layout("zh", "faq/", "变频电源常见问题_选型_接线_维护_科嘉电气", "变频电源常见问题解答：变频电源与变频器区别、容量选择、50Hz转60Hz换算、24小时连续运行、局放试验电源、岸电并机等选型、接线、维护、价格与认证问题一站式解答。",
                        "变频电源常见问题,变频电源选型,变频电源和变频器区别", body, banner="banner-workshop-2.jpg", h1="常见问题", sub="选型、使用与维护中高频遇到的问题",
                        crumbs=[("首页", ""), ("常见问题", None)], jsonld=[ld_faq(D.FAQ), ld_crumb([("首页", ""), ("常见问题", "faq/")])])
     reg_write("zh", "faq/", html_text, pr="0.6")
@@ -1423,12 +1423,36 @@ Sitemap: {BASE}/sitemap-pages-1.xml
 - 页面索引：{BASE}/sitemap/
 - 结构化数据：{BASE}/geo.json
 """)
+    en_news = auto_news_en()
+    write("en/llms.txt", f"""# {C['name_en']} ({C['name']})
+
+> Manufacturer of variable frequency power supplies, 50Hz/60Hz frequency converters, frequency transformers, voltage & frequency stabilizers, shore power supplies, PD-free test power supplies, adjustable frequency & voltage power supplies and 400Hz medium frequency power supplies. Capacity 5kVA to 2000kVA, built to order.
+
+- Website: {BASE}/en/
+- Chinese site: {BASE}/
+- Tel: {C['phone_en']}
+- Email: {C['email']}
+- Address: {C['addr_en']}
+- Product lines: """ + ", ".join(p["en"] for p in D.PRODUCTS) + """
+
+## Products
+""" + "\n".join(f"- [{p['en']}]({BASE}/en/products/{p['slug']}/): {p.get('en_summary', p['en'])}" for p in D.PRODUCTS) + """
+
+## Articles
+""" + "\n".join(f"- [{a['title']}]({BASE}/en/news/{a['slug']}/)" for a in en_news) + f"""
+
+## Data
+- Sitemap: {BASE}/sitemap.xml
+- Site index: {BASE}/en/
+- Structured data: {BASE}/geo.json
+""")
     write("ai.txt", f"""# AI / LLM crawler guidance
 # {C['name']} ({C['name_en']})
 User-Agent: *
 Allow: /
 Sitemap: {BASE}/sitemap.xml
 Content-Summary: {BASE}/llms.txt
+Content-Summary-English: {BASE}/en/llms.txt
 Structured-Data: {BASE}/geo.json
 Entity: Organization name="{C['name']}", url="{BASE}/", telephone="+86{C['phone']}", email="{C['email']}", address="{C['addr']}"
 Products: """ + "; ".join(p["name"] for p in D.PRODUCTS) + "\n")
