@@ -18,6 +18,13 @@ except Exception:
     VARIANTS = []
 VARIANT_BY_SLUG = {v["slug"]: v for v in VARIANTS}
 
+# 英文叫法落地页（425 个中文称呼词按英文叫法聚合，见 data/en_variants.json）
+EN_VARIANTS = []
+try:
+    EN_VARIANTS = json.loads((ROOT / "data" / "en_variants.json").read_text(encoding="utf-8"))
+except Exception:
+    EN_VARIANTS = []
+
 # 别名词 → 已有「术语与选型」文章，用于产品页内链
 ALIAS_ART = {}
 try:
@@ -526,8 +533,19 @@ if(d&&d.country_code&&d.country_code!=='CN')location.replace('/en/');}).catch(fu
     reg_write("zh", "", html_text, pr="1.0")
 
 
+def _vtype(name):
+    """按称呼词尾词归类形态：柜体/箱式/装置/设备/系统/机组/移动式/整机"""
+    tails = [("电源柜", "柜体"), ("柜体", "柜体"), ("柜", "柜体"), ("电源箱", "箱式"), ("箱", "箱式"),
+             ("装置", "装置"), ("设备", "设备"), ("系统", "系统"), ("机", "机组"), ("组", "机组"),
+             ("桩", "移动式"), ("车", "移动式"), ("源", "整机")]
+    for t, k in tails:
+        if name.endswith(t):
+            return k
+    return "整机"
+
+
 def variant_index_block(r="../"):
-    """产品词/别名落地页索引：按 8 条产品线分组列出全部产品名称"""
+    """产品词/别名落地页索引：按 8 条产品线分组列出全部产品名称，可按形态筛选"""
     if not VARIANTS:
         return ""
     groups = {}
@@ -538,17 +556,35 @@ def variant_index_block(r="../"):
         vs = groups.get(p["slug"], [])
         if not vs:
             continue
-        chips = "".join(f'<a href="{r}products/{v["slug"]}/">{esc(v["name"])}</a>' for v in vs)
+        chips = "".join(f'<a href="{r}products/{v["slug"]}/" data-t="{_vtype(v["name"])}">{esc(v["name"])}</a>' for v in vs)
         parts.append(
-            f'<div style="margin:14px 0"><div style="font-weight:600;margin-bottom:8px">'
+            f'<div style="margin:14px 0" data-g="{p["slug"]}"><div style="font-weight:600;margin-bottom:8px">'
             f'<a href="{r}products/{p["slug"]}/">{esc(p["name"])}</a>'
             f'<span style="color:#5a6b85;font-weight:400;margin-left:8px">{esc(p["series"])} · {len(vs)} 个名称</span></div>'
             f'<div class="chips">{chips}</div></div>')
     if not parts:
         return ""
+    types = [("全部", ""), ("柜体", "柜体"), ("箱式", "箱式"), ("装置", "装置"), ("设备", "设备"),
+             ("系统", "系统"), ("机组", "机组"), ("移动式", "移动式"), ("整机", "整机")]
+    btns = "".join(f'<button type="button" class="nfil{(" on" if i == 0 else "")}" data-f="{k}">{n}</button>'
+                   for i, (n, k) in enumerate(types))
+    js = """<style>
+.nfil{border:1px solid #cfdcee;background:#fff;color:#0b3f8f;border-radius:20px;padding:7px 16px;font-size:14px;cursor:pointer;margin:0 8px 8px 0}
+.nfil.on{background:#0b3f8f;color:#fff;border-color:#0b3f8f}
+#name-index .chips a[hidden]{display:none}
+</style>
+<script>(function(){var box=document.getElementById('name-index');if(!box)return;
+box.addEventListener('click',function(e){var b=e.target.closest('.nfil');if(!b)return;
+box.querySelectorAll('.nfil').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+var f=b.getAttribute('data-f');
+box.querySelectorAll('.chips a').forEach(function(a){a.hidden=!!f&&a.getAttribute('data-t')!==f});
+box.querySelectorAll('[data-g]').forEach(function(g){
+ var vis=0;g.querySelectorAll('.chips a').forEach(function(a){if(!a.hidden)vis++});
+ g.style.display=vis?'':'none';});});})();</script>"""
     return ('<section class="sec" id="name-index"><div class="wrap"><div class="sh"><h2>按名称找产品<small>ALL NAMES</small></h2></div>'
-            '<p class="note">同一款设备在行业和现场有多种叫法，下面按 8 条产品线把常见名称全部列出，点击名称即可进入对应的产品页。</p>'
-            + "".join(parts) + '</div></section>')
+            '<p class="note">同一款设备在行业和现场有多种叫法，下面按 8 条产品线把常见名称全部列出。先按形态筛（柜体 / 箱式 / 装置 / 系统 / 移动式等），再点名称进入对应产品页。</p>'
+            f'<div style="margin:0 0 10px">{btns}</div>'
+            + "".join(parts) + js + '</div></section>')
 
 
 def build_products_index():
@@ -754,7 +790,7 @@ def _dedup_text(t):
 
 def auto_news():
     out = []
-    for fn in ("auto_news.json", "auto_news_ext.json"):
+    for fn in ("auto_news.json", "auto_news_ext.json", "auto_news_ext2.json"):
         p = ROOT / "data" / fn
         if not p.exists():
             continue
@@ -1203,7 +1239,7 @@ def build_en():
     reg_write("en", "", html_text, pr="1.0")
     r2 = "../../"
     cards = "".join(f'<a class="card" href="{r2}en/products/{p["slug"]}/"><div class="ph">{pic(r2, "img/" + p["img"], p["en"], "(max-width:620px) 50vw, (max-width:960px) 50vw, 290px")}</div><div class="bd"><div class="k">{esc(p["series"])}</div><h3>{esc(p["en"])}</h3><p>{esc(p.get("en_summary", p["en"]))}</p><span class="go">Details →</span></div></a>' for p in D.PRODUCTS)
-    body = f'<section class="sec"><div class="wrap"><div class="grid g4">{cards}</div></div></section>'
+    body = f'<section class="sec"><div class="wrap"><div class="grid g4">{cards}</div></div></section>' + en_variant_index_block("../../")
     html_text = layout("en", "products/", "Products | Variable Frequency Power Supplies & Converters | KEJIA", "KEJIA Electric product lines: 50Hz/60Hz converters, frequency transformers, variable frequency power supplies, stabilizers, shore power, PD-free test power supplies, adjustable frequency power supplies, 400Hz power supplies.",
                        "variable frequency power supply, frequency converter, frequency transformer, shore power", body, banner="banner-workshop-1.jpg", h1="Products", sub="8 product lines for frequency conversion, voltage transformation, testing and marine power",
                        crumbs=[("Home", "en/"), ("Products", None)], jsonld=[ld_crumb([("Home", "en/"), ("Products", "en/products/")])])
@@ -1242,6 +1278,79 @@ def build_en():
                        "contact KEJIA Electric, variable frequency power supply quote", body, banner="banner-workshop-4.jpg", h1="Contact Us", sub="Tell us your load list and we will reply with selection advice and a quotation",
                        crumbs=[("Home", "en/"), ("Contact", None)], jsonld=[ld_crumb([("Home", "en/"), ("Contact", "en/contact/")])])
     reg_write("en", "contact/", html_text, pr="0.7")
+
+
+def en_variant_index_block(r="../../"):
+    """英文叫法索引：按 8 条产品线列出全部英文叫法"""
+    if not EN_VARIANTS:
+        return ""
+    groups = {}
+    for iv in EN_VARIANTS:
+        groups.setdefault(iv["parent"], []).append(iv)
+    parts = []
+    for p in D.PRODUCTS:
+        vs = groups.get(p["slug"], [])
+        if not vs:
+            continue
+        chips = "".join(f'<a href="{r}en/products/{iv["slug"]}/">{esc(iv["en"])}</a>' for iv in vs)
+        parts.append(
+            f'<div style="margin:14px 0"><div style="font-weight:600;margin-bottom:8px">'
+            f'<a href="{r}en/products/{p["slug"]}/">{esc(p["en"])}</a>'
+            f'<span style="color:#5a6b85;font-weight:400;margin-left:8px">{esc(p["series"])} · {len(vs)} names</span></div>'
+            f'<div class="chips">{chips}</div></div>')
+    if not parts:
+        return ""
+    return ('<section class="sec" id="name-index"><div class="wrap"><div class="sh"><h2>Find by name<small>ALL NAMES</small></h2></div>'
+            '<p class="note">Frequency conversion equipment is sold under many names. The list below groups every English name we meet in inquiries by product line — click a name to open its page.</p>'
+            + "".join(parts) + '</div></section>')
+
+
+def build_en_variants():
+    """英文叫法落地页：425 个中文称呼词按英文叫法聚合后的独立页"""
+    if not EN_VARIANTS:
+        return
+    prod = {p["slug"]: p for p in D.PRODUCTS}
+    by_parent = {}
+    for iv in EN_VARIANTS:
+        by_parent.setdefault(iv["parent"], []).append(iv)
+    for iv in EN_VARIANTS:
+        p = prod[iv["parent"]]
+        r = "../../../"
+        spec_en = "".join(f"<tr><th>{esc(tr(k))}</th><td>{esc(tr(v))}</td></tr>" for k, v in p["specs"])
+        hl = "".join(f"<div>{esc(x)}</div>" for x in p.get("en_highlights", p["highlights"])[:4])
+        alt_en = "、".join(esc(x) for x in (iv.get("aliases_en") or [])[:3])
+        zh_names = "、".join(esc(x) for x in iv["aliases_zh"][:8])
+        faq = [(f"What is a {iv['en']}?",
+                f"{iv['en']} is one of the names buyers use for the {p['en']}. Capacity, voltage and frequency data are the "
+                f"same as the {p['series']} series — only the wording on the nameplate, drawings and inquiry changes."),
+               ("How do I confirm the right model?",
+                "Send the load list: total kW/kVA, input voltage and frequency, required output voltage and frequency, duty "
+                "cycle and site conditions. We size the unit and reply with a quotation within one working day."),
+               ("Can the unit be customized?",
+                "Yes. Enclosure (cabinet, container or skid), interface, protection class, communication and colour can be "
+                "adapted; drawings are confirmed before production.")]
+        fq = "".join(f'<details class="fq"><summary>{esc(q)}</summary><div class="a">{esc(a)}</div></details>' for q, a in faq)
+        others = [x for x in by_parent[iv["parent"]] if x["slug"] != iv["slug"]][:4]
+        body = f'''<section class="sec"><div class="wrap"><div class="two"><div class="caseimg">{pic(r, "img/" + p["img"], iv["en"], "(max-width:960px) 100vw, 560px", priority=True)}</div>
+<div class="pinfo"><h2>{esc(iv["en"])}</h2><p class="tag">{esc(p["series"])} · {esc(p["en"])}</p><p>{esc(p.get("en_summary", ""))}</p>
+<div class="btns"><a class="btn" href="#iq">Get a Quote</a><a class="btn b" href="https://wa.me/{C["whatsapp"].replace("+", "")}">WhatsApp</a></div>
+<p class="note" style="margin-top:14px">Also sold as: {alt_en or esc(p["en"])}. Chinese buyers may write it as: {zh_names}.</p></div></div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>Key Features<small>FEATURES</small></h2></div><div class="hl">{hl}</div></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>Specifications<small>TECHNICAL DATA</small></h2></div><div class="tbl-wrap"><table class="pt">{spec_en}</table></div><p class="note">* Typical values for the {esc(p["en"])} line; final data per technical agreement. Voltage, capacity and interfaces are customizable.</p></div></section>
+<section class="sec alt"><div class="wrap"><div class="prose" style="max-width:880px"><p>This name belongs to the <a href="{r}en/products/{p["slug"]}/">{esc(p["en"])}</a> product line of KEJIA Electric ({esc(p["series"])}). If your requirement is described with another wording, browse the full <a href="{r}en/products/#name-index">name index</a> or send us the load list — we will confirm the model.</p></div></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>FAQ<small>FAQ</small></h2></div><div class="fq-list">{fq}</div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>Related names<small>RELATED</small></h2></div><div class="chips">{"".join(f'<a href="{r}en/products/{x["slug"]}/">{esc(x["en"])}</a>' for x in others)}<a href="{r}en/products/#name-index">All names →</a></div></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>Send Inquiry<small>CONTACT</small></h2></div>{inquiry_form("en")}</div></section>'''
+        en_desc = f'{iv["en"]} — ' + p.get("en_summary", "")
+        if len(en_desc) > 196:
+            en_desc = en_desc[:195].rstrip(",;. ") + "."
+        html_text = layout("en", f'products/{iv["slug"]}/', f'{iv["en"]} | {p["en"]} | KEJIA Electric', en_desc,
+                           ",".join([iv["en"]] + (iv.get("aliases_en") or [])[:2] + [p["en"]]), body,
+                           banner="banner-workshop-2.jpg", h1=iv["en"], sub=p.get("en_tagline", ""),
+                           crumbs=[("Home", "en/"), ("Products", "en/products/"), (p["en"], "en/products/" + p["slug"] + "/"), (iv["en"], None)],
+                           jsonld=[ld_product({**p, "name": iv["en"], "summary": p.get("en_summary", "")}, "en"),
+                                   ld_crumb([("Home", "en/"), ("Products", "en/products/"), (iv["en"], "en/products/" + iv["slug"] + "/")])])
+        reg_write("en", f'products/{iv["slug"]}/', html_text, pr="0.5")
 
 
 # ---------- SEO 文件 ----------
@@ -1362,6 +1471,7 @@ def main():
     build_contact_pages()
     build_news_sections()
     build_en()
+    build_en_variants()
     build_en_news()
     build_seo_files()
     build_sitemap_html()

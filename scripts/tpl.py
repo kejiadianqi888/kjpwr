@@ -254,7 +254,8 @@ def header(lang, path, C, D):
         if url == "products/":
             subs = ([(p["name"], "products/" + p["slug"] + "/") for p in D.PRODUCTS] if lang == "zh"
                     else [(p["en"], "products/" + p["slug"] + "/") for p in D.PRODUCTS])
-            subs = ([("按叫法找产品（425 种叫法）", "products/#name-index")] if lang == "zh" else []) + subs
+            subs = ([("按叫法找产品（425 种叫法）", "products/#name-index")] if lang == "zh"
+                    else [("Find by Name", "products/#name-index")]) + subs
         elif url == "solutions/":
             subs = [(s["name"], "solutions/" + s["slug"] + "/") for s in D.SOLUTIONS] if lang == "zh" else []
         hsub = ""

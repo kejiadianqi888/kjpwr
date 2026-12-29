@@ -763,7 +763,7 @@ def main():
     cn_kw = json.loads(KW_CN.read_text(encoding="utf-8"))["items"]
     en_kw = json.loads(KW_EN.read_text(encoding="utf-8"))["items"]
     cn_news = load(OUT_CN)
-    ext_news = load(ROOT / "data" / "auto_news_ext.json")   # 批量扩词生成的文章（只读，不在此追加）
+    ext_news = load(ROOT / "data" / "auto_news_ext.json") + load(ROOT / "data" / "auto_news_ext2.json")   # 批量扩词生成的文章（只读，不在此追加）
     en_news = load(OUT_EN)
     done_cn = {a.get("kw_id") for a in (cn_news + ext_news) if a.get("kw_id")}
     done_en = {a.get("kw_id") for a in en_news if a.get("kw_id")}

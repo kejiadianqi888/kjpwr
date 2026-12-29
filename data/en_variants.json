@@ -1,0 +1,3297 @@
+[
+{
+"slug": "50hz-60hz-cycle-converter",
+"en": "50Hz/60Hz Cycle Converter",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"变周波",
+"变周波器",
+"周波变换器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 3
+},
+{
+"slug": "three-phase-50hz-60hz-cycle-converter",
+"en": "Three-Phase 50Hz/60Hz Cycle Converter",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"三相变周波器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "high-power-50hz-60hz-cycle-converter",
+"en": "High-Power 50Hz/60Hz Cycle Converter",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"大功率变周波器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "three-phase-50hz-60hz-cycle-converter-power-supply",
+"en": "Three-Phase 50Hz/60Hz Cycle Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"三相变周波电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "high-power-50hz-60hz-cycle-converter-power-supply",
+"en": "High-Power 50Hz/60Hz Cycle Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"大功率变周波电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-cycle-converter-unit",
+"en": "50Hz/60Hz Cycle Converter Unit",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"变周波装置",
+"周波转换装置"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 2
+},
+{
+"slug": "three-phase-50hz-60hz-cycle-converter-unit",
+"en": "Three-Phase 50Hz/60Hz Cycle Converter Unit",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"三相变周波装置"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "high-power-50hz-60hz-cycle-converter-unit",
+"en": "High-Power 50Hz/60Hz Cycle Converter Unit",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"大功率变周波装置"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-cycle-converter-cabinet",
+"en": "50Hz/60Hz Cycle Converter Cabinet",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"变周波柜",
+"周波转换柜",
+"周波变换柜"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 3
+},
+{
+"slug": "50hz-60hz-cycle-converter-power-cabinet",
+"en": "50Hz/60Hz Cycle Converter Power Cabinet",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"变周波电源柜"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-cycle-converter-power-supply",
+"en": "50Hz/60Hz Cycle Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"周波电源",
+"周波转换电源",
+"周波变换电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 3
+},
+{
+"slug": "variable-frequency-50hz-60hz-cycle-converter",
+"en": "Variable Frequency 50Hz/60Hz Cycle Converter",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"周波变频器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-frequency-converter-unit",
+"en": "50Hz/60Hz Frequency Converter Unit",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"频率转换装置",
+"频率变换装置"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 2
+},
+{
+"slug": "50hz-60hz-frequency-converter-cabinet",
+"en": "50Hz/60Hz Frequency Converter Cabinet",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"频率转换柜",
+"频率变换柜"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 2
+},
+{
+"slug": "50hz-60hz-frequency-converter",
+"en": "50Hz/60Hz Frequency Converter",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"频率变换器",
+"电源频率转换器",
+"进口设备频率转换器",
+"50-60Hz转换器",
+"50/60Hz转换器",
+"50/60Hz电源转换器",
+"50Hz60Hz频率转换器"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 7
+},
+{
+"slug": "50hz-60hz-frequency-converter-power-supply",
+"en": "50Hz/60Hz Frequency Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"频率变换电源",
+"50~60Hz电源",
+"50转60Hz电源",
+"60转50Hz电源",
+"50Hz/60Hz双频转换电源"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 5
+},
+{
+"slug": "hertz-converter",
+"en": "Hertz Converter",
+"parent": "50-60hz-converter",
+"core": "Hertz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"赫兹转换器",
+"赫兹变换器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "hertz-converter-power-supply",
+"en": "Hertz Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "Hertz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"赫兹转换电源",
+"Hz转换电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "mains-frequency-converter-power-supply",
+"en": "Mains Frequency Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "Mains Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"工频变换电源",
+"工频变工频电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "mains-frequency-converter",
+"en": "Mains Frequency Converter",
+"parent": "50-60hz-converter",
+"core": "Mains Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"工频变换器",
+"周波数变换器",
+"周波数转换器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 3
+},
+{
+"slug": "mains-frequency-converter-cabinet",
+"en": "Mains Frequency Converter Cabinet",
+"parent": "50-60hz-converter",
+"core": "Mains Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"工频变换柜"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 1
+},
+{
+"slug": "voltage-frequency-converter",
+"en": "Voltage-Frequency Converter",
+"parent": "50-60hz-converter",
+"core": "Voltage-Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"电压频率转换器",
+"电压频率变换器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "voltage-frequency-converter-power-supply",
+"en": "Voltage-Frequency Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "Voltage-Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"电压频率转换电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 1
+},
+{
+"slug": "50hz-to-60hz-converter-power-supply",
+"en": "50Hz to 60Hz Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "50Hz to 60Hz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"50变60电源",
+"60变50电源",
+"50转60电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 3
+},
+{
+"slug": "60hz-to-50hz-converter-power-supply",
+"en": "60Hz to 50Hz Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "60Hz to 50Hz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"60转50电源",
+"50Hz/60Hz转50Hz电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "50hz-to-60hz-converter",
+"en": "50Hz to 60Hz Converter",
+"parent": "50-60hz-converter",
+"core": "50Hz to 60Hz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"50赫兹转60赫兹",
+"50赫兹变60赫兹",
+"50Hz转60Hz变换器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 3
+},
+{
+"slug": "60hz-to-50hz-converter",
+"en": "60Hz to 50Hz Converter",
+"parent": "50-60hz-converter",
+"core": "60Hz to 50Hz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"60赫兹转50赫兹",
+"60赫兹变50赫兹",
+"60Hz转50Hz变换器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 3
+},
+{
+"slug": "60hz-to-50hz-converter-unit",
+"en": "60Hz to 50Hz Converter Unit",
+"parent": "50-60hz-converter",
+"core": "60Hz to 50Hz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"60Hz变50Hz装置"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-cycle-converter-machine",
+"en": "50Hz/60Hz Cycle Converter Machine",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"周波机",
+"变周波机",
+"周波转换机",
+"周波变换机"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 4
+},
+{
+"slug": "50hz-60hz-cycle-converter-box",
+"en": "50Hz/60Hz Cycle Converter Box",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"周波箱"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-cycle-converter-equipment",
+"en": "50Hz/60Hz Cycle Converter Equipment",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"周波转换设备"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-frequency-converter-equipment",
+"en": "50Hz/60Hz Frequency Converter Equipment",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"频率转换设备",
+"50/60Hz频率转换设备"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 2
+},
+{
+"slug": "ac-50hz-60hz-frequency-converter",
+"en": "AC 50Hz/60Hz Frequency Converter",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"交流电源转换器"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "mains-frequency-converter-equipment",
+"en": "Mains Frequency Converter Equipment",
+"parent": "50-60hz-converter",
+"core": "Mains Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"工频变换设备"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-frequency-changer",
+"en": "50Hz/60Hz Frequency Changer",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Changer",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"变频变流器"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 1
+},
+{
+"slug": "50hz-60hz-cycle-converter-power-equipment",
+"en": "50Hz/60Hz Cycle Converter Power Equipment",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Cycle Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"变周波电源设备"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "high-power-frequency-transformer",
+"en": "High-Power Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"大功率变频变压器"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "three-phase-frequency-transformer-transformer-bank",
+"en": "Three-Phase Frequency Transformer Transformer Bank",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"三相变频变压器组"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "high-power-frequency-transformer-transformer-bank",
+"en": "High-Power Frequency Transformer Transformer Bank",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"大功率变频变压器组"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "frequency-transformer-transformer-cabinet",
+"en": "Frequency Transformer Transformer Cabinet",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频变压器柜"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "three-phase-frequency-transformer-transformer-cabinet",
+"en": "Three-Phase Frequency Transformer Transformer Cabinet",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"三相变频变压器柜"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "high-power-frequency-transformer-transformer-cabinet",
+"en": "High-Power Frequency Transformer Transformer Cabinet",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"大功率变频变压器柜"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "cycle-transformer",
+"en": "Cycle Transformer",
+"parent": "frequency-transformer",
+"core": "Cycle Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"周波变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "three-phase-cycle-transformer",
+"en": "Three-Phase Cycle Transformer",
+"parent": "frequency-transformer",
+"core": "Cycle Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"三相周波变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "high-power-cycle-transformer",
+"en": "High-Power Cycle Transformer",
+"parent": "frequency-transformer",
+"core": "Cycle Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"大功率周波变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "cycle-transformer-transformer-bank",
+"en": "Cycle Transformer Transformer Bank",
+"parent": "frequency-transformer",
+"core": "Cycle Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"周波变压器组"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "frequency-conversion-transformer",
+"en": "Frequency Conversion Transformer",
+"parent": "frequency-transformer",
+"core": "Frequency Conversion Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"频率变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 1
+},
+{
+"slug": "vft-frequency-transformer",
+"en": "VFT Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "VFT Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"VFT变压器",
+"60Hz转50Hz变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 2
+},
+{
+"slug": "50hz-60hz-transformer",
+"en": "50Hz/60Hz Transformer",
+"parent": "frequency-transformer",
+"core": "50Hz/60Hz Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"50变60变压器",
+"60变50变压器",
+"50Hz改60Hz变压器",
+"60Hz改50Hz变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 4
+},
+{
+"slug": "50-60hz-frequency-transformer",
+"en": "50/60Hz Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"50/60Hz变压器"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "isolation-frequency-transformer",
+"en": "Isolation Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Isolation Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频隔离变压器",
+"隔离变频变压器",
+"变频器隔离变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 3
+},
+{
+"slug": "inverter-duty-transformer",
+"en": "Inverter-Duty Transformer",
+"parent": "frequency-transformer",
+"core": "Inverter-Duty Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频器变压器",
+"变频器配套变压器",
+"变频器专用变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 3
+},
+{
+"slug": "variable-frequency-transformer",
+"en": "Variable Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Variable Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"可调频变压器",
+"可变频率变压器",
+"变压变频变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 3
+},
+{
+"slug": "frequency-transformer",
+"en": "Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频电源变压器",
+"变频器输出变压器",
+"50Hz60Hz变压器",
+"50Hz转60Hz隔离变压器",
+"60Hz转50Hz隔离变压器"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 5
+},
+{
+"slug": "oil-immersed-frequency-transformer",
+"en": "Oil-Immersed Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Oil-Immersed Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"油浸式变频变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 1
+},
+{
+"slug": "converter-duty-transformer",
+"en": "Converter Duty Transformer",
+"parent": "frequency-transformer",
+"core": "Converter Duty Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频专用变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 1
+},
+{
+"slug": "dry-type-frequency-transformer",
+"en": "Dry-Type Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Dry-Type Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频输出变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 1
+},
+{
+"slug": "step-up-frequency-transformer",
+"en": "Step-Up Frequency Transformer",
+"parent": "frequency-transformer",
+"core": "Step-Up Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频升压变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 1
+},
+{
+"slug": "frequency-transformer-transformer-box",
+"en": "Frequency Transformer Transformer Box",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频变压器箱"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "frequency-transformer-transformer-equipment",
+"en": "Frequency Transformer Transformer Equipment",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频变压器设备"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "cycle-transformer-transformer-cabinet",
+"en": "Cycle Transformer Transformer Cabinet",
+"parent": "frequency-transformer",
+"core": "Cycle Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"周波变压器柜"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "frequency-transformer-cabinet",
+"en": "Frequency Transformer Cabinet",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频变压器柜体"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "three-phase-variable-frequency-power-supply",
+"en": "Three-Phase Variable Frequency Power Supply",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"三相静变电源",
+"三相静止式变频电源"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 2
+},
+{
+"slug": "high-power-variable-frequency-power-supply",
+"en": "High-Power Variable Frequency Power Supply",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"大功率静变电源",
+"大功率静止式变频电源"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 2
+},
+{
+"slug": "variable-frequency-power-unit",
+"en": "Variable Frequency Power Unit",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"静变电源装置",
+"变频电源装置",
+"静止式变频电源装置"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 3
+},
+{
+"slug": "three-phase-variable-frequency-power-unit",
+"en": "Three-Phase Variable Frequency Power Unit",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"三相静变电源装置"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "high-power-variable-frequency-power-unit",
+"en": "High-Power Variable Frequency Power Unit",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"大功率静变电源装置"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-power-supply",
+"en": "Variable Frequency Power Supply",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"程控电源",
+"静止变频电源",
+"VVVF电源",
+"程控交流电源",
+"交流变频电源",
+"模拟电网电源",
+"电网模拟电源",
+"变频稳压电源",
+"固态变频电源",
+"中频变频电源",
+"可编程交流电源",
+"正弦波交流电源",
+"静止式交流电源",
+"连续可调变频电源"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 14
+},
+{
+"slug": "variable-frequency-power-supply-2",
+"en": "Variable Frequency Power Supply",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"静变器",
+"大变频",
+"VVVF",
+"静止变频器",
+"电网模拟器",
+"固态变频器",
+"静止变流器",
+"电源模拟器"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 8
+},
+{
+"slug": "variable-voltage-variable-frequency-power-supply",
+"en": "Variable Voltage Variable Frequency Power Supply",
+"parent": "variable-frequency-power",
+"core": "Variable Voltage Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变压变频电源"
+],
+"aliases_en": [
+"Variable Frequency Power Supply",
+"Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-power-cabinet",
+"en": "Variable Frequency Power Cabinet",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变频电源柜",
+"静变电源柜",
+"交流变频电源柜"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 3
+},
+{
+"slug": "variable-voltage-variable-frequency-power-cabinet",
+"en": "Variable Voltage Variable Frequency Power Cabinet",
+"parent": "variable-frequency-power",
+"core": "Variable Voltage Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变压变频电源柜"
+],
+"aliases_en": [
+"Variable Frequency Power Supply",
+"Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-power-equipment",
+"en": "Variable Frequency Power Equipment",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变频电源设备",
+"静变电源设备",
+"交流变频电源设备"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 3
+},
+{
+"slug": "variable-frequency-power-system",
+"en": "Variable Frequency Power System",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变频电源系统",
+"交流变频电源系统"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 2
+},
+{
+"slug": "variable-frequency-power-source",
+"en": "Variable Frequency Power Source",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变频源",
+"交流变频源",
+"程控变频源",
+"可编程交流源",
+"可编程变频源"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 5
+},
+{
+"slug": "variable-frequency-power-unit-2",
+"en": "Variable Frequency Power Unit",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"静止式变频装置"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-power-box",
+"en": "Variable Frequency Power Box",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"静变箱"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-power-cabinet-2",
+"en": "Variable Frequency Power Cabinet",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"静变柜"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-voltage-variable-frequency-power-unit",
+"en": "Variable Voltage Variable Frequency Power Unit",
+"parent": "variable-frequency-power",
+"core": "Variable Voltage Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变压变频装置"
+],
+"aliases_en": [
+"Variable Frequency Power Supply",
+"Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-power-equipment-2",
+"en": "Variable Frequency Power Equipment",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变压变频设备"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-power-box-2",
+"en": "Variable Frequency Power Box",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"变频电源箱"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "ac-frequency-and-voltage-stabilizer-power-supply",
+"en": "AC Frequency & Voltage Stabilizer Power Supply",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳压电源",
+"稳频电源",
+"抗晃电电源",
+"稳频稳压电源",
+"稳压稳频电源",
+"三相稳压电源",
+"恒频恒压电源",
+"交流稳频电源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 8
+},
+{
+"slug": "three-phase-ac-frequency-and-voltage-stabilizer-power-supply",
+"en": "Three-Phase AC Frequency & Voltage Stabilizer Power Supply",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"三相稳压稳频电源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-ac-frequency-and-voltage-stabilizer-power-supply",
+"en": "High-Power AC Frequency & Voltage Stabilizer Power Supply",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"大功率稳压稳频电源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "three-phase-ac-frequency-and-voltage-stabilizer",
+"en": "Three-Phase AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"三相稳频稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-ac-frequency-and-voltage-stabilizer",
+"en": "High-Power AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"大功率稳压器",
+"大功率稳频稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 2
+},
+{
+"slug": "frequency-and-voltage-stabilizer-unit",
+"en": "Frequency & Voltage Stabilizer Unit",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"抗晃电装置",
+"稳频稳压装置",
+"稳压稳频装置"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 3
+},
+{
+"slug": "three-phase-frequency-and-voltage-stabilizer-unit",
+"en": "Three-Phase Frequency & Voltage Stabilizer Unit",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"三相稳频稳压装置"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-frequency-and-voltage-stabilizer-unit",
+"en": "High-Power Frequency & Voltage Stabilizer Unit",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"大功率稳频稳压装置"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "frequency-and-voltage-stabilizer-cabinet",
+"en": "Frequency & Voltage Stabilizer Cabinet",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳压柜",
+"稳频稳压柜",
+"三相稳压柜"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 3
+},
+{
+"slug": "ac-frequency-and-voltage-stabilizer",
+"en": "AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳压器",
+"稳频器",
+"CVCF",
+"交流稳压器",
+"三相稳压器",
+"单相稳压器",
+"电压稳定器",
+"频率稳定器",
+"稳压稳频器",
+"交流稳压稳频器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 10
+},
+{
+"slug": "automatic-ac-frequency-and-voltage-stabilizer",
+"en": "Automatic AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"自动稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "fully-automatic-ac-frequency-and-voltage-stabilizer",
+"en": "Fully Automatic AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"全自动稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "contactless-ac-frequency-and-voltage-stabilizer",
+"en": "Contactless AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"无触点稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "induction-ac-frequency-and-voltage-stabilizer",
+"en": "Induction AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"感应式稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "digital-ac-frequency-and-voltage-stabilizer",
+"en": "Digital AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"数控稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "smart-ac-frequency-and-voltage-stabilizer",
+"en": "Smart AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"智能稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "power-ac-frequency-and-voltage-stabilizer",
+"en": "Power AC Frequency & Voltage Stabilizer",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"电力稳压器"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "incoming-frequency-and-voltage-stabilizer-cabinet",
+"en": "Incoming Frequency & Voltage Stabilizer Cabinet",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"进线稳压柜"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "smart-ac-frequency-and-voltage-stabilizer-power-supply",
+"en": "Smart AC Frequency & Voltage Stabilizer Power Supply",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"智能稳频稳压电源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "digital-ac-frequency-and-voltage-stabilizer-power-supply",
+"en": "Digital AC Frequency & Voltage Stabilizer Power Supply",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"数控稳频稳压电源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "frequency-and-voltage-stabilizer-unit-cabinet",
+"en": "Frequency & Voltage Stabilizer Unit Cabinet",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳频稳压装置柜"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "frequency-and-voltage-stabilizer-box",
+"en": "Frequency & Voltage Stabilizer Box",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳压箱",
+"稳频稳压箱"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 2
+},
+{
+"slug": "frequency-and-voltage-stabilizer-source",
+"en": "Frequency & Voltage Stabilizer Source",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳压源",
+"稳频源",
+"交流稳压源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 3
+},
+{
+"slug": "frequency-and-voltage-stabilizer-equipment",
+"en": "Frequency & Voltage Stabilizer Equipment",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳压设备",
+"稳频稳压设备",
+"稳压稳频设备"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 3
+},
+{
+"slug": "frequency-and-voltage-stabilizer-power-cabinet",
+"en": "Frequency & Voltage Stabilizer Power Cabinet",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳压电源柜"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "frequency-and-voltage-stabilizer-machine",
+"en": "Frequency & Voltage Stabilizer Machine",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳频机",
+"稳频稳压机"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 2
+},
+{
+"slug": "shore-power-supply",
+"en": "Shore Power Supply",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电电源",
+"岸基电源",
+"船岸电源",
+"船用岸电电源",
+"高压变频岸电电源",
+"船舶岸电变频电源",
+"港口岸电变频电源",
+"码头岸电变频电源",
+"低压岸电变频电源",
+"高压岸电变频电源"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 10
+},
+{
+"slug": "three-phase-shore-power-box",
+"en": "Three-Phase Shore Power Box",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"三相岸电箱"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-shore-power-box",
+"en": "High-Power Shore Power Box",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"大功率岸电箱"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-pillar",
+"en": "Shore Power Pillar",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电桩"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "three-phase-shore-power-pillar",
+"en": "Three-Phase Shore Power Pillar",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"三相岸电桩"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-shore-power-pillar",
+"en": "High-Power Shore Power Pillar",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"大功率岸电桩"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-unit",
+"en": "Shore Power Unit",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电装置",
+"岸电接入装置",
+"船舶岸电装置"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 3
+},
+{
+"slug": "three-phase-shore-power-unit",
+"en": "Three-Phase Shore Power Unit",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"三相岸电装置"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-shore-power-unit",
+"en": "High-Power Shore Power Unit",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"大功率岸电装置"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-equipment",
+"en": "Shore Power Equipment",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电设备",
+"岸电变频设备"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 2
+},
+{
+"slug": "shore-power-system",
+"en": "Shore Power System",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电系统",
+"船舶岸电系统",
+"岸电供电系统",
+"港口岸电系统"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 4
+},
+{
+"slug": "shore-power-cabinet",
+"en": "Shore Power Cabinet",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电电源柜"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-system-2",
+"en": "Shore Power System",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"船舶岸电电源系统",
+"岸电变频电源系统"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 2
+},
+{
+"slug": "shore-power-supply-2",
+"en": "Shore Power Supply",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"船用岸电",
+"码头岸电",
+"港口岸电",
+"靠港岸电",
+"泊位岸电",
+"市电岸电",
+"岸电变流器"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 7
+},
+{
+"slug": "port-shore-power-supply",
+"en": "Port Shore Power Supply",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"港口船舶岸电"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-box",
+"en": "Shore Power Box",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电配电箱",
+"岸电接电箱",
+"船用岸电箱",
+"变频岸电箱",
+"岸电用电箱",
+"岸电变频箱",
+"岸电装置箱",
+"码头岸电箱",
+"港口岸电箱",
+"岸电变电箱"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 10
+},
+{
+"slug": "high-voltage-shore-power-supply",
+"en": "High-Voltage Shore Power Supply",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"高压岸电"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "low-voltage-shore-power-supply",
+"en": "Low-Voltage Shore Power Supply",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"低压岸电"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "low-voltage-shore-power-box",
+"en": "Low-Voltage Shore Power Box",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"低压岸电箱"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-cabinet-2",
+"en": "Shore Power Cabinet",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电柜",
+"岸电变频柜",
+"船用岸电柜"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 3
+},
+{
+"slug": "terminal-shore-power-supply",
+"en": "Terminal Shore Power Supply",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"码头变频岸电"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-unit-cabinet",
+"en": "Shore Power Unit Cabinet",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电装置柜"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-box-2",
+"en": "Shore Power Box",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电电源箱"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-equipment-2",
+"en": "Shore Power Equipment",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电电源设备",
+"岸电变频电源设备"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 2
+},
+{
+"slug": "three-phase-pd-free-test-power-supply",
+"en": "Three-Phase PD-Free Test Power Supply",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"三相无局放电源",
+"三相无局放变频电源"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 2
+},
+{
+"slug": "high-power-pd-free-test-power-supply",
+"en": "High-Power PD-Free Test Power Supply",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"大功率无局放电源"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "pd-free-test-power-supply",
+"en": "PD-Free Test Power Supply",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"局放电源",
+"无局放试验电源",
+"无局放变频电源",
+"无局放高压电源",
+"无局放中频电源",
+"无局放倍频电源",
+"低局放试验电源",
+"无局放交流电源",
+"局部放电测试电源",
+"局部放电检测电源",
+"发电机局放试验电源",
+"无局放试验专用电源",
+"无局放试验变压器电源"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 13
+},
+{
+"slug": "three-phase-variable-frequency-pd-free-test-power-supply",
+"en": "Three-Phase Variable Frequency PD-Free Test Power Supply",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"三相无局放试验变频电源"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-variable-frequency-pd-free-test-power-supply",
+"en": "High-Power Variable Frequency PD-Free Test Power Supply",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"大功率无局放试验变频电源"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "pd-free-test-power-unit",
+"en": "PD-Free Test Power Unit",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"局放试验装置",
+"无局放试验装置"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 2
+},
+{
+"slug": "variable-frequency-pd-free-test-power-supply",
+"en": "Variable Frequency PD-Free Test Power Supply",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"试验变频电源",
+"局放试验变频电源",
+"局部放电试验变频电源"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 3
+},
+{
+"slug": "pd-free-test-power-system",
+"en": "PD-Free Test Power System",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放试验系统"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "pd-free-test-power-cabinet",
+"en": "PD-Free Test Power Cabinet",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放电源柜",
+"局放试验电源柜",
+"无局放试验电源柜"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 3
+},
+{
+"slug": "pd-free-test-power-equipment",
+"en": "PD-Free Test Power Equipment",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放试验电源设备",
+"无局放变频电源设备"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 2
+},
+{
+"slug": "pd-free-test-power-system-2",
+"en": "PD-Free Test Power System",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放电源系统",
+"无局放试验电源系统"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 2
+},
+{
+"slug": "pd-free-test-power-unit-2",
+"en": "PD-Free Test Power Unit",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"局放电源装置",
+"无局放试验电源装置"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 2
+},
+{
+"slug": "pd-free-test-power-equipment-2",
+"en": "PD-Free Test Power Equipment",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"局放试验设备",
+"无局放试验设备"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 2
+},
+{
+"slug": "pd-free-test-power-box",
+"en": "PD-Free Test Power Box",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放箱",
+"局放试验箱",
+"无局放试验箱"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 3
+},
+{
+"slug": "pd-free-test-power-cabinet-2",
+"en": "PD-Free Test Power Cabinet",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放柜",
+"局放试验柜",
+"无局放试验柜"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 3
+},
+{
+"slug": "pd-free-test-power-machine",
+"en": "PD-Free Test Power Machine",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放试验机"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "three-phase-adjustable-frequency-and-voltage-power-supply",
+"en": "Three-Phase Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"三相调压调频电源"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-adjustable-frequency-and-voltage-power-supply",
+"en": "High-Power Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"大功率调压调频电源"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-supply",
+"en": "Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压器",
+"可调频调压器"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 2
+},
+{
+"slug": "three-phase-adjustable-frequency-and-voltage-power-supply-2",
+"en": "Three-Phase Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"三相调频调压器"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-adjustable-frequency-and-voltage-power-supply-2",
+"en": "High-Power Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"大功率调频调压器"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-unit",
+"en": "Adjustable Frequency & Voltage Power Unit",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压装置"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "three-phase-adjustable-frequency-and-voltage-power-unit",
+"en": "Three-Phase Adjustable Frequency & Voltage Power Unit",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"三相调频调压装置"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "high-power-adjustable-frequency-and-voltage-power-unit",
+"en": "High-Power Adjustable Frequency & Voltage Power Unit",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"大功率调频调压装置"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-cabinet",
+"en": "Adjustable Frequency & Voltage Power Cabinet",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频柜",
+"调压柜",
+"调频调压柜"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 3
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-supply-2",
+"en": "Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调压电源",
+"可调压电源",
+"可变频电源",
+"中频调频电源",
+"交流调频电源",
+"交流调压电源",
+"数字调频电源",
+"宽频调频电源",
+"可变电压电源",
+"连续调频电源",
+"变压调频电源",
+"可调频调压电源",
+"宽频正弦波电源",
+"宽频调频调压电源",
+"宽频交流调频电源"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 15
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-cabinet-2",
+"en": "Adjustable Frequency & Voltage Power Cabinet",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压电源柜",
+"可调频调压电源柜"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 2
+},
+{
+"slug": "variable-frequency-adjustable-frequency-and-voltage-power-supply",
+"en": "Variable Frequency Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"宽带变频电源"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-unit-cabinet",
+"en": "Adjustable Frequency & Voltage Power Unit Cabinet",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压装置柜"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-equipment",
+"en": "Adjustable Frequency & Voltage Power Equipment",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"宽频电源设备",
+"调频调压电源设备",
+"宽频变频电源设备",
+"交流调频调压电源设备"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 4
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-box",
+"en": "Adjustable Frequency & Voltage Power Box",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压箱"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-source",
+"en": "Adjustable Frequency & Voltage Power Source",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"宽频源",
+"调频调压源"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 2
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-equipment-2",
+"en": "Adjustable Frequency & Voltage Power Equipment",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压设备"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-machine",
+"en": "Adjustable Frequency & Voltage Power Machine",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压机"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-box-2",
+"en": "Adjustable Frequency & Voltage Power Box",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"宽频电源箱"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-supply",
+"en": "400Hz Medium Frequency Power Supply",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"中频电源",
+"航空电源",
+"机库电源",
+"GPU电源",
+"航空静变电源",
+"400Hz电源",
+"400赫兹电源",
+"400Hz交流电源",
+"400赫兹中频电源",
+"航空400Hz电源",
+"机载400Hz电源",
+"400Hz测试电源",
+"400Hz试验电源",
+"400Hz专用电源",
+"400Hz稳压电源",
+"200V400Hz电源",
+"航空400Hz中频电源",
+"400Hz静止式变频电源"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 18
+},
+{
+"slug": "high-power-400hz-medium-frequency-power-supply",
+"en": "High-Power 400Hz Medium Frequency Power Supply",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"大功率400Hz电源",
+"大功率400Hz中频电源"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 2
+},
+{
+"slug": "three-phase-400hz-medium-frequency-power-supply",
+"en": "Three-Phase 400Hz Medium Frequency Power Supply",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"三相400Hz中频电源"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-cabinet",
+"en": "400Hz Medium Frequency Power Cabinet",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"中频电源柜",
+"400Hz电源柜",
+"400Hz中频电源柜"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 3
+},
+{
+"slug": "three-phase-400hz-medium-frequency-power-cabinet",
+"en": "Three-Phase 400Hz Medium Frequency Power Cabinet",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"三相400Hz电源柜"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "high-power-400hz-medium-frequency-power-cabinet",
+"en": "High-Power 400Hz Medium Frequency Power Cabinet",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"大功率400Hz电源柜"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-supply-2",
+"en": "400Hz Medium Frequency Power Supply",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"中频静变器",
+"400Hz中频逆变器"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 2
+},
+{
+"slug": "ac-400hz-medium-frequency-power-supply",
+"en": "AC 400Hz Medium Frequency Power Supply",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"中频交流电源"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-box",
+"en": "400Hz Medium Frequency Power Box",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"中频电源箱",
+"航空电源箱",
+"400Hz电源箱"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 3
+},
+{
+"slug": "400hz-medium-frequency-power-cabinet-2",
+"en": "400Hz Medium Frequency Power Cabinet",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"中频静变柜",
+"400Hz静变柜",
+"400Hz中频柜"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 3
+},
+{
+"slug": "400hz-medium-frequency-power-equipment",
+"en": "400Hz Medium Frequency Power Equipment",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"400Hz静变设备"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-unit",
+"en": "400Hz Medium Frequency Power Unit",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"400Hz静变装置"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "dual-frequency-converter-power-supply",
+"en": "Dual-Frequency Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "Dual-Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"50Hz/60Hz双频电源",
+"50Hz/60Hz两用电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "two-frequency-power-supply",
+"en": "Two-Frequency Power Supply",
+"parent": "50-60hz-converter",
+"core": "Two-Frequency Power Supply",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"50Hz/60Hz兼容电源"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 1
+},
+{
+"slug": "50hz-to-60hz-converter-power-unit",
+"en": "50Hz to 60Hz Converter Power Unit",
+"parent": "50-60hz-converter",
+"core": "50Hz to 60Hz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"50Hz变60Hz电源装置",
+"50Hz转60Hz电源装置"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "60hz-to-50hz-converter-power-unit",
+"en": "60Hz to 50Hz Converter Power Unit",
+"parent": "50-60hz-converter",
+"core": "60Hz to 50Hz Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"60Hz变50Hz电源装置",
+"60Hz转50Hz电源装置"
+],
+"aliases_en": [
+"50Hz/60Hz Frequency Converter",
+"50Hz/60Hz Cycle Converter"
+],
+"n": 2
+},
+{
+"slug": "50hz-60hz-frequency-converter-power-unit",
+"en": "50Hz/60Hz Frequency Converter Power Unit",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"频率转换电源装置"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "60hz-50hz-60hz-frequency-converter-power-supply",
+"en": "60Hz 50Hz/60Hz Frequency Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"60Hz供电电源"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "50hz-50hz-60hz-frequency-converter-power-supply",
+"en": "50Hz 50Hz/60Hz Frequency Converter Power Supply",
+"parent": "50-60hz-converter",
+"core": "50Hz/60Hz Frequency Converter",
+"parent_en": "50Hz/60Hz Frequency Converter",
+"aliases_zh": [
+"50Hz供电电源"
+],
+"aliases_en": [
+"50Hz/60Hz Cycle Converter",
+"50Hz/60Hz Frequency Changer"
+],
+"n": 1
+},
+{
+"slug": "frequency-transformer-transformer-unit",
+"en": "Frequency Transformer Transformer Unit",
+"parent": "frequency-transformer",
+"core": "Frequency Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频变压器装置"
+],
+"aliases_en": [
+"Cycle Transformer",
+"Frequency Conversion Transformer"
+],
+"n": 1
+},
+{
+"slug": "frequency-matching-transformer",
+"en": "Frequency Matching Transformer",
+"parent": "frequency-transformer",
+"core": "Frequency Matching Transformer",
+"parent_en": "Frequency Converter Transformer",
+"aliases_zh": [
+"变频电源配套变压器"
+],
+"aliases_en": [
+"Frequency Transformer",
+"Cycle Transformer"
+],
+"n": 1
+},
+{
+"slug": "three-phase-variable-frequency-power-equipment",
+"en": "Three-Phase Variable Frequency Power Equipment",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"三相变频电源设备"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "single-phase-variable-frequency-power-equipment",
+"en": "Single-Phase Variable Frequency Power Equipment",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"单相变频电源设备"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "three-phase-variable-frequency-power-cabinet",
+"en": "Three-Phase Variable Frequency Power Cabinet",
+"parent": "variable-frequency-power",
+"core": "Variable Frequency Power Supply",
+"parent_en": "Variable Frequency Power Supply",
+"aliases_zh": [
+"三相变频电源柜"
+],
+"aliases_en": [
+"Static Frequency Converter",
+"Solid-State Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "frequency-and-voltage-stabilizer-power-equipment",
+"en": "Frequency & Voltage Stabilizer Power Equipment",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳频稳压电源设备"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "frequency-and-voltage-stabilizer-power-unit",
+"en": "Frequency & Voltage Stabilizer Power Unit",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳频稳压电源装置"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "frequency-and-voltage-stabilizer-power-system",
+"en": "Frequency & Voltage Stabilizer Power System",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"稳频稳压电源系统"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "industrial-ac-frequency-and-voltage-stabilizer-power-supply",
+"en": "Industrial AC Frequency & Voltage Stabilizer Power Supply",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"工业稳频稳压电源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "precision-ac-frequency-and-voltage-stabilizer-power-supply",
+"en": "Precision AC Frequency & Voltage Stabilizer Power Supply",
+"parent": "frequency-voltage-stabilizer",
+"core": "AC Frequency & Voltage Stabilizer",
+"parent_en": "AC Frequency & Voltage Stabilizer",
+"aliases_zh": [
+"精密稳频稳压电源"
+],
+"aliases_en": [
+"Frequency and Voltage Stabilizer",
+"CVCF Power Supply"
+],
+"n": 1
+},
+{
+"slug": "shore-power-unit-2",
+"en": "Shore Power Unit",
+"parent": "shore-power",
+"core": "Shore Power Supply",
+"parent_en": "Shore Power Frequency Converter",
+"aliases_zh": [
+"岸电电源装置"
+],
+"aliases_en": [
+"Shore Power Frequency Converter",
+"Marine Shore Power Supply"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-pd-free-test-power-unit",
+"en": "Variable Frequency PD-Free Test Power Unit",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放试验变频电源装置"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "variable-frequency-pd-free-test-power-system",
+"en": "Variable Frequency PD-Free Test Power System",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放试验变频电源系统"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "pd-free-test-power-cart",
+"en": "PD-Free Test Power Cart",
+"parent": "pd-free-test-power",
+"core": "PD-Free Test Power Supply",
+"parent_en": "PD-Free Test Frequency Converter",
+"aliases_zh": [
+"无局放试验电源车"
+],
+"aliases_en": [
+"PD-Free Frequency Converter",
+"Partial Discharge Test Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-unit-2",
+"en": "Adjustable Frequency & Voltage Power Unit",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"交流调频调压电源装置"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "single-phase-adjustable-frequency-and-voltage-power-supply",
+"en": "Single-Phase Adjustable Frequency & Voltage Power Supply",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"单相调频调压电源"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "adjustable-frequency-and-voltage-power-system",
+"en": "Adjustable Frequency & Voltage Power System",
+"parent": "adjustable-freq-voltage",
+"core": "Adjustable Frequency & Voltage Power Supply",
+"parent_en": "Adjustable Frequency & Voltage AC Power",
+"aliases_zh": [
+"调频调压电源系统"
+],
+"aliases_en": [
+"Adjustable Frequency Power Supply",
+"Wide-Band AC Power Supply"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-unit-2",
+"en": "400Hz Medium Frequency Power Unit",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"400Hz中频电源装置"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-equipment-2",
+"en": "400Hz Medium Frequency Power Equipment",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"400Hz中频电源设备"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+},
+{
+"slug": "400hz-medium-frequency-power-system",
+"en": "400Hz Medium Frequency Power System",
+"parent": "400hz-medium-frequency",
+"core": "400Hz Medium Frequency Power Supply",
+"parent_en": "400Hz Medium Frequency Power Supply",
+"aliases_zh": [
+"400Hz中频电源系统"
+],
+"aliases_en": [
+"400Hz Ground Power Unit",
+"400Hz Static Frequency Converter"
+],
+"n": 1
+}
+]
