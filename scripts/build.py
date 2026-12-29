@@ -588,10 +588,9 @@ def build_product(p):
 
 
 # ---------- 频段专题（100–2000Hz）：按 band / big 汇总文章 ----------
-HUB_LINKS = [("transformer-test", "变压器试验（100–200Hz）", ["100-200"], ["电力试验"]),
-             ("aviation-ground-power", "航空地面供电（300–500Hz）", ["300-500", "aviation"], ["航空军工"]),
-             ("high-speed-motor-test", "高速电机（500–2000Hz）", ["500-1000", "1000-2000"], ["电机驱动", "磁性元件"]),
-             ("shore-power", "岸电与船用（45–65Hz）", ["45-65"], ["船舶港口"])]
+# 所有带 band/big 的专题页（方案页数据自动生成，新增专题无需改这里）
+HUB_LINKS = [(s["slug"], s["name"], s.get("band") or [], s.get("big") or [])
+             for s in D.SOLUTIONS if s.get("band") or s.get("big")]
 
 
 def hub_arts(bands, bigs, limit=0):
@@ -627,7 +626,7 @@ def band_block(s, r="../"):
                      f'<div class="grid g3">{cards}</div></div></section>')
     others = [(sl, nm) for sl, nm, b, g in HUB_LINKS if sl != s["slug"]]
     if others:
-        parts.append('<section class="sec alt"><div class="wrap"><div class="sh"><h2>其它频段专题<small>MORE TOPICS</small></h2></div><div class="chips">'
+        parts.append('<section class="sec alt"><div class="wrap"><div class="sh"><h2>更多行业专题<small>MORE TOPICS</small></h2></div><div class="chips">'
                      + "".join(f'<a href="{r}solutions/{sl}/">{esc(nm)}</a>' for sl, nm in others)
                      + f'<a href="{r}tools/">频率换算工具</a></div></div></section>')
     return "".join(parts)
