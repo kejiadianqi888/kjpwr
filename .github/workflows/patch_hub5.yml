@@ -1,0 +1,56 @@
+name: patch-hub-srcorder
+on:
+  push:
+    paths:
+      - '.github/workflows/patch_hub5.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rewrite hub_arts with source-order tiebreak
+        run: |
+          python3 - <<'PY'
+          p = 'scripts/build.py'
+          s = open(p, encoding='utf-8').read()
+          start = s.find('def hub_arts(')
+          assert start > 0
+          end = s.find('\ndef ', start + 10)
+          assert end > start
+          nf = []
+          nf.append('def hub_arts(bands, bigs, limit=0):')
+          nf.append('    """pick articles by big/band; newest source order first when date and pri tie"""')
+          nf.append('    out = []')
+          nf.append('    for i, a in enumerate(auto_news()):')
+          nf.append('        if bigs:')
+          nf.append('            if a.get("big") in bigs:')
+          nf.append('                out.append((i, a))')
+          nf.append('        elif bands and a.get("band") in bands:')
+          nf.append('            out.append((i, a))')
+          nf.append('    out.sort(key=lambda t: (t[1].get("date", ""), t[1].get("pri") == "P0", t[0]), reverse=True)')
+          nf.append('    res = [a for _, a in out]')
+          nf.append('    return res[:limit] if limit else res')
+          nf.append('')
+          nf.append('')
+          s = s[:start] + '\n'.join(nf) + s[end:]
+          open(p, 'w', encoding='utf-8').write(s)
+          print('hub_arts rewritten')
+          PY
+          python3 -c "import ast;ast.parse(open('scripts/build.py',encoding='utf-8').read());print('ok')"
+      - name: commit and dispatch
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "bot@kjpwr.com"
+          git add scripts/build.py
+          if git diff --cached --quiet; then echo nothing; else
+            git commit -m "fix(hub): source-order tiebreak so newest articles lead topic hubs"
+            for i in 1 2 3 4; do git pull --rebase origin main || true; if git push origin HEAD:main; then break; fi; sleep 5; done
+          fi
+          curl -sS -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/dispatches" -d '{"ref":"main"}'
