@@ -587,6 +587,74 @@ def build_product(p):
     reg_write("zh", f"products/{slug}/", html_text, pr="0.9")
 
 
+# ---------- 频段专题（100–2000Hz）：按 band / big 汇总文章 ----------
+HUB_LINKS = [("transformer-test", "变压器试验（100–200Hz）", ["100-200"], ["电力试验"]),
+             ("aviation-ground-power", "航空地面供电（300–500Hz）", ["300-500", "aviation"], ["航空军工"]),
+             ("high-speed-motor-test", "高速电机（500–2000Hz）", ["500-1000", "1000-2000"], ["电机驱动", "磁性元件"]),
+             ("shore-power", "岸电与船用（45–65Hz）", ["45-65"], ["船舶港口"])]
+
+
+def hub_arts(bands, bigs, limit=0):
+    """取命中 band 或 big 的文章（新词库生成的文章带 band/big 字段）"""
+    out = []
+    for a in auto_news():
+        if not a.get("band"):
+            continue
+        if (bands and a["band"] in bands) or (bigs and a.get("big") in bigs):
+            out.append(a)
+    out.sort(key=lambda a: (a.get("pri") != "P0", a.get("date", "")), reverse=False)
+    out.sort(key=lambda a: a.get("date", ""), reverse=True)
+    out.sort(key=lambda a: a.get("pri") != "P0")
+    return out[:limit] if limit else out
+
+
+def band_block(s, r="../"):
+    """频段速查表 + 相关文章索引 + 其它频段入口（只对带 band 字段的专题页输出）"""
+    hz = s.get("hz") or []
+    arts = hub_arts(s.get("band") or [], s.get("big") or [], 18)
+    parts = []
+    if hz:
+        rows = "".join(f'<tr><th><b>{esc(k)}</b></th><td>{esc(v)}</td></tr>' for k, v in hz)
+        parts.append(f'<section class="sec alt"><div class="wrap"><div class="sh"><h2>频段与典型用途<small>FREQUENCY BAND</small></h2>'
+                     f'<a class="more" href="{r}tools/">频率换算工具 →</a></div>'
+                     f'<div class="tbl-wrap"><table class="pt"><tr><th style="width:190px">频率</th><th>对应负载与场景</th></tr>{rows}</table></div>'
+                     f'<p style="margin-top:12px;color:#5d6b58">换算关系：转速 n = 120 × f ÷ p（p 为极对数）；需要反算供电频率可用 <a href="{r}tools/">频率换算工具</a>。</p>'
+                     f'</div></section>')
+    if arts:
+        cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · {esc(a.get("cat",""))}</div>'
+                        f'<h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in arts)
+        parts.append(f'<section class="sec"><div class="wrap"><div class="sh"><h2>相关技术文章<small>ARTICLES</small></h2></div>'
+                     f'<div class="grid g3">{cards}</div></div></section>')
+    others = [(sl, nm) for sl, nm, b, g in HUB_LINKS if sl != s["slug"]]
+    if others:
+        parts.append('<section class="sec alt"><div class="wrap"><div class="sh"><h2>其它频段专题<small>MORE TOPICS</small></h2></div><div class="chips">'
+                     + "".join(f'<a href="{r}solutions/{sl}/">{esc(nm)}</a>' for sl, nm in others)
+                     + f'<a href="{r}tools/">频率换算工具</a></div></div></section>')
+    return "".join(parts)
+
+
+def build_tools():
+    import band_solutions as BS
+    r = "../"
+    arts = hub_arts(["45-2000", "aviation"], ["通用方法", "科研实验"], 18)
+    conv = [a for a in auto_news() if a.get("band") and ("多少Hz" in a["kw"] or "rpm" in a["kw"].lower())]
+    cards = "".join(f'<a class="card" href="{r}news/{a["slug"]}/"><div class="bd"><div class="k">{a["date"]} · 换算</div><h3>{esc(a["title"])}</h3>'
+                    f'<p>{esc(a["excerpt"])}</p><span class="go">阅读全文 →</span></div></a>' for a in (conv + arts)[:18])
+    hubs = "".join(f'<a class="card" href="{r}solutions/{sl}/"><div class="bd"><div class="k">频段专题</div><h3>{esc(nm)}</h3>'
+                   f'<span class="go">进入专题 →</span></div></a>' for sl, nm, b, g in HUB_LINKS)
+    body = (BS.build_tools_page()
+            + f'<section class="sec"><div class="wrap"><div class="sh"><h2>按频段找方案<small>BY BAND</small></h2></div><div class="grid g4">{hubs}</div></div></section>'
+            + f'<section class="sec alt"><div class="wrap"><div class="sh"><h2>换算与频率相关文章<small>ARTICLES</small></h2></div><div class="grid g3">{cards}</div></div></section>')
+    html_text = layout("zh", "tools/", "频率转速换算工具_Hz与RPM对照表_科嘉电气",
+                       "交流电机频率与转速换算：n=120f/p 计算器、50/60/100/200/400/500/1000/2000Hz 同步转速对照表、超高速电机供电频率反算。",
+                       "频率转速换算,Hz转rpm,rpm转Hz,电机极对数,同步转速计算,2000Hz对应转速",
+                       body + BS.TOOLS_JS, banner="banner-workshop-4.jpg", h1="频率换算工具",
+                       sub="Hz 与转速互算，含常用频段对照表",
+                       crumbs=[("首页", ""), ("频率换算工具", None)],
+                       jsonld=[ld_crumb([("首页", ""), ("频率换算工具", "tools/")])])
+    reg_write("zh", "tools/", html_text, pr="0.8")
+
+
 def build_solutions():
     r = "../"
     cards = "".join(f'<a class="card" href="{r}solutions/{s["slug"]}/"><div class="bd"><div class="k">应用方案</div><h3>{esc(s["name"])}</h3><p>{esc(s["intro"])}</p><span class="go">查看方案 →</span></div></a>' for s in D.SOLUTIONS)
@@ -601,6 +669,8 @@ def build_solutions():
         body = f'''<section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div class="prose">{esc(s["intro"])}</div><div class="cta" style="display:block"><h3>需要方案与配置清单？</h3><p style="margin:8px 0 14px">留下负载清单与现场条件，我们按工况核算容量。</p><a class="btn" href="../../contact/">提交询盘</a></div></div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>实施步骤<small>STEPS</small></h2></div><ol class="steps">{steps}</ol></div></section>
 <section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>设备与配置清单<small>CONFIGURATION</small></h2></div><ul class="ul">{cfg}</ul></div><div><div class="sh"><h2>选型提示<small>NOTE</small></h2></div><div class="prose">{esc(s["note"])}</div></div></div></div></section>'''
+        if s.get("band") or s.get("big"):
+            body += band_block(s, "../")
         html_text = layout("zh", f"solutions/{s['slug']}/", f'{s["kws"][0]}_{s["name"]}_科嘉电气', s["intro"], ",".join(s["kws"]), body, banner="banner-workshop-1.jpg",
                            h1=s["name"], sub="按现场工况定制的供电与试验配置", crumbs=[("首页", ""), ("解决方案", "solutions/"), (s["name"], None)],
                            jsonld=[ld_crumb([("首页", ""), ("解决方案", "solutions/"), (s["name"], "solutions/" + s["slug"] + "/")])])
@@ -1211,6 +1281,7 @@ def main():
     for p in D.PRODUCTS:
         build_product(p)
     build_solutions()
+    build_tools()
     build_industries()
     build_news()
     build_news_topics()

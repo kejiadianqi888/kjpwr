@@ -417,3 +417,26 @@ SPECS = {
 }
 for _p in PRODUCTS:
     _p["specs"] = SPECS[_p["slug"]]
+
+# 频段专题页（100–2000Hz 场景扩词库配套）：追加到方案列表，导航下拉与方案索引自动收录
+try:
+    from band_solutions import BAND_SOLUTIONS
+except Exception:  # noqa
+    BAND_SOLUTIONS = []
+_SOL_SLUGS = {_s["slug"] for _s in SOLUTIONS}
+SOLUTIONS = SOLUTIONS + [_s for _s in BAND_SOLUTIONS if _s["slug"] not in _SOL_SLUGS]
+
+# 已有方案页挂上频段标签，自动汇总本频段的技术文章（不新增页面）
+_BAND_META = {
+    "transformer-test": (["100-200"], ["电力试验"],
+                         [("100Hz / 150Hz / 200Hz", "变压器与互感器的倍频感应耐压、局部放电测量"),
+                          ("50Hz / 60Hz", "空载损耗、负载损耗与温升试验的基础供电"),
+                          ("400Hz 及以上", "特殊被试品的高频感应耐压，需按绝缘设计核算")]),
+    "aviation-400hz": (["300-500"], ["航空军工"],
+                       [("400Hz 定频", "航空地面电源、机载设备通电检查"),
+                        ("300～500Hz", "偏离 400Hz 的边界验证")]),
+}
+for _s in SOLUTIONS:
+    _m = _BAND_META.get(_s["slug"])
+    if _m and not _s.get("band"):
+        _s["band"], _s["big"], _s["hz"] = _m[0], _m[1], _m[2]

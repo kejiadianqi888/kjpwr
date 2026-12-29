@@ -264,7 +264,7 @@ def header(lang, path, C, D):
     nav = "".join(items)
     if lang == "zh":
         top = f'<a class="tel" href="tel:{C["phone"]}">服务热线：{C["phone"]}</a><a href="mailto:{C["email"]}">{C["email"]}</a>'
-        aux = f'<a href="{r}cases/">应用案例</a><a href="{r}downloads/">资料下载</a><a href="{r}sitemap/">网站地图</a>'
+        aux = f'<a href="{r}cases/">应用案例</a><a href="{r}downloads/">资料下载</a><a href="{r}tools/">频率工具</a><a href="{r}sitemap/">网站地图</a>'
         langsw = f'<a class="on" href="javascript:;" data-lang="zh">中文</a><a href="{r}en/" data-lang="en">EN</a>'
         logo = f'<a class="logo" href="{home}">{_pic(r, "img/logo.png", "山东科嘉电气有限公司 KEJIA", "218px", lazy=False)}</a>'
         cta = f'<a class="btn" href="{r}contact/">获取报价</a>'
@@ -293,7 +293,7 @@ def footer(lang, path, C, D):
     if lang == "zh":
         cols = f'''<div><h4>{C["name"]}</h4><p>地址：{C["addr"]}</p><p>电话：{C["phone"]}（微信同号）</p><p>邮箱：{C["email"]}</p><p>WhatsApp：{C["whatsapp"]}</p></div>
 <div><h4>产品中心</h4>{''.join(f'<div><a href="{r}products/{p["slug"]}/">{p["name"]}</a></div>' for p in D.PRODUCTS)}</div>
-<div><h4>关于与支持</h4><div><a href="{r}about/">公司简介</a></div><div><a href="{r}about/factory/">工厂概况</a></div><div><a href="{r}about/honor/">荣誉资质</a></div><div><a href="{r}news/gs/">公司新闻</a></div><div><a href="{r}news/faq/">常见问答</a></div><div><a href="{r}contact/order/">订购流程</a></div><div><a href="{r}contact/service/">服务支持</a></div><div><a href="{r}cases/">应用案例</a></div><div><a href="{r}downloads/">资料下载</a></div></div>
+<div><h4>关于与支持</h4><div><a href="{r}about/">公司简介</a></div><div><a href="{r}about/factory/">工厂概况</a></div><div><a href="{r}about/honor/">荣誉资质</a></div><div><a href="{r}news/gs/">公司新闻</a></div><div><a href="{r}news/faq/">常见问答</a></div><div><a href="{r}contact/order/">订购流程</a></div><div><a href="{r}contact/service/">服务支持</a></div><div><a href="{r}cases/">应用案例</a></div><div><a href="{r}downloads/">资料下载</a></div><div><a href="{r}tools/">频率换算工具</a></div></div>
 <div><h4>微信咨询</h4>{_pic(r, "img/qr-wechat.png", "微信二维码", "160px")}<p>扫码添加微信，获取选型建议与技术资料</p><p><a href="{r}assets/brochure.pdf">产品样册下载（PDF）</a></p></div>'''
         idx = f'<a href="{r}sitemap/">网站地图</a><a href="{r}sitemap.xml">sitemap.xml</a><a href="{r}llms.txt">llms.txt</a><a href="{r}ai.txt">ai.txt</a><a href="{r}geo.json">geo.json</a><a href="{r}robots.txt">robots.txt</a>'
         bot = f'© 2026 {C["name"]} 版权所有　地址：{C["addr"]}　电话：{C["phone"]}　邮箱：{C["email"]}'
