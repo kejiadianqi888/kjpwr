@@ -1,1 +1,1 @@
-en-llms patch applied 2026-12-29T14:23:30Z — rebuild and deploy
+R3 auto-expand published 2026-12-29T16:36:00Z — 1330 product variants + 6115 articles; rebuild and deploy
