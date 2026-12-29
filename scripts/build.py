@@ -639,13 +639,11 @@ def hub_arts(bands, bigs, limit=0):
     """取命中 band 或 big 的文章（新词库生成的文章带 band/big 字段）"""
     out = []
     for a in auto_news():
-        if not a.get("band"):
-            continue
-        # 大类优先：专题页给了 big 就只按大类收；没给 big 才回退到频段
+        # 大类优先：专题页给了 big 就按大类收（不强求 band）；没给 big 才回退到频段
         if bigs:
             if a.get("big") in bigs:
                 out.append(a)
-        elif bands and a["band"] in bands:
+        elif bands and a.get("band") in bands:
             out.append(a)
     out.sort(key=lambda a: (a.get("pri") != "P0", a.get("date", "")), reverse=False)
     out.sort(key=lambda a: a.get("date", ""), reverse=True)
