@@ -546,7 +546,7 @@ def variant_index_block(r="../"):
             f'<div class="chips">{chips}</div></div>')
     if not parts:
         return ""
-    return ('<section class="sec"><div class="wrap"><div class="sh"><h2>按名称找产品<small>ALL NAMES</small></h2></div>'
+    return ('<section class="sec" id="name-index"><div class="wrap"><div class="sh"><h2>按名称找产品<small>ALL NAMES</small></h2></div>'
             '<p class="note">同一款设备在行业和现场有多种叫法，下面按 8 条产品线把常见名称全部列出，点击名称即可进入对应的产品页。</p>'
             + "".join(parts) + '</div></section>')
 
