@@ -1,0 +1,49 @@
+name: patch-hub-index
+on:
+  push:
+    paths:
+      - '.github/workflows/patch_hub4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: patch hub_arts
+        run: |
+          python3 - <<'PY'
+          p = 'scripts/build.py'
+          s = open(p, encoding='utf-8').read()
+          start = s.find('def hub_arts(')
+          assert start > 0, 'hub_arts missing'
+          end = s.find('\ndef ', start + 10)
+          assert end > start, 'function end missing'
+          new_fn = '''def hub_arts(bands, bigs, limit=0):
+    """pick articles by big/band; newest source order first within same date"""
+    out = []
+    for i, a in enumerate(auto_news()):
+        if bigs:
+            if a.get("big") in bigs:
+                out.append((i, a))
+        elif bands and a.get("band") in bands:
+            out.append((i, a))
+    out.sort(key=lambda t: (t[1].get("date", ""), t[1].get("pri") == "P0", t[0]), reverse=True)
+    res = [a for _, a in out]
+    return res[:limit] if limit else res
+'''
+          s = s[:start] + new_fn + s[end:]
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched hub_arts')
+          PY
+          python3 -c "import ast;ast.parse(open('scripts/build.py',encoding='utf-8').read());print('syntax ok')"
+      - name: commit and push
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "bot@kjpwr.com"
+          git add scripts/build.py
+          git diff --cached --quiet || git commit -m "fix(hub): newest source order first in topic hubs"
+          git push origin HEAD:main
