@@ -1,0 +1,442 @@
+# -*- coding: utf-8 -*-
+"""网站内容数据：公司信息、产品、方案、行业、案例、FAQ、文章"""
+
+COMPANY = dict(
+    name="山东科嘉电气有限公司", name_en="Shandong Kejia Electric Co., Ltd.", brand="科嘉电气", brand_en="KEJIA",
+    domain="www.kjpwr.com", base="https://www.kjpwr.com",
+    phone="15820090586", phone_en="+86 158 2009 0586", email="15820090586@163.com",
+    wechat="15820090586", whatsapp="+8615820090586",
+    addr="济南市章丘区世纪大道1617号", addr_en="No.1617 Shiji Avenue, Zhangqiu District, Jinan, Shandong, China",
+    addr_short="济南市章丘区", founded="",
+)
+
+PRODUCTS = [
+dict(
+ slug="50-60hz-converter", name="50Hz/60Hz转换电源", en="50Hz/60Hz Frequency Converter", series="KJ-FC 系列",
+ kws=["50Hz转60Hz转换电源", "60Hz转50Hz转换电源", "频率转换电源", "50Hz转60Hz电源"],
+ tagline="50Hz 与 60Hz 双向切换，出口设备与进口设备一台搞定",
+ summary="单相 5kVA～100kVA、三相 10kVA～2000kVA，输出 0～520V 连续可调，频率 50Hz/60Hz 一键切换，纯正弦波输出，专为出口测试与进口设备配套设计。",
+ img="p-5060-1.jpg", img2="p-5060-2.jpg",
+ intro=["出口设备要按 60Hz 做测试，进口设备到了国内却要 50Hz 供电，这类频率不匹配的问题在生产现场很常见。KJ-FC 系列转换电源把 50Hz/60Hz 两个频率做成了面板上的一个按钮，切换后电压、频率、波形同时稳定，不需要更换设备或加装机械式变频机组。",
+        "整机采用 IGBT 整流与 SPWM 逆变结构，输入侧三相四线+PE 接入，输出侧可调压调频、带过载与短路保护；支持 RS485/LAN 远程通讯，方便接入产线控制系统做数据记录。单相、三相以及不同容量段按现场负载配置，非标电压可定制。"],
+ highlights=["50Hz/60Hz 一键切换，亦可 45～65Hz 连续调频", "输出电压 0～520V 连续可调，适配 380V/440V/480V 多种制式", "THD≤2% 纯正弦波，满足出口认证与精密设备测试", "120%～150% 过载 1 分钟，冲击性负载不掉电", "RS485/LAN 通讯，Modbus RTU/TCP 协议", "LCD 显示电压、电流、频率、功率，掉电记忆参数"],
+ apps=["出口设备出厂测试供电", "进口生产线国内供电", "海外项目施工现场", "实验室频率转换试验", "家电与电机检测", "驻外机构设备配套"],
+ faq=[["50Hz转60Hz转换电源是怎么工作的？", "输入 50Hz 交流电经整流滤波为直流，再经 IGBT 逆变输出 60Hz 正弦波，中间直流环节让输入与输出解耦，所以频率、电压可以独立设定，不受电网频率波动影响。"],
+      ["50Hz 和 60Hz 能装在同一个型号上吗？", "可以。同一台 KJ-FC 转换电源在面板上即可切换 50Hz/60Hz 输出，切换后需要重新确认输出电压档位与负载额定参数。"],
+      ["容量怎么选？", "按负载额定功率留 1.2～1.5 倍余量，电机类负载再考虑启动电流（一般为额定 5～7 倍，短时允许）；拿不准提供设备铭牌和数量，我们按工况核算。"]]),
+
+dict(
+ slug="frequency-transformer", name="变频变压器", en="Frequency Converter Transformer", series="KJ-FT 系列",
+ kws=["变频变压器", "50Hz转60Hz变压器", "60Hz转50Hz变压器", "变频隔离变压器"],
+ tagline="变比与频率同步转换的干式隔离变压器",
+ summary="10kVA～2000kVA 干式隔离结构，50Hz/60Hz 双频兼容，H 级绝缘真空浸漆，用于出口设备配套、船舶与试验站的电压频率同步匹配。",
+ img="p-vft-1.jpg", img2="p-vft-2.jpg",
+ intro=["变频变压器解决的是“电压和频率要一起变”的场合：设备按 60Hz 设计、现场只有 50Hz，或者电压等级与当地电网不一致。KJ-FT 系列在隔离变压的基础上按双频工况设计铁芯与绕组，50Hz 与 60Hz 下都不进入饱和，输出波形与温升可控。",
+        "产品为干式结构，H 级绝缘、真空压力浸漆，绕组配 PT100 测温并可超温告警；容量、变比、抽头、接线组别按现场图纸定制，可与变频电源组成“变频+变压”一体机交付，也可以单独串接在设备前端做隔离与变比匹配。"],
+ highlights=["50Hz/60Hz 双频兼容，铁芯按低频点设计不饱和", "干式隔离，H 级绝缘、真空压力浸漆", "变比、抽头、接线组别可按图纸定制", "PT100 测温 + 超温告警（选配）", "效率≥96%，温升低、噪音低", "可配 IP54 户外柜，与变频电源一体交付"],
+ apps=["出口设备配套变压", "船舶变频供电系统", "试验站电源前端", "进口设备电压匹配", "充电桩与光伏升压隔离"],
+ faq=[["变频变压器和变频电源有什么区别？", "变频变压器只做磁耦合的电压变换与电气隔离，本身不改变频率；要改变频率需要与变频电源配合。客户问“50Hz转60Hz变压器”时，多数实际需要的是变频电源，我们会按工况确认后再报价。"],
+      ["为什么铁芯要按 50Hz 设计？", "同一台变压器在 50Hz 下磁通密度比 60Hz 高约 20%，如果只按 60Hz 设计，在 50Hz 下容易饱和、发热。KJ-FT 按较低频率点取磁密，双频运行都能留有余量。"],
+      ["能做成干式还是油浸式？", "标准为干式（IP20/柜内安装），户外或防尘要求高时配 IP54 柜体；油浸式需按项目单独评估。"]]),
+
+dict(
+ slug="variable-frequency-power", name="变频电源", en="Variable Frequency Power Supply", series="KJ-VF 系列",
+ kws=["变频电源", "交流变频电源", "三相变频电源", "可编程变频电源"],
+ tagline="10kVA～2000kVA 纯正弦波交流变频电源，电压频率独立可调",
+ summary="KJ-VF 系列交流变频电源，输出 0～520V、45～65Hz 连续可调，THD≤2%，具备步阶、缓升缓降、在线调节功能，是电机测试、家电检测、老化线的通用电源。",
+ img="p-vfp-1.jpg", img2="p-vfp-2.jpg",
+ intro=["变频电源是整条产品线的核心。KJ-VF 系列把三相 380V/50Hz 电网变成可调压、可调频的纯净交流源：电压 0～520V 连续可调，频率 45～65Hz 连续可调（定频 50/60Hz 可切换），输出波形为正弦波，THD≤2%，可带满载启动冲击。",
+        "控制系统支持在线调压调频、步阶设定、缓升缓降、多组快捷设置以及掉电记忆；保护包括输入过欠压、缺相，输出过压、过流、过载、短路和内部过热。设备可单机使用，也可并机扩容或配并机柜，满足大功率试验与产线老化需求。"],
+ highlights=["输出 0～520V、45～65Hz 连续可调，定频可一键切换", "THD≤2% 纯正弦波，响应时间≤5ms", "步阶、缓升缓降、快捷设置、掉电记忆", "过载 120%～150%/1min、150%～200%/2s", "RS485/LAN 远程控制，Modbus 协议", "可并机扩容，支持 2000kVA 以上系统"],
+ apps=["电机与水泵测试", "家电与电源适配器检测", "生产线老化供电", "实验室科研试验", "出口认证测试", "变频变压器配套供电"],
+ faq=[["变频电源和变频器有什么区别？", "变频器是驱动电机的调速装置，输出为 PWM 脉冲，侧重调速与节能；变频电源是提供纯净正弦波的试验/供电电源，侧重电压频率可调、波形质量与稳定性，可直接给任何负载供电。"],
+      ["能不能当 60Hz 电源给进口设备供电？", "可以。定频模式下选 60Hz，输出电压按设备铭牌设定（如 440V/480V），容量按负载 1.2 倍以上配置即可。"],
+      ["大功率能并机吗？", "可以，多台同型号并机扩容，并由主从控制统一调压调频；并机方案需按项目出配电与同步方案。"]]),
+
+dict(
+ slug="frequency-voltage-stabilizer", name="交流稳频稳压电源", en="AC Frequency & Voltage Stabilizer", series="KJ-SV 系列",
+ kws=["交流稳频稳压电源", "稳频稳压电源", "三相稳压电源", "交流稳压电源"],
+ tagline="电网波动 ±15% 时，输出稳定在 ±0.1%",
+ summary="单相 10kVA～100kVA、三相 30kVA～800kVA，输入频率 30～100Hz 自适应，输出电压精度≤0.1%F.S，响应时间≤5ms，用于精密仪器、医疗设备与实验室供电。",
+ img="p-avr-1.jpg", img2="p-avr-2.jpg",
+ intro=["车间电网常有大功率设备启停造成的电压跌落与频率漂移，精密仪器、检测设备和医疗装备对此非常敏感。KJ-SV 系列稳频稳压电源在输入 176～264V（单相）或 380V±15%（三相）、输入频率 30～100Hz 的宽范围内，输出稳定的 220V/380V、50Hz 或 60Hz。",
+        "主电路为 IGBT 逆变加隔离输出，输出与输入电气隔离，负载侧不受电网谐波和尖峰的干扰；响应时间≤5ms，对负载突变和电网瞬变都能快速补偿，THD≤2%，适合对波形质量有要求的场合。"],
+ highlights=["输入频率 30～100Hz 自适应，输出稳频 50/60Hz", "电压精度≤0.1%F.S，频率精度≤0.01%F.S", "响应时间≤5ms，快速补偿电网波动", "输入输出电气隔离，抗谐波与浪涌", "THD≤2%，适合精密与医疗设备", "RS485/LAN 通讯，可接入监控系统"],
+ apps=["精密仪器与检测设备", "医疗设备供电", "实验室与计量室", "SMT 与自动化产线", "通信与数据中心机房", "出口设备配套稳压"],
+ faq=[["稳频稳压电源和 UPS 有什么区别？", "UPS 以蓄电池做后备，重点在断电续航；稳频稳压电源重点在长期运行的电压/频率稳定与隔离，不带或仅短时带电池。两者可以串联使用，各司其职。"],
+      ["可以同时稳频和稳压吗？", "可以，稳压与稳频同时进行，输入频率 30～100Hz 范围内都能锁定到 50Hz 或 60Hz 输出。"],
+      ["带感性负载会怎样？", "电机、变压器类负载启动有冲击电流，建议按额定功率 1.5 倍以上选型，或选择带软启动的缓升模式。"]]),
+
+dict(
+ slug="shore-power", name="岸电变频电源", en="Shore Power Frequency Converter", series="KJ-SP 系列",
+ kws=["岸电变频电源", "船舶岸电系统", "岸电电源", "变频岸电电源"],
+ tagline="码头 50Hz 电网转船舶 60Hz/50Hz 供电，集装箱与户内柜两种形态",
+ summary="50kVA～2000kVA 岸电变频电源，把码头 380V/50Hz 转为船舶 400V/440V、50Hz/60Hz，支持并网切换、逆功率保护与远程监控，可成套交付户内柜或集装箱式。",
+ img="p-sps-1.jpg", img2="p-sps-2.jpg",
+ intro=["船舶靠港后如果继续烧辅机发电，燃油成本和排放都很高。岸电变频电源把码头侧 50Hz 电网变换成船舶用电制式（400V/440V、50Hz 或 60Hz），靠港期间由岸电供电，是港口岸电改造和造船厂码头供电的核心设备。",
+        "KJ-SP 系列按船岸两侧制式差异配置：岸侧三相 380V 输入（可定制 6kV/10kV 高压输入），船侧三相四线输出，并网切换支持先断后通/先通后断，具备逆功率保护、相序自适应和计量接口。整机可做成户内柜（IP21）或集装箱式（IP54），适应码头露天环境，支持远程监控与刷卡计量扩展。"],
+ highlights=["岸侧 50Hz 转船侧 50/60Hz，400V/440V 输出", "并网切换、逆功率保护、相序自适应", "户内柜 IP21 / 集装箱式 IP54 两种形态", "环境温度 -25℃～+50℃，防盐雾处理", "计量与远程监控接口，便于运营结算", "多台并联扩容，支持 2000kVA 以上系统"],
+ apps=["港口码头岸电改造", "内河船舶靠港供电", "造船厂码头供电", "修船坞与船排", "邮轮及客滚码头", "临港工业园区"],
+ faq=[["船舶岸电系统需要哪些设备？", "一般包括岸侧变压器（高压转低压）、岸电变频电源、岸侧电缆与接线箱、船侧对接装置、计量与控制系统。我们按码头现有配电与船型给出成套配置清单。"],
+      ["50Hz 码头能给 60Hz 船舶供电吗？", "可以，这正是岸电变频电源的主要用途：输入 50Hz，输出按船舶制式设定为 60Hz，同时把电压调到 440V 等船用等级。"],
+      ["户外码头能用吗？", "标准配置为集装箱式 IP54，做防盐雾、防凝露处理，可在码头露天环境长期运行；也可做户内柜加码头配电房方案。"]]),
+
+dict(
+ slug="pd-free-test-power", name="无局放试验变频电源", en="PD-Free Test Frequency Converter", series="KJ-PD 系列",
+ kws=["无局放试验变频电源", "无局放变频电源", "局放试验电源", "感应耐压试验电源"],
+ tagline="变压器、互感器感应耐压与局放试验的变频试验电源",
+ summary="30kVA～2000kVA 无局放试验变频电源，输出 30～300Hz 可调（典型 50～200Hz），配励磁变压器与补偿电抗器，用于变压器、互感器、GIS 的感应耐压及局部放电试验。",
+ img="p-pd-1.jpg", img2="p-pd-2.jpg",
+ intro=["变压器、互感器的感应耐压试验和局部放电试验，需要电源有足够宽的调频范围和尽量低的自身局放。KJ-PD 系列按试验回路要求设计，逆变输出经 LC 滤波与隔离后送励磁变压器，频率 30～300Hz 连续可调（常用 50～200Hz 避开 50Hz 工频干扰）。",
+        "整机在结构、屏蔽和接地方式上针对局放测量做处理，控制上预留励磁调压接口和试验监控接口；可与电抗器、补偿电容、励磁变压器组配套交付，也可以按试验站现有的电抗器参数定制电源容量与输出电压。具体局放量指标按试验回路和试验标准在技术协议中约定。"],
+ highlights=["输出 30～300Hz（典型 50～200Hz）连续可调", "低局放结构设计，适配变压器/互感器/GIS 试验", "配励磁变压器、补偿电抗器成套交付", "短时过载能力按试验工况设计", "可接入试验监控系统，记录电压电流频率", "容量按被试品与电抗器参数核算"],
+ apps=["变压器制造厂试验站", "电力科学研究院", "互感器检测中心", "高压电器检测机构", "GIS 与电缆试验", "电机院校实验室"],
+ faq=[["为什么局放试验要用变频电源？", "感应耐压试验要求试验频率高于额定频率（一般 100～200Hz）以避免铁芯饱和，同时可避开 50Hz 工频干扰，提高局放测量信噪比；变频电源能连续调频并保持低局放输出。"],
+      ["试验频率怎么选？", "按被试变压器额定频率和试验标准确定，常见取 100～200Hz；具体频率点与试验时间由试验方案和电抗器参数匹配。"],
+      ["局放量指标能达到多少？", "局放量与被试回路、背景噪声和佈线都有关，设备侧按低局放设计，具体数值在技术协议中按试验回路约定。"]]),
+
+dict(
+ slug="adjustable-freq-voltage", name="交流调频调压电源", en="Adjustable Frequency & Voltage AC Power", series="KJ-AF 系列",
+ kws=["交流调频调压电源", "调频调压电源", "交流调频电源", "0-2000Hz变频电源"],
+ tagline="频率电压双维度无级调节，宽频型最高 2000Hz",
+ summary="10kVA～800kVA，标准型 45～65Hz、宽频型 0～2000Hz 可定制，电压 0～300V 连续可调，频率分辨率 0.01Hz，用于电机调速试验、变压器频率特性试验与科研测试。",
+ img="p-afv-1.jpg", img2="p-afv-2.jpg",
+ intro=["有些试验要的不是 50Hz 或 60Hz，而是一段连续可变的频率：电机在不同频率下的效率与温升、变压器绕组的频率响应、航空部件的宽频测试，都需要频率和电压同时可调。KJ-AF 系列在标准 45～65Hz 之外，提供宽频型 0～2000Hz 定制。",
+        "控制面板支持频率步进、电压步进、缓升缓降与多组快捷设置，可设步阶电压、步阶频率与停留时间，模拟电源状态变化过程；输出电压、频率可在线连续调节，掉电后记忆上次输出参数。"],
+ highlights=["频率电压双维度无级调节，宽频型最高 2000Hz", "频率分辨率 0.01Hz，电压精度≤0.1%F.S", "步阶、缓升缓降、多组快捷设置", "THD≤2%，纯正弦波输出", "过载与短路保护齐全，支持长时间连续运行", "RS485/LAN 远程控制与数据记录"],
+ apps=["电机变频调速试验", "变压器频率特性试验", "航空与军工部件测试", "科研院所实验电源", "传感器与线圈激励", "材料与电磁研究"],
+ faq=[["最高频率能做到多少？", "标准型 45～65Hz；宽频型可按需做到 0～2000Hz，频率上限与容量、输出滤波设计相关，需按项目确认。"],
+      ["频率越高容量会变吗？", "高频输出时滤波与开关损耗增加，可用容量会按频率降额，选型时按最高工作频率点核算。"],
+      ["和变频电源有什么区别？", "KJ-VF 变频电源侧重 45～65Hz 内的稳压稳频供电；KJ-AF 调频调压电源侧重宽频范围内的频率电压设定与步进试验。"]]),
+
+dict(
+ slug="400hz-medium-frequency", name="400Hz中频电源", en="400Hz Medium Frequency Power Supply", series="KJ-MF 系列",
+ kws=["400Hz中频电源", "中频电源", "400Hz静变电源", "航空地面电源"],
+ tagline="115V/200V、400Hz 航空与军工制式静变电源",
+ summary="5kVA～300kVA，三相 380V 输入，输出 115V/200V、400Hz，THD≤2%，用于机场地面供电、航空维修、雷达与军工装备中频供电。",
+ img="p-mf-1.jpg", img2="p-mf-2.jpg",
+ intro=["400Hz 是航空与军工领域通用的中频制式，115V/200V 三相四线是典型配置。KJ-MF 系列把 50Hz 市电变换成 400Hz 静变电源，替代传统的旋转变频机组：无机械磨损、噪音低、频率稳定，启动快。",
+        "输出接口可按现场配航空插头或接线端子，具备过压、过流、短路、过热、缺相保护；可选 300～500Hz 其他中频输出，容量和电压按负载定制。"],
+ highlights=["输出 115V/200V、400Hz，可选 300～500Hz", "静变结构，无旋转部件、免维护", "THD≤2%，频率精度≤0.01%F.S", "过载 120%～150%/1min，可带冲击负载", "航空插头或端子输出，按现场定制", "RS485/LAN 通讯与远程监控"],
+ apps=["机场与机库地面供电", "航空维修企业", "雷达与通信设备供电", "军工装备中频供电", "船舶中频供电", "航空零部件测试"],
+ faq=[["400Hz 和 50Hz 有什么区别？", "频率不同导致变压器和电机的体积重量差别很大：400Hz 下同样功率的变压器体积可缩小很多，因此航空机载设备普遍采用 400Hz。"],
+      ["能用普通设备测试 400Hz 电源吗？", "可以用 400Hz 中频电源配上航空插头转接和测试负载；我们也会按你的被测件类型配输出接口。"],
+      ["容量怎么选？", "按被测设备额定功率留 1.2～1.5 倍余量，多台设备同时供电时按同时系数核算。"]]),
+]
+
+SOLUTIONS = [
+dict(slug="50-to-60hz", name="50Hz转60Hz供电方案", en="50Hz to 60Hz Power Supply Solution",
+ kws=["50Hz转60Hz供电方案", "出口设备测试供电", "50Hz设备改60Hz方案"],
+ intro="出口到 60Hz 国家和地区的设备，出厂前要按 60Hz 做性能与老化测试，但国内只有 50Hz 电网。方案以变频电源为核心，配合配电柜与测试接口，把 50Hz 变成电压频率都可调的 60Hz 电源。",
+ steps=["核算被测设备总功率与同时系数，确定电源容量", "确认目标市场电压制式（120V/220V/440V/480V）与需要切换的频率点", "配置变频电源、输出配电与测试工位接口", "现场安装接线，做空载/满载/过载测试并留存记录"],
+ config=["变频电源 KJ-VF（或转换电源 KJ-FC）", "输出配电柜与工位接线箱", "测试电缆与航空/工业插头", "冷却与通风方案", "通讯选件（RS485/LAN，记录测试数据）"],
+ note="容量估算示例：10 台 2kW 设备同时测试，同时系数取 0.8，考虑 1.2 倍余量，建议选 30kVA 变频电源。"),
+
+dict(slug="60-to-50hz", name="60Hz转50Hz供电方案", en="60Hz to 50Hz Power Supply Solution",
+ kws=["60Hz转50Hz供电方案", "进口设备国内供电", "60Hz设备改50Hz方案"],
+ intro="从 60Hz 国家进口的设备在国内 50Hz 电网上直接使用，容易出现转速偏低、出力不足、电机发热等问题。方案用 60Hz 转换电源给设备单独供电，频率和电压同时匹配原厂要求。",
+ steps=["核对设备铭牌上的额定电压、频率与功率", "确认启动方式与冲击电流", "选定转换电源容量与输出电压等级", "安装接线，验证设备在 60Hz 下的运行状态"],
+ config=["50/60Hz 转换电源 KJ-FC", "专用配电回路与保护开关", "设备端接线改造（如需要）", "接地与漏电保护"],
+ note="多台进口设备可共用一台转换电源，按同时运行总功率加 1.2～1.5 倍余量选型。"),
+
+dict(slug="shore-power-retrofit", name="船舶岸电改造方案", en="Ship Shore Power Retrofit Solution",
+ kws=["船舶岸电改造方案", "港口岸电", "码头岸电系统"],
+ intro="港口岸电改造要解决岸侧电网与船侧制式的差异，也要兼顾码头露天环境、并网安全和计量结算。方案从配电现状勘查开始，给出设备配置与切换流程。",
+ steps=["勘查码头配电容量、泊位位置与船型制式", "确定岸电电源容量与输入输出制式", "设计并网切换流程（先断后通/先通后断）与保护定值", "设备就位、电缆敷设与联调", "试运行与验收，接入计量与远程监控"],
+ config=["岸电变频电源 KJ-SP（户内柜或集装箱式）", "岸侧配电与保护", "岸船连接电缆与接线箱", "计量与刷卡结算（选配）", "远程监控系统（选配）"],
+ note="码头露天环境建议选集装箱式 IP54，并做防盐雾、防凝露处理。"),
+
+dict(slug="transformer-test", name="变压器局放与感应耐压试验方案", en="Transformer PD & Induced Voltage Test Solution",
+ kws=["变压器局放试验方案", "感应耐压试验", "无局放试验电源"],
+ intro="变压器、互感器的感应耐压和局放试验对电源频率范围与自身局放都有要求。方案围绕被试品、电抗器参数配置无局放变频电源、励磁变压器与补偿电抗器，组成完整的试验回路。",
+ steps=["取得被试品参数：容量、电压等级、接线组别", "确定试验频率范围与电抗器参数", "配置无局放变频电源容量与输出电压", "试验回路接线与接地", "空载、带载调试与局放背景测试"],
+ config=["无局放试验变频电源 KJ-PD", "励磁变压器", "中间变压器/补偿电抗器（按回路）", "局放测试系统接口", "试验监控与记录（选配）"],
+ note="局放量与被试回路、背景噪声和佈线方式相关，设备侧按低局放设计，指标以技术协议为准。"),
+
+dict(slug="aviation-400hz", name="航空400Hz地面供电方案", en="Aviation 400Hz Ground Power Solution",
+ kws=["航空400Hz地面供电方案", "机场地面电源", "中频供电"],
+ intro="机场机库、维修厂房和停机坪的航空设备需要 400Hz、115V/200V 中频供电。方案用静变中频电源替代旋转变频机组，按机位或维修工位配置容量与航空插头接口。",
+ steps=["统计机位数量与同时供电需求", "确认航空插头接口制式", "配置中频电源与配电分支", "安装接线与带载测试"],
+ config=["400Hz 中频电源 KJ-MF", "工位配电与航空插头接口", "远程监控（选配）", "防护与通风"],
+ note="多机位可集中配置一台大容量中频电源，经配电分支到各工位，按同时使用系数核算容量。"),
+]
+
+INDUSTRIES = [
+dict(slug="equipment-export", name="设备制造与出口配套", en="Equipment Manufacturing & Export",
+ kws=["出口设备配套电源"], intro="出口设备在出厂前需要按目标国家的电压频率做整机测试与老化，配套一套可调压调频的电源，能让同一条产线覆盖 50Hz/60Hz 多种制式。",
+ points=["出口测试工位集中配电", "整机老化与满载测试", "出口认证测试电源", "进口设备国内调试"], products=["50-60hz-converter", "variable-frequency-power", "frequency-transformer"]),
+dict(slug="shipping-port", name="船舶与港口", en="Shipping & Ports",
+ kws=["船舶港口电源"], intro="靠港船舶用电制式与码头电网不一致，岸电变频电源与船舶供电系统配套，能显著降低靠港期间的燃油消耗与排放。",
+ points=["码头岸电改造", "造船厂码头供电", "修船坞供电", "内河船舶靠港"], products=["shore-power", "frequency-transformer", "variable-frequency-power"]),
+dict(slug="power-test", name="电力检测与试验", en="Power Testing & Inspection",
+ kws=["电力试验电源"], intro="变压器、互感器、GIS 的感应耐压与局放试验需要宽频、低局放的试验电源，试验站按被试品参数配置电源与电抗器。",
+ points=["变压器感应耐压试验", "局部放电试验", "互感器检测", "电缆与 GIS 试验"], products=["pd-free-test-power", "adjustable-freq-voltage", "frequency-voltage-stabilizer"]),
+dict(slug="aviation-defense", name="航空与军工", en="Aviation & Defense",
+ kws=["航空军工中频电源"], intro="航空与军工设备采用 400Hz 中频制式，地面保障与维修检测需要 115V/200V、400Hz 静变电源。",
+ points=["机场地面供电", "航空维修检测", "雷达与通信供电", "军工装备配套"], products=["400hz-medium-frequency", "adjustable-freq-voltage", "frequency-transformer"]),
+]
+
+CASES = [
+ dict(img="case-1.jpg", title="出口设备测试工位供电", desc="变频电源集中配电，同一工位覆盖 50Hz/60Hz 测试。", tags=["设备出口", "变频电源"]),
+ dict(img="case-2.jpg", title="集装箱式岸电电源", desc="码头露天环境，IP54 集装箱式岸电变频电源成套交付。", tags=["岸电", "港口"]),
+ dict(img="case-3.jpg", title="试验站电源回路", desc="无局放变频电源配合励磁变与电抗器，用于变压器试验。", tags=["试验站", "无局放电源"]),
+ dict(img="case-4.jpg", title="进口生产线供电改造", desc="60Hz 转 50Hz 供电，解决进口设备在国内电网的适配问题。", tags=["进口设备", "转换电源"]),
+ dict(img="case-5.jpg", title="大功率老化线电源", desc="多工位长时间连续运行，配远程通讯记录测试数据。", tags=["老化线", "变频电源"]),
+ dict(img="case-6.jpg", title="船厂码头岸电工程", desc="岸船制式转换与并网切换，配计量与监控接口。", tags=["船厂", "岸电"]),
+ dict(img="case-7.jpg", title="实验室稳压供电", desc="精密仪器集中稳压稳频，隔离电网谐波干扰。", tags=["实验室", "稳频稳压"]),
+ dict(img="case-8.jpg", title="航空维修中频供电", desc="400Hz 静变电源配航空插头接口，用于机库维修工位。", tags=["航空", "400Hz"]),
+]
+
+FAQ = [
+ ["变频电源和变频器有什么区别？", "变频器用于驱动电机调速，输出是 PWM 脉冲；变频电源提供的是电压频率可调的纯正弦交流电，可直接给任何负载供电，波形质量高，用于测试和精密供电。"],
+ ["50Hz转60Hz一定要用变频电源吗？", "如果只需要电压变换、频率不变，用变压器即可；频率要从 50Hz 变 60Hz，必须用变频电源（或旋转变频机组，已被静变电源替代）。"],
+ ["设备功率 30kW，选多大容量的电源？", "阻性负载按 1.2 倍左右；电机类按 1.5 倍以上并考虑启动电流；多条产线同时测试按同时系数折算。可用样册中的选型表粗算，最终以负载清单核算为准。"],
+ ["电源可以 24 小时连续运行吗？", "可以，整机按连续工作设计，环境温度 -20℃～45℃、湿度 0～95% 可长期运行；安装时保证进出风通畅、定期清理滤网。"],
+ ["单相 220V 输入能做三相 380V 输出吗？", "常规机型为三相输入三相输出、单相输入单相输出；单进三出属于定制范围，需按容量评估后确认。"],
+ ["输出电压最高能做到多少？", "标准机型相电压 0～300V（线电压 0～520V）；更高电压（如 660V、高压岸电）按项目定制。"],
+ ["调频电源最高频率多少？", "标准型 45～65Hz；宽频型可按需求做到 0～2000Hz，高频段容量按降额曲线核算。"],
+ ["400Hz 电源能调频吗？", "标准输出 400Hz，也可按需定制 300～500Hz 范围；频率精度 0.01%F.S。"],
+ ["岸电电源能并机吗？", "可以，多台同型号并机扩容，并配并机柜与统一控制系统，支持 2000kVA 以上系统。"],
+ ["无局放试验电源的局放量是多少？", "设备按低局放结构设计，具体局放指标与被试回路、背景噪声、佈线相关，在技术协议中按试验回路约定。"],
+ ["有现货吗？交货期多久？", "常规容量段有在产机型，交货期按容量与配置确认；非标定制机型以技术协议约定为准。"],
+ ["可以出口吗？有英文资料吗？", "可以出口，本网站英文版提供产品参数，英文样册与技术文件可联系我们获取。"],
+]
+
+ABOUT = dict(
+ intro="山东科嘉电气有限公司位于济南市章丘区世纪大道1617号，专注交流变频电源、50Hz/60Hz 转换电源、变频变压器、稳频稳压电源、岸电变频电源、无局放试验电源、调频调压电源与 400Hz 中频电源的研发、制造与服务。",
+ p2="产品覆盖 5kVA～2000kVA 能力段，从标准机型到按工况定制，从单机到并机扩容与成套配电，我们按客户的负载清单给出选型建议、接线方案和验收标准。",
+ points=[["8 大产品线", "覆盖频率转换、变压、稳压、岸电、试验、中频等应用"], ["5kVA～2000kVA", "单机与并机扩容，非标电压容量可定制"], ["按工况选型", "提供负载清单核算、接线图与验收标准"], ["售后支持", "安装调试指导、备件供应与长期维护"]],
+)
+
+# 文章：slug,title,date,cat,excerpt,body(list of html strings)
+ARTICLES = [
+dict(slug="50hz-60hz-difference", title="50Hz 和 60Hz 差在哪里？设备跨地区使用为什么必须换频率", date="2026-12-20", cat="技术科普",
+ excerpt="同样是 380V 三相电，50Hz 和 60Hz 对电机、变压器和设备意味着什么？哪些设备能直接换用，哪些必须配变频电源，一次讲清。",
+ body=["<p>经常有客户问：设备在国内用得好好的，运到东南亚或美洲为什么就不行了？很多时候问题不在电压，而在频率——国内是 50Hz，美国、东南亚部分地区、中东部分国家是 60Hz。电压可以用变压器改，频率却改不了，只能靠变频电源。</p>",
+ "<p>频率对电机的影响最直接。异步电机的转速公式是 n=60f/p，频率从 50Hz 变 60Hz，转速会上升 20%。一台按 50Hz 设计的电机拿到 60Hz 电网上，转速、电流、温升都会偏离设计点，轻则出力异常，重则过热烧毁。反过来，60Hz 的进口设备接到 50Hz 上，转速下降 17%，风量、扬程、加工节拍全部变慢。</p>",
+ "<p>变压器对频率更敏感。铁芯磁通与频率成反比，50Hz 变压器的铁芯磁密比 60Hz 高约 20%，把 60Hz 变压器直接接到 50Hz 电源上，磁密上升可能导致饱和、励磁电流剧增、铁芯过热。这也是为什么变频变压器要按较低频率点设计铁芯。</p>",
+ "<p>哪些情况可以不用变频电源？纯阻性负载（加热器、白炽灯）、开关电源供电的电子设备，对频率不敏感，只要电压对得上就能用。但带电机、变压器、互感器、UPS 的负载，频率不对就会出问题。</p>",
+ "<p>解决方案有两条路：一是设备出厂前用 50Hz/60Hz 转换电源按目标制式做测试，电机的转速、温升、噪音都能在出厂时验证；二是进口设备在国内用 60Hz 转 50Hz 转换电源单独供电，频率电压同时匹配原厂要求。两者配置思路相同，差别只在频率方向。</p>",
+ "<p>选型时先确认三件事：负载类型（感性还是阻性）、额定功率与启动电流、目标电压频率。把这三项列清楚，容量和机型基本就能定下来。</p>"],
+ faq=[["所有设备都需要 50Hz/60Hz 转换吗？", "不是。阻性和开关电源类负载对频率不敏感，只有电机、变压器等感性负载需要匹配频率。"]]),
+
+dict(slug="inverter-vs-vfd", title="变频电源和变频器到底差在哪？别再买错", date="2026-12-18", cat="选型指南",
+ excerpt="外观看上去都是柜子、都能调频，但变频器和变频电源的用途完全不同。选错不但花冤枉钱，还可能测不出正确结果。",
+ body=["<p>变频器和变频电源，名字只差两个字，很多采购会混着搜。但两者的设计目标完全不同：变频器是给电机调速用的驱动装置，变频电源是给设备提供纯净、稳定、可调交流电的电源。</p>",
+ "<p>先看输出。变频器输出的是 PWM 脉冲电压，靠改变脉冲宽度和频率来调电机转速，输出线路上有高频谐波，再经电机绕组滤波才近似正弦；变频电源输出的是经 LC 滤波后的纯正弦波，THD 一般不超过 2%，可以直接接任意负载。</p>",
+ "<p>再看控制目标。变频器关注的是转速、转矩、加减速曲线、节能；变频电源关注的是输出电压精度、频率精度、波形失真、动态响应、带载能力。拿变频器做电源，输出电压会随负载波动，频率调节范围也窄，精密测试时数据往往对不上。</p>",
+ "<p>应用场景上：变频器接电机，用于风机、水泵、传送带调速；变频电源用于实验室测试、出厂老化、检测认证、进口设备供电。如果被测对象就是整机设备，需要给它一个标准电压频率环境，必须用变频电源。</p>",
+ "<p>价格上，同容量变频器一般比变频电源便宜。有些客户想用变频器代替电源做老化测试，结果出现设备误动作、输出波形不达标，反而更费事。</p>",
+ "<p>还有一种常见混淆是“变频变压器”。它不是电源，也不改变频率，只做电压变换和电气隔离，需要和变频电源配合使用。弄清楚这三者的区别，采购清单就不会出错。</p>"],
+ faq=[["变频器能当变频电源用吗？", "不能。变频器输出为 PWM 脉冲，随意带任意负载，输出电压随负载波动，不适合做精密测试电源。"]]),
+
+dict(slug="choose-capacity", title="变频电源容量怎么选？三步算清不踩坑", date="2026-12-15", cat="选型指南",
+ excerpt="买大了浪费预算，买小了带不动。用负载功率、启动电流和同时系数三步，就能把容量算明白。",
+ body=["<p>选容量是采购变频电源时最常被问的问题。其实核心只有三步：算负载、算启动、算同时使用。</p>",
+ "<p>第一步，算负载额定功率。把所有需要供电设备的额定功率加起来。阻性负载（加热、照明）功率因数接近 1；感性负载（电机、变压器）要看功率因数，一般按铭牌功率即可。</p>",
+ "<p>第二步，算启动电流。电机类负载启动电流是额定的 5～7 倍，但持续时间很短。变频电源的过载能力通常做到 120%～150% 持续 1 分钟、150%～200% 持续 2 秒，能满足单台电机的启动；如果多台电机同时启动，就要把容量放大，或者分批启动。对于频繁启停的工况，建议按 1.5 倍以上选型。</p>",
+ "<p>第三步，算同时系数。多条产线、多个工位不会同时满负荷运行，按经验取 0.7～0.9 的同时系数，再乘 1.2 倍余量。比如 10 台 2kW 设备，同时系数 0.8，总功率 16kW，留余量后选 20kVA 或 30kVA，视启动情况定。</p>",
+ "<p>还有两个容易被忽略的点。一是高海拔地区要降额使用，海拔超过 2000m 散热变差，容量要打折；二是环境温度超过 40℃ 也要降额，选型时把现场条件说清楚。</p>",
+ "<p>拿不准时，把设备清单（名称、功率、数量、启动方式）发给我们，我们按工况核算容量并给出选型建议。</p>"],
+ faq=[["30kW 电机需要多大变频电源？", "按 1.5 倍以上考虑，一般选 45kVA 或 50kVA；若频繁启停或带载启动，建议再放大一档。"]]),
+
+dict(slug="pd-test-principle", title="变压器局放试验为什么用变频电源？感应耐压频率怎么选", date="2026-12-12", cat="技术科普",
+ excerpt="做变压器感应耐压和局放试验时，电源频率既要高于额定频率，又要避开 50Hz 工频干扰，还要保证自身局放足够低。",
+ body=["<p>变压器、互感器的感应耐压试验，是用高于额定频率的电源在被试绕组上产生规定的试验电压。为什么要变频？原因有两个。</p>",
+ "<p>第一是避免铁芯饱和。感应耐压的试验电压是额定电压的 2 倍甚至更高，如果仍用 50Hz，铁芯磁通会成倍上升直接饱和，励磁电流剧增，试验没法进行。把频率提高到 100～200Hz，磁通与频率成反比，铁芯就不会饱和。</p>",
+ "<p>第二是避开干扰。局部放电信号很微弱，工频 50Hz 及其谐波是主要干扰源。试验频率取 100Hz 以上并连续可调，可以把试验频率与工频错开，提高信噪比，测到的局放量更可信。</p>",
+ "<p>所以试验电源必须同时满足三个条件：频率连续可调（典型 50～200Hz）、自身局放低、输出波形好（THD 小）。这就是无局放试验变频电源的设计出发点。</p>",
+ "<p>频率具体怎么选？一般按被试变压器额定频率的 2 倍左右起步，再结合试验标准规定的试验时间（如 60s、120s）和电抗器参数匹配。频率太高，电抗器阻抗变大、励磁变需求变大；频率太低又起不到避开工频的作用。实际试验中常用 100～200Hz 区间连续调节找合适工作点。</p>",
+ "<p>局放量指标不能只看电源本身的标称值，它受被试回路、背景噪声、接地和佈线影响。采购时把被试品参数、电抗器参数和试验标准提供给厂家，按回路整体核算更有意义。</p>"],
+ faq=[["感应耐压试验频率为什么不是 50Hz？", "试验电压高于额定值时 50Hz 会使铁芯饱和，同时要避开 50Hz 工频干扰，因此采用 100～200Hz 的变频电源。"]]),
+
+dict(slug="shore-power-basics", title="船舶岸电改造怎么做？设备清单与并网切换要点", date="2026-12-09", cat="工程应用",
+ excerpt="岸电改造不只是买一台变频电源。岸侧配电、船侧制式、并网方式、计量结算，每个环节都决定项目能不能顺利验收。",
+ body=["<p>船舶靠港期间靠辅机发电，燃油消耗和排放都不低。岸电改造就是让船舶靠港后改用码头电网供电。看似简单，实际是一个小型的供配电工程。</p>",
+ "<p>先看制式差异。我国码头电网是 50Hz，很多远洋船舶是 60Hz、440V 制式。岸电变频电源负责把岸侧 50Hz 变换成船侧需要的 50Hz 或 60Hz、400V/440V。岸侧若有 6kV/10kV 高压进线，还要加岸侧降压变压器。</p>",
+ "<p>设备清单一般包括：岸侧变压器（如需要）、岸电变频电源、岸侧电缆与接线箱、船侧对接装置、计量与控制系统。户内配电房可选用柜式（IP21），泊位露天环境建议集装箱式（IP54），并做防盐雾、防凝露处理。</p>",
+ "<p>并网切换是重点。船舶发电机与岸电并网时，要核对电压、频率、相序一致，切换方式有先断后通和先通后断两种，对应不同的断电时间要求。系统要配置逆功率保护，防止船舶向岸侧倒送电；还要相序自适应，避免接线相序错误。</p>",
+ "<p>计量结算决定运营模式。码头运营方按度电收费，就需要计量表计与刷卡/扫码结算系统；自用型码头（如船厂）可以只做监控记录。</p>",
+ "<p>最后是验收。除了设备本身，还要做绝缘测试、接地测试、带载试验和切换试验，留存记录。改造前把码头配电容量、泊位位置、船型制式勘查清楚，方案才能一次成型。</p>"],
+ faq=[["岸电电源能户外放置吗？", "可以，选集装箱式 IP54 并做防盐雾处理，适合码头露天环境长期运行。"]]),
+
+dict(slug="400hz-aviation", title="400Hz 中频电源是什么？航空地面供电为什么用它", date="2026-12-06", cat="技术科普",
+ excerpt="飞机上的发电机输出的是 400Hz、115V/200V 交流电。为什么航空不用 50Hz？地面保障又该怎么配电源？",
+ body=["<p>坐过飞机的人可能注意过，机舱设备供电是 115V、400Hz。为什么是 400Hz 而不是我们熟悉的 50Hz？答案是为了减重。</p>",
+ "<p>频率越高，同样功率的变压器和电机的铁芯、绕组就可以做得更小更轻。对飞机来说，每一公斤重量都很宝贵，400Hz 让机载电源设备体积重量大幅下降，因此成为航空标准制式。</p>",
+ "<p>在地面，机库维修、停机坪保障、航空零部件测试都需要 400Hz 电源。早期用旋转变频机组（电动机带发电机），体积大、噪音高、有机械磨损、需要定期维护。现在普遍用静变电源：IGBT 整流加逆变，输出 400Hz 正弦波，效率高、噪音低、免维护。</p>",
+ "<p>配置地面 400Hz 电源时注意几点：输出电压按标准做 115V 单相或 200V 三相，接口用航空插头；容量按同时供电的机位和负载核算；机场环境要防尘、通风良好。</p>",
+ "<p>除了航空，400Hz 中频电源也用于雷达、通信设备、军工装备和船舶中频供电，以及航空零部件的出厂测试。选型逻辑和普通变频电源一致：容量、电压、频率、接口四要素确认清楚即可。</p>"],
+ faq=[["400Hz 电源能给普通 50Hz 设备供电吗？", "不能。400Hz 会让普通电机、变压器严重发热，只适用于按 400Hz 设计的航空或专用设备。"]]),
+
+dict(slug="power-quality-check", title="车间电压不稳怎么排查？稳压电源能解决哪些问题", date="2026-12-03", cat="运维知识",
+ excerpt="设备莫名重启、加工精度漂移、仪器读数跳动，很多是电网质量惹的祸。先分清是电压问题、频率问题还是谐波问题。",
+ body=["<p>车间里设备异常，不一定都是设备本身的毛病。电压偏低、三相不平衡、频率漂移、谐波干扰，都会让设备工作不正常。排查的第一步是分清问题类型。</p>",
+ "<p>电压问题最容易判断：用万用表或记录仪测量进线电压，如果波动超过 ±10%，或者大设备启动时电压明显跌落，就是电压质量问题。用稳压电源可以把输出电压稳定在 ±0.1% 以内。</p>",
+ "<p>频率问题相对少见但后果严重：部分老旧线路或自备发电机的频率会漂移，带电机、变压器负载时会表现为转速不稳、发热。稳频稳压电源在输入频率 30～100Hz 范围内都能锁定到 50Hz 或 60Hz 输出。</p>",
+ "<p>谐波和尖峰干扰：变频器、整流设备、电焊机大量使用时，电网谐波含量升高，精密仪器读数跳动、通信设备重启。带隔离输出的稳压电源能阻断一部分传导干扰，同时 THD≤2% 的输出也保证负载拿到干净电源。</p>",
+ "<p>要注意，稳压电源不是万能药。如果设备本身有大启动冲击、或者需要 60Hz 供电，就要选变频电源、转换电源或变频变压器，而不是普通稳压器。先测后配，比凭感觉买设备更省钱。</p>"],
+ faq=[["稳压电源能解决所有电压问题吗？", "不能。它解决电压和频率的稳定问题，谐波治理、无功补偿需要另外的设备配合。"]]),
+]
+# ---------- 英文站文案 ----------
+EN_PROD = {
+ "50-60hz-converter": dict(en_tagline="Switch between 50Hz and 60Hz with one button",
+   en_summary="Single-phase 5-100kVA and three-phase 10-2000kVA frequency converters with 0-520V adjustable output, 50Hz/60Hz switching and pure sine wave output.",
+   en_highlights=["50Hz/60Hz switching, 45-65Hz adjustable", "0-520V output, THD below 2%", "150% overload for 1 minute", "RS485/LAN Modbus communication"],
+   en_faq=[["What is a 50Hz to 60Hz converter?", "It converts 50Hz mains into a regulated 60Hz (or reverse) sine wave output using IGBT rectifier and inverter stages, so frequency and voltage can be set independently of the grid."],
+           ["How do I choose the capacity?", "Take the rated power of all loads, add margin for motor starting and apply a simultaneity factor; send us the load list and we will size it."]]),
+ "frequency-transformer": dict(en_tagline="Dry-type isolation transformer designed for 50/60Hz dual-frequency operation",
+   en_summary="10-2000kVA dry-type isolation transformer with H-class insulation and vacuum impregnation, built for 50Hz and 60Hz operation together with drives and converters.",
+   en_highlights=["Dual 50/60Hz design, no saturation at 50Hz", "Dry type, H-class insulation", "Custom ratio, taps and vector group", "Efficiency above 96%"],
+   en_faq=[["Does a frequency transformer change frequency?", "No. It only transforms voltage and provides isolation. To change frequency you need a frequency converter; we often supply both as a package."]]),
+ "variable-frequency-power": dict(en_tagline="10-2000kVA pure sine wave AC power source, voltage and frequency independently adjustable",
+   en_summary="KJ-VF series variable frequency power supply: 0-520V and 45-65Hz continuously adjustable, THD below 2%, step and ramp functions, for motor testing, appliance inspection and burn-in lines.",
+   en_highlights=["0-520V, 45-65Hz continuous adjustment", "Pure sine wave, THD below 2%", "Step, ramp and online adjustment functions", "Parallel operation for high power"],
+   en_faq=[["What is the difference between a variable frequency power supply and a VFD?", "A VFD drives a motor with PWM pulses for speed control. A variable frequency power supply delivers a filtered sine wave with precise voltage and frequency, suitable for any test load."]]),
+ "frequency-voltage-stabilizer": dict(en_tagline="Output held within 0.1% while mains varies by 15%",
+   en_summary="Single-phase 10-100kVA and three-phase 30-800kVA stabilizers, input frequency 30-100Hz, output voltage accuracy 0.1%, response time 5ms, for precision instruments and medical equipment.",
+   en_highlights=["Input frequency 30-100Hz, output 50/60Hz", "Voltage accuracy 0.1%, response 5ms", "Input/output galvanic isolation", "THD below 2%"],
+   en_faq=[["Stabilizer or UPS?", "A UPS provides battery backup for outages. A stabilizer keeps voltage and frequency stable for continuous operation. They can be combined."]]),
+ "shore-power": dict(en_tagline="Convert quay-side 50Hz power to ship-side 50/60Hz, cabinet or container type",
+   en_summary="50-2000kVA shore power frequency converter converting 380V/50Hz quay power to 400V/440V 50Hz or 60Hz for ships, with synchronization, reverse power protection and remote monitoring.",
+   en_highlights=["Quay 50Hz to ship 50/60Hz, 400V/440V", "Synchronization and reverse power protection", "Indoor IP21 cabinet or IP54 container", "Operating temperature -25 to +50 C"],
+   en_faq=[["Can it be installed outdoors on a quay?", "Yes, the container type with IP54 protection and salt-spray treatment is designed for outdoor quay installation."]]),
+ "pd-free-test-power": dict(en_tagline="Frequency converter for induced voltage withstand and partial discharge testing",
+   en_summary="30-2000kVA PD-free test frequency converter, output 30-300Hz adjustable (typically 50-200Hz), supplied with excitation transformer and compensating reactor for transformers, CTs and GIS.",
+   en_highlights=["Output 30-300Hz continuously adjustable", "Low partial discharge design", "Complete test loop supply", "Test monitoring interface"],
+   en_faq=[["Why is a variable frequency source used for PD tests?", "Induced voltage tests require frequencies above rated to avoid core saturation, and a frequency above 50Hz avoids power-frequency interference, improving PD measurement accuracy."]]),
+ "adjustable-freq-voltage": dict(en_tagline="Wide-band frequency and voltage adjustment up to 2000Hz",
+   en_summary="10-800kVA adjustable frequency and voltage power supply: standard 45-65Hz, wide-band version up to 2000Hz, 0-300V continuous, 0.01Hz resolution, for motor, transformer and research testing.",
+   en_highlights=["Wide-band version up to 2000Hz", "0.01Hz resolution, 0.1% voltage accuracy", "Step and ramp programming", "THD below 2%"],
+   en_faq=[["What is the maximum frequency?", "Standard units cover 45-65Hz; wide-band versions can reach 2000Hz depending on capacity and output filter design."]]),
+ "400hz-medium-frequency": dict(en_tagline="115V/200V 400Hz static power supply for aviation and defense",
+   en_summary="5-300kVA 400Hz medium frequency power supply, 380V input, 115V/200V 400Hz output, THD below 2%, for airport ground power, aviation maintenance, radar and defense equipment.",
+   en_highlights=["115V/200V 400Hz output, optional 300-500Hz", "Static conversion, no rotating parts", "THD below 2%, 0.01% frequency accuracy", "Aviation connector or terminal output"],
+   en_faq=[["Why 400Hz for aircraft?", "Higher frequency allows much smaller and lighter transformers and motors, which matters for airborne equipment; 400Hz is the aviation standard."]]),
+}
+for _p in PRODUCTS:
+    _p.update(EN_PROD[_p["slug"]])
+
+# ---------- 技术参数表（典型值，最终以技术协议为准） ----------
+SPECS = {
+ "50-60hz-converter": [
+  ["容量范围", "单相 5kVA～100kVA；三相 10kVA～2000kVA"],
+  ["输入电压", "单相 220V±15%；三相 380V±15%（三相四线+PE）"],
+  ["输入频率", "50Hz 或 60Hz"],
+  ["输出电压", "0～300V（相电压）连续可调"],
+  ["输出频率", "50Hz / 60Hz 一键切换，亦可 45～65Hz 连续可调"],
+  ["电压精度", "≤0.5%F.S（可定制 ≤0.1%F.S）"],
+  ["频率精度", "≤0.01%F.S"],
+  ["波形失真", "纯正弦波，THD≤2%"],
+  ["整机效率", "≥90%"],
+  ["过载能力", "120%～150% 持续1min；150%～200% 持续2s；≥200% 立即关断"],
+  ["通讯接口", "RS485 / LAN，Modbus RTU / Modbus TCP"],
+  ["冷却方式", "风扇强制风冷"]],
+ "frequency-transformer": [
+  ["容量范围", "10kVA～2000kVA"],
+  ["输入电压", "三相 380V / 660V（可定制）"],
+  ["输出电压", "三相 380V / 440V / 480V / 660V（按需）"],
+  ["频率范围", "50Hz / 60Hz 双频兼容"],
+  ["结构形式", "干式隔离，H级绝缘，真空压力浸漆"],
+  ["效率", "≥96%（100kVA 以上）"],
+  ["温控", "PT100 测温 + 超温告警（选配）"],
+  ["防护等级", "IP20（户外型可配 IP54 柜体）"],
+  ["冷却方式", "风冷（AN/AF）"],
+  ["执行标准", "GB 1094 / IEC 60076"]],
+ "variable-frequency-power": [
+  ["容量范围", "10kVA～2000kVA"],
+  ["输入电压", "三相 380V±15%（三相四线+PE）"],
+  ["输入频率", "50 / 60Hz ±10%"],
+  ["输出电压", "0～300V（相电压）／0～520V（线电压）连续可调"],
+  ["输出频率", "45～65Hz 连续可调，定频 50/60Hz"],
+  ["电压精度", "≤0.1%F.S；频率精度 ≤0.01%F.S"],
+  ["波形失真", "纯正弦波，THD≤2%"],
+  ["整机效率", "≥90%"],
+  ["过载能力", "120%～150% 1min；150%～200% 2s；≥200% 立即关断"],
+  ["系统功能", "在线调压调频、步阶、缓升缓降、掉电记忆、快捷设置"],
+  ["通讯接口", "RS485 / LAN，Modbus RTU / Modbus TCP"],
+  ["冷却方式", "风扇强制风冷"]],
+ "frequency-voltage-stabilizer": [
+  ["容量范围", "单相 10kVA～100kVA；三相 30kVA～800kVA"],
+  ["输入电压", "单相 176～264V；三相 380V±15%"],
+  ["输入频率", "30～100Hz"],
+  ["输出电压", "单相 220V；三相 380V"],
+  ["输出频率", "50Hz 或 60Hz 稳频（定频）"],
+  ["电压精度", "≤0.1%F.S；频率精度 ≤0.01%F.S"],
+  ["响应时间", "≤5ms"],
+  ["波形失真", "THD≤2%"],
+  ["整机效率", "≥90%"],
+  ["过载能力", "120%～150% 1min；150%～200% 2s"],
+  ["通讯接口", "RS485 / LAN，Modbus RTU / Modbus TCP"]],
+ "shore-power": [
+  ["容量范围", "50kVA～2000kVA（可多台并联）"],
+  ["输入电压", "三相 380V±15%（可定制 6kV/10kV 高压输入）"],
+  ["输出制式", "三相四线，船用 400V / 440V"],
+  ["输出频率", "50Hz / 60Hz 可选，定频输出，支持双频切换"],
+  ["并网与切换", "先断后通/先通后断可选，逆功率保护，相序自适应"],
+  ["防护配置", "户内柜 IP21；集装箱式 IP54，防盐雾处理"],
+  ["环境温度", "-25℃～+50℃（降额使用）"],
+  ["通讯接口", "RS485 / LAN，可选远程监控与计量结算"],
+  ["冷却方式", "风扇强制风冷（大容量可选水冷）"],
+  ["保护功能", "过压/欠压/过流/短路/过热/缺相/逆功率"]],
+ "pd-free-test-power": [
+  ["容量范围", "30kVA～2000kVA"],
+  ["输入电压", "三相 380V±15%"],
+  ["输出电压", "0～350V / 0～650V（配励磁变压器）"],
+  ["输出频率", "30～300Hz 连续可调（典型 50～200Hz）"],
+  ["局放水平", "低局放结构设计（指标按试验回路在技术协议中约定）"],
+  ["短时过载", "按试验工况 1.5～2 倍短时输出"],
+  ["滤波配置", "内置 LC 滤波，可选外置电抗器与补偿电容"],
+  ["控制接口", "预留励磁调压接口，可配试验监控"],
+  ["通讯接口", "RS485 / LAN，Modbus RTU / Modbus TCP"],
+  ["冷却方式", "风扇强制风冷"]],
+ "adjustable-freq-voltage": [
+  ["容量范围", "10kVA～800kVA"],
+  ["输入电压", "三相 380V±15% / 单相 220V±15%"],
+  ["输出电压", "0～300V（相电压）连续可调"],
+  ["输出频率", "45～65Hz 标准型；宽频型 0～2000Hz 可定制"],
+  ["频率分辨率", "0.01Hz（45～65Hz）/ 0.1Hz（宽频）"],
+  ["电压精度", "≤0.1%F.S；频率精度 ≤0.01%F.S"],
+  ["波形失真", "THD≤2%"],
+  ["整机效率", "≥90%"],
+  ["过载能力", "120%～150% 1min；150%～200% 2s"],
+  ["系统功能", "步阶、缓升缓降、快捷设置、掉电记忆"],
+  ["通讯接口", "RS485 / LAN，Modbus RTU / Modbus TCP"]],
+ "400hz-medium-frequency": [
+  ["容量范围", "5kVA～300kVA"],
+  ["输入电压", "三相 380V±15%"],
+  ["输出电压", "三相 200V / 单相 115V（可按需定制）"],
+  ["输出频率", "400Hz 定频（可选 300～500Hz）"],
+  ["电压精度", "≤0.5%F.S；频率精度 ≤0.01%F.S"],
+  ["波形失真", "THD≤2%"],
+  ["整机效率", "≥90%"],
+  ["过载能力", "120%～150% 1min；150%～200% 2s"],
+  ["输出接口", "航空插头 / 接线端子（按现场配置）"],
+  ["保护功能", "过压、过流、短路、过热、缺相"],
+  ["冷却方式", "风扇强制风冷"]],
+}
+for _p in PRODUCTS:
+    _p["specs"] = SPECS[_p["slug"]]
+
+# 频段专题页（100–2000Hz 场景扩词库配套）：追加到方案列表，导航下拉与方案索引自动收录
+try:
+    from band_solutions import BAND_SOLUTIONS
+except Exception:  # noqa
+    BAND_SOLUTIONS = []
+_SOL_SLUGS = {_s["slug"] for _s in SOLUTIONS}
+SOLUTIONS = SOLUTIONS + [_s for _s in BAND_SOLUTIONS if _s["slug"] not in _SOL_SLUGS]
+
+# 已有方案页挂上频段标签，自动汇总本频段的技术文章（不新增页面）
+_BAND_META = {
+    "transformer-test": (["100-200"], ["电力试验"],
+                         [("100Hz / 150Hz / 200Hz", "变压器与互感器的倍频感应耐压、局部放电测量"),
+                          ("50Hz / 60Hz", "空载损耗、负载损耗与温升试验的基础供电"),
+                          ("400Hz 及以上", "特殊被试品的高频感应耐压，需按绝缘设计核算")]),
+    "aviation-400hz": (["300-500"], ["航空军工"],
+                       [("400Hz 定频", "航空地面电源、机载设备通电检查"),
+                        ("300～500Hz", "偏离 400Hz 的边界验证")]),
+}
+for _s in SOLUTIONS:
+    _m = _BAND_META.get(_s["slug"])
+    if _m and not _s.get("band"):
+        _s["band"], _s["big"], _s["hz"] = _m[0], _m[1], _m[2]
