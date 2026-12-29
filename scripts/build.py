@@ -739,6 +739,19 @@ def build_industries():
         reg_write("zh", f"industries/{i['slug']}/", html_text, pr="0.7")
 
 
+_DUP_FIX = [("厂家怎么挑厂家", "怎么挑厂家"), ("定制定制", "定制"), ("价格报价", "报价"), ("报价报价", "报价"),
+            ("供电供电", "供电"), ("岸电岸电", "岸电"), ("出口出口", "出口"), ("电源电源", "电源"),
+            ("配套配套", "配套"), ("变压变压", "变压"), ("老化老化", "老化"), ("试验试验", "试验"), ("测试测试", "测试")]
+
+
+def _dedup_text(t):
+    if not isinstance(t, str):
+        return t
+    for a, b in _DUP_FIX:
+        t = t.replace(a, b)
+    return t
+
+
 def auto_news():
     out = []
     for fn in ("auto_news.json", "auto_news_ext.json"):
@@ -751,6 +764,11 @@ def auto_news():
                 out.extend(d)
         except Exception:
             pass
+    for a in out:
+        if isinstance(a, dict):
+            for k in ("title", "excerpt"):
+                if a.get(k):
+                    a[k] = _dedup_text(a[k])
     return out
 
 
