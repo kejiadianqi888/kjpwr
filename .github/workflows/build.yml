@@ -51,6 +51,9 @@ jobs:
           printf '%s\n' '<?xml version="1.0"?>' '<users>' '	<user>982ADB8511C7817E0683A0265B7D82A5</user>' '</users>' > dist/BingSiteAuth.xml
           cat dist/BingSiteAuth.xml
 
+      - name: Write IndexNow key file (rotated)
+        run: printf '%s' 'kjpwrindexnow20261229b7e4c1a9d3f6e802' > dist/kjpwrindexnow20261229b7e4c1a9d3f6e802.txt
+
       - name: Commit fetched assets back to repo
         run: |
           git config user.name "kjpwr-bot"

@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "content"))
 import data as D  # noqa
 
 BASE = D.COMPANY["base"]
-KEY = "kjpwrindexnow20261228a1b2c3d4e5f6"
+KEY = "kjpwrindexnow20261229b7e4c1a9d3f6e802"
 ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"]
 BATCH = 500
 
