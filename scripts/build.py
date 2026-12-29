@@ -670,7 +670,7 @@ def build_solutions():
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>实施步骤<small>STEPS</small></h2></div><ol class="steps">{steps}</ol></div></section>
 <section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>设备与配置清单<small>CONFIGURATION</small></h2></div><ul class="ul">{cfg}</ul></div><div><div class="sh"><h2>选型提示<small>NOTE</small></h2></div><div class="prose">{esc(s["note"])}</div></div></div></div></section>'''
         if s.get("band") or s.get("big"):
-            body += band_block(s, "../")
+            body += band_block(s, "../../")
         html_text = layout("zh", f"solutions/{s['slug']}/", f'{s["kws"][0]}_{s["name"]}_科嘉电气', s["intro"], ",".join(s["kws"]), body, banner="banner-workshop-1.jpg",
                            h1=s["name"], sub="按现场工况定制的供电与试验配置", crumbs=[("首页", ""), ("解决方案", "solutions/"), (s["name"], None)],
                            jsonld=[ld_crumb([("首页", ""), ("解决方案", "solutions/"), (s["name"], "solutions/" + s["slug"] + "/")])])
