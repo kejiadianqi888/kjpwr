@@ -1,244 +1,101 @@
 # -*- coding: utf-8 -*-
-"""每日自动发布 10 篇技术文章：写入 data/auto_news.json（幂等，按 slug 去重）"""
-import json, re, sys, hashlib
+"""每日自动发文：按电压组合循环生成中英文新闻，写入 data/news_auto.json（幂等去重）"""
+import json
+import sys
+from datetime import date
 from pathlib import Path
-from datetime import date, timedelta
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
-import data as D  # noqa
+import dcdc as D  # noqa
 
-OUT = ROOT / "data" / "auto_news.json"
-STATE = ROOT / "data" / "auto_state.json"
-PER_DAY = 10
-
-SCENES = ["出口设备出厂测试", "进口生产线配套", "船舶靠港岸电改造", "变压器局放试验站", "航空地面保障", "电机与家电检测",
-          "光伏与储能并网调试", "轨道交通检修", "军工与科研实验室", "数据中心供电机房", "冶金与轧钢产线", "石化装置检修",
-          "电梯与起重设备测试", "新能源车充电模块测试", "港口门机变频改造", "实验台与老化房", "通信基站备用电源", "医疗器械检测"]
-PAINS = ["电压频率不匹配", "输出波形畸变", "带载启动掉电", "设备发热温升过高", "频率切换操作繁琐", "电网波动干扰精密仪器",
-         "进口设备无法在国内运行", "出口认证测试不达标", "老旧机组能耗高", "多制式负载共线难题", "现场维护不便", "过载保护误动作"]
-
-# 模板：每种模板产出 {title, cat, intro[], points[], tips[], faq[]}，再由产品数据补全
-TPL = [
-    dict(key="choose", cat="选型指南",
-         title="{kw}怎么选型？按这{p}步确定容量与型号",
-         lead=["{name}的选型，核心是三件事：负载多大、电压频率是什么制式、现场工况有多复杂。把这三点说清楚，型号和容量基本就能定下来。",
-               "很多采购在询价时只给出“要一台{kw}”，结果反复确认参数耽误工期。下面按{p}步拆解选型过程，配合{series}的典型参数说明，供选型时逐项核对。"],
-         points=["第 1 步，确认负载类型与额定功率。阻性负载按额定功率 1.1 倍配置，电机类感性负载要考虑启动冲击，通常按额定功率 1.5～3 倍留余量。",
-                 "第 2 步，确认输入与输出制式。输入是单相 220V 还是三相 380V，输出需要 50Hz 还是 60Hz、电压是否需要连续可调，这些直接决定主电路结构。",
-                 "第 3 步，确认使用环境与安装方式。柜内安装、独立落地还是户外放置，环境温度、海拔、粉尘与湿度都会影响降额与防护等级。",
-                 "第 4 步，确认附加功能。是否需要 RS485/LAN 通讯、掉电记忆、远程急停、超温报警，是否要与产线 PLC 联动。",
-                 "第 5 步，核对交付与验收条件。明确技术协议中的效率、THD、稳压精度、过载能力与验收测试方法，避免到货后口径不一致。"],
-         tips=["选型表上的容量是额定视在功率，实际带载还要看功率因数，电机、变压器类负载请按铭牌电流再校核一次。",
-               "现场电网电压波动大的场合，建议把输入电压范围写进技术协议，预留 ±15% 的余量更稳妥。"]),
-    dict(key="why", cat="技术科普",
-         title="{kw}出现{pain}怎么办？原因分析与解决思路",
-         lead=["在实际项目中，{kw}出现的{pain}问题往往不是单一原因造成的，而是负载特性、电网条件与设备参数没有匹配好。",
-               "本文结合{series}的应用经验，把{pain}的常见成因拆开来看，并给出可以落地的处理思路。"],
-         points=["首先看负载特性。冲击性负载启动瞬间电流可达额定值的数倍，如果电源过载能力不足，就会表现为掉电或保护动作。",
-                 "其次看输入侧电网。电网电压偏低、缺相或谐波偏大时，整流环节直流母线电压不稳，输出波形也会跟着变差。",
-                 "第三看参数设置。频率、电压上升速率、过流保护阈值如果设置过急，容易在正常工况下误触发。",
-                 "第四看散热与安装。柜内通风不良、进出风口被遮挡会让设备在满载时温升偏高，触发降额甚至停机。",
-                 "最后看接线与接地。输出线过长、线径偏小会带来压降，接地不良则会引起干扰与测量误差。"],
-         tips=["排查时先记录故障发生时的电压、电流与负载状态，再对照设备保护记录，比盲目更换模块更有效。",
-               "对精度要求高的负载，建议在输出端加装滤波与测量仪表，便于区分是电源问题还是负载问题。"]),
-    dict(key="scene", cat="工程应用",
-         title="{scene}中如何配置{kw}？一份可落地的方案",
-         lead=["{scene}对供电的要求往往比较特殊：负载种类多、工况变化快，还要兼顾安全与维护。{kw}在这类场合的配置，需要在容量、制式与保护三方面一起考虑。",
-               "{series}在类似场景中的做法是：先按最大同时运行负载核算容量，再按最严格的负载确定波形与稳压精度要求。"],
-         points=["容量配置：按同时运行的设备清单汇总，取最大工况的 1.2～1.5 倍作为电源容量，冲击性负载单独核算启动电流。",
-                 "制式匹配：确认现场电网与负载要求，{name}的输入输出电压、频率范围可按工况配置。",
-                 "保护设计：配置过流、过压、欠压、超温与短路保护，并与现场急停回路联动。",
-                 "通讯与监控：需要接入中控系统的场合，选配 RS485/LAN 接口，按 Modbus 协议上传运行数据。",
-                 "安装与验收：落地式柜体预留检修空间，验收时按额定负载运行 30 分钟，记录电压、电流、频率与温升。"],
-         tips=["现场有多台设备错峰运行时，可按同时系数折算容量，避免过度配置造成空载损耗。",
-               "潮湿、多尘的现场建议选用带防尘滤网的柜体，并把维护周期写进点检表。"]),
-    dict(key="compare", cat="对比分析",
-         title="{kw}与传统方案对比：差别在哪里",
-         lead=["不少用户对{kw}的疑问是：和传统做法比到底强在哪、值不值得改。把两者放在同一工况下比较，差别主要体现在效率、控制精度与维护成本上。",
-               "下面结合{series}的实测数据做定性对比，具体数值以项目技术协议为准。"],
-         points=["频率调整方式：传统方案靠机械变频机组或换皮带轮，调整范围窄、精度低；{kw}通过电力电子变换实现连续可调，频率分辨率可达 0.1Hz。",
-                 "输出质量：{kw}输出纯正弦波，THD 低，适合精密设备与测试负载；机械方案受转速波动影响，波形与频率随负载变化。",
-                 "效率与能耗：机械机组空载损耗大，{kw}在部分负载下效率仍保持在较高水平，长期运行电费差距明显。",
-                 "占地面积与噪音：机械机组体积大、需要单独基础与隔音；{kw}为柜式一体机，占地小、噪音低。",
-                 "维护成本：{kw}没有旋转部件，日常只需清灰与通风检查，维护量显著降低。"],
-         tips=["改造前建议统计原方案一个月的耗电量与故障停机时间，作为投资回报测算的基线。",
-               "对已有机械机组但预算有限的场合，可先做一台电源的局部改造试点，再逐步推广。"]),
-    dict(key="mistake", cat="常见误区",
-         title="{kw}使用中的{p}个常见误区",
-         lead=["即使选对了设备，使用环节的误区也会让{kw}的性能打折扣。以下是在现场服务中经常遇到的几个问题，对照自查可以少走弯路。",
-               "{series}的说明书里对操作与维护已有明确要求，这里把{kw}最容易被忽视的要点单独拎出来说明。"],
-         points=["误区一：容量越大越保险。容量选得过大，小负载运行时功率因数偏低、测量精度下降，反而增大损耗。",
-                 "误区二：忽略输入电压范围。电网电压长期偏低时仍按满载运行，会加速器件老化，应留出输入电压余量。",
-                 "误区三：带载直接上电。感性负载应分步加载，先空载启动再逐步加负载，避免瞬态冲击。",
-                 "误区四：散热靠“自然对流”。落地柜体必须保证进出风口畅通，柜内温度超过限值要启动强制风冷。",
-                 "误区五：长期不检查接线端子。运行半年左右应检查端子紧固情况，松动会引起发热与压降。"],
-         tips=["把日常点检项目（电压、电流、温度、滤网）做成三分钟的检查表，按周填写，问题更容易早发现。",
-               "遇到保护动作时先记录报警代码，再按说明书排查，不要反复复位强行启动。"]),
-    dict(key="maintain", cat="运维知识",
-         title="{kw}日常维护与故障排查清单",
-         lead=["{kw}属于长期通电运行的设备，规范维护能显著延长使用寿命。下面是一份可以直接照着做的巡检与排查清单。",
-               "清单按日检、月检、年检三个层级组织，适用于{series}及同类交流电源设备。"],
-         points=["日检：观察面板显示电压、电流、频率是否在设定范围，听运行声音有无异响，看指示灯是否正常。",
-                 "月检：清理进风口滤网灰尘，检查柜内温度与风扇运转情况，复核接线端子是否有松动或变色。",
-                 "季检：测量输出波形与稳压精度，检查绝缘电阻，紧固主回路连接螺栓。",
-                 "年检：更换老化电容与滤网，清洁主功率模块表面灰尘，按负载做一次满载试验并记录温升。",
-                 "故障排查：过流先查负载与短路，过压先查输出设定与取样线，超温先查风道与风机，欠压先查输入电网。"],
-         tips=["备用设备的滤网和风机建议常备，单价低但能避免停机等待。",
-               "每次维护后把日期、项目、测量值记进设备台账，后续判断趋势有依据。"]),
-    dict(key="parameter", cat="参数解读",
-         title="看懂{kw}参数表：{p}个关键指标怎么读",
-         lead=["参数表上的数字很多，真正影响使用的只有几项。以{series}为例，把关键指标的含义和读法讲清楚，方便对比不同品牌的样册。",
-               "阅读{kw}参数表时，建议重点关注以下指标及其测试条件。"],
-         points=["额定容量：单位 kVA，表示输出视在功率；带电机等感性负载时按功率因数折算到 kW。",
-                 "输出电压与频率范围：标注“连续可调”的才说明全范围可用，若只给固定档位要确认可切换制式。",
-                 "波形失真度 THD：越小越好，精密测试负载一般要求 2% 以内，普通工业负载 3%～5% 可接受。",
-                 "负载调整率与稳压精度：负载从空载变化到满载时输出电压的变化百分比，体现控制环路的性能。",
-                 "效率与过载能力：效率按满载计算，过载能力看“120% / 1 分钟”还是“150% / 10 秒”，不同标法不可直接比较。",
-                 "保护功能：过流、过压、欠压、过温、短路缺一项都不完整，采购时要逐项核对。"],
-         tips=["不同厂家参数表的测试条件可能不同，对比时先确认是在什么负载、什么功率因数下测得的。",
-               "样册数值通常为典型值，最终以签署的技术协议为准。"]),
-    dict(key="design", cat="方案设计",
-         title="{kw}配电回路与接口设计要点",
-         lead=["{kw}接入现场配电系统时，进线开关、线径、接地与通讯接口都要按规范设计，否则设备本身没问题，系统也会出状况。",
-               "以下是{series}在实际项目中常用的设计要点，可供电气设计人员参考。"],
-         points=["进线开关：按设备额定输入电流的 1.25 倍选择断路器，带过载与短路保护的塑壳开关为宜。",
-                 "电缆截面：按载流量与允许压降双向校核，长距离供电时优先考虑压降而非温升。",
-                 "接地：柜体保护接地与工作接地分开引出，接地电阻符合现场规范要求。",
-                 "通讯接口：RS485 走屏蔽双绞线，终端配 120Ω 电阻；LAN 口避免与动力线并行敷设。",
-                 "联锁与急停：外部急停信号接入设备的远程控制端子，与现场检修回路形成联锁。"],
-         tips=["设计图纸里标注清楚输入输出制式与容量，可避免施工时按常规电源接线出错。",
-               "预留检修空间时，柜前柜后建议各留 800mm 以上的操作距离。"]),
-    dict(key="industry_tip", cat="行业经验",
-         title="{industry}行业选用{kw}的经验总结",
-         lead=["{industry}行业对电源的稳定性要求较高，长期运行中还面临粉尘、震动、温度变化等考验。{kw}在这一行业的配置有一些共通的经验。",
-               "{series}设备在相关现场的应用反馈显示，提前做好负荷调研与防护设计，能明显降低故障率。"],
-         points=["负荷调研：统计行业中典型设备的启动特性，冲击性负载多的场合要按峰值电流选型。",
-                 "防护等级：粉尘大的现场柜体加装滤棉，潮湿环境提高防护等级并定期检查绝缘。",
-                 "制式兼容：出口订单与国内订单共线生产时，选可切换 50Hz/60Hz 的机型可减少设备种类。",
-                 "节能：按实际负载率选择容量，避免长期低负载运行带来的损耗。",
-                 "培训：对操作人员进行基础培训，明确启停顺序与报警处理流程。"],
-         tips=["同行业案例可以直接参考，但不同厂区的电网与负载仍有差异，建议以实际测量数据为准。",
-               "项目验收时对关键节点做一次带载试验并留存记录，便于后期对比。"]),
-    dict(key="faq5", cat="常见问答",
-         title="关于{kw}，客户最常问的{p}个问题",
-         lead=["在咨询{kw}的过程中，客户提出的问题高度集中。这里把出现频率较高的问题整理出来，一次性解答。",
-               "以下解答基于{series}的产品特性与现场应用经验，特殊情况仍以技术协议为准。"],
-         points=["问：{kw}能输出 50Hz 和 60Hz 两种频率吗？答：可以，同一定型机型支持两种制式切换，切换后按负载额定参数重新确认电压档位。",
-                 "问：输出是纯正弦波吗？答：是，采用 SPWM 逆变，THD 一般控制在 2%～3% 以内，适合精密与感性负载。",
-                 "问：capacity 怎么定？答：按额定功率 1.2～1.5 倍留余量，电机类负载需考虑启动电流。",
-                 "问：能长期连续运行吗？答：可以，满载连续运行需保证通风良好，环境温度不超过 40℃。",
-                 "问：是否支持通讯监控？答：支持选配 RS485/LAN，按 Modbus RTU/TCP 协议接入控制系统。"],
-         tips=["如果问题涉及非标电压、特殊频率或防爆环境，建议直接提供工况，由技术部出方案后再确认。",
-               "样册中的参数为典型值，非标定制以技术协议为准。"]),
-    dict(key="energy", cat="应用技巧",
-         title="{kw}在{pain}工况下的应对方法",
-         lead=["面对{pain}工况，{kw}的参数设置与使用方式需要做一些针对性调整。",
-               "下面从配置、参数与操作三个层面给出可以直接采用的应对方法。"],
-         points=["配置层面：按工况峰值电流选大一级容量，输出加装滤波以抑制高频干扰。",
-                 "参数层面：适当延长软启动时间，降低过流保护阈值误触发概率，频率切换时先降压再调频。",
-                 "操作层面：制定标准的启停顺序，先空载预热片刻再带载，停机前先减载。",
-                 "监测层面：加装电流、温度记录装置，及时发现异常趋势。",
-                 "维护层面：该工况下粉尘与温升压力大，缩短滤网清理周期到每月一次。"],
-         tips=["对重复性强的工况，可把常用参数存成一组预设，减少每次手动调整的误差。",
-               "工况变化较大的现场，建议在技术协议里写明最大负载与最短工作周期。"]),
-    dict(key="case", cat="客户问答",
-         title="{scene}客户案例：{kw}解决了什么问题",
-         lead=["某{scene}客户在设备改造中遇到了供电难题，经过工况核算后选用了{series}的{name}。",
-               "以下记录该项目的选型思路与投运后的效果，供同类客户参考。"],
-         points=["问题：现场原有供电制式与设备要求不一致，导致设备无法正常运行或频繁报警。",
-                 "选型：按负载清单核算容量，确认输入输出制式与波形要求，确定{name}的容量与配置。",
-                 "实施：设备落地安装、接入配电回路并完成带载调试，配套通讯接口接入中控。",
-                 "效果：供电制式稳定，设备正常运行，操作人员可一键切换不同频率档位。",
-                 "后续：按维护清单定期巡检，运行至今状态良好。"],
-         tips=["案例中的容量与配置仅针对该项目工况，同类项目需重新核算。",
-               "项目细节可联系技术部沟通，以实际技术协议为准。"]),
-    dict(key="guide", cat="采购指南",
-         title="采购{kw}前必须确认的{p}项条件",
-         lead=["采购{kw}前把需求条件确认清楚，可以大幅减少方案变更与交付延误。",
-               "以下是采购流程中最容易遗漏的条件清单，建议在询价前逐项确认。"],
-         points=["负载清单：设备名称、数量、额定功率、功率因数、启动电流。",
-                 "供电条件：输入电压等级、相数、频率、电网波动范围。",
-                 "输出要求：输出电压、频率范围、稳压精度、波形失真度。",
-                 "环境条件：安装位置、环境温度、湿度、粉尘与防护等级要求。",
-                 "接口与验收：通讯协议、保护功能、验收测试项目与到货时间。"],
-         tips=["把以上条件整理成一页需求表发给多家供应商，对比报价时口径一致，更容易判断。",
-               "涉及非标定制的项目，提前说明交期与现场调试安排。"]),
-]
-CTAS = [
-    "有选型或报价需求，可提供负载功率、电压、频率与使用场景，我们给出选型建议与配置清单。",
-    "需要参数表或方案报价，可联系技术部说明工况，我们会按实际负载核算容量与配置。",
-    "如需样册或技术协议模板，可通过官网资料下载页获取，或直接提交询盘。",
-]
+NEWS = ROOT / "data" / "news_auto.json"
+STATE = ROOT / "data" / "news_state.json"
+V = D.VOLTAGES
+TIER_W = {t: w for t, w in D.POWER_TIERS}
 
 
-def slugify(title, prod_slug, seq):
-    h = hashlib.md5(title.encode("utf-8")).hexdigest()[:5]
-    return f"{prod_slug}-{seq:04d}-{h}"
+def metrics(vin, vout):
+    up = vout > vin
+    ratio = vout / vin
+    eff = 90 if (ratio > 6 or ratio < 1 / 6) else 92 if (ratio > 4 or ratio < 0.25) else 93 if (ratio > 2.5 or ratio < 0.4) else 94
+    duty = (1 - vin / vout) * 100 if up else vout / vin * 100
+    iso = (up and ratio > 4) or ((not up) and ratio < 0.25)
+    return up, ratio, eff, duty, iso
 
 
-def build_one(prod, tpl, scene, pain, industry, idx):
-    """按产品 × 模板 × 场景组合生成一篇 1200 字以上文章"""
-    kw = prod["kws"][0]
-    p = 3 + (idx % 3) + 1  # 4~6
-    fmt = dict(kw=kw, name=prod["name"], series=prod["series"], scene=scene, pain=pain, industry=industry, p=p)
-    title = tpl["title"].format(**fmt)
-    intro = [x.format(**fmt) for x in tpl["lead"]]
-    pts = [x.format(**fmt) for x in tpl["points"]]
-    # 产品自身段落，补充篇幅与差异化
-    prod_block = [prod["summary"]]
-    prod_block += prod["intro"]
-    prod_block += ["核心配置包括：" + "；".join(prod["highlights"][:4]) + "。适用场合包括 " + "、".join(prod["apps"][:4]) + " 等。"]
-    prod_block += ["需要说明的是，" + prod["name"] + "的参数会随容量与选配变化，文中给出的数值为常规配置的典型参考，具体以技术协议为准。"]
-    paras = []
-    for t in intro:
-        paras.append(t)
-    for t in pts:
-        paras.append(t)
-    for t in prod_block:
-        paras.append(t)
-    paras.append(CTAS[idx % len(CTAS)])
-    body = [f"<p>{x}</p>" for x in paras if x]
-    faq = [list(x) for x in prod["faq"][:2]]
-    faq.append([f"{kw}支持定制吗？", "支持非标电压、频率与容量定制，提供现场工况后由技术部核算并出具技术协议。"])
-    excerpt = (intro[0][:80] + "…") if len(intro[0]) > 80 else intro[0]
-    return dict(slug=slugify(title, prod["slug"], idx), title=title, date="", cat=tpl["cat"], excerpt=excerpt, body=body, faq=faq)
+def fmt(i):
+    return f"{i:.0f}" if i >= 100 else (f"{i:.1f}" if i >= 10 else f"{i:.2f}")
+
+
+def build_article(vin, vout, cyc):
+    up, ratio, eff, duty, iso = metrics(vin, vout)
+    tiers = D.tiers_for(vout)
+    p0, p1 = tiers[0], tiers[-1]
+    wmax = TIER_W[p1]
+    i_in = wmax / (vin * eff / 100)
+    i_out = wmax / vout
+    i_out_min = TIER_W[p0] / vout
+    in_lo, in_hi = round(vin * 0.75), round(vin * 1.25)
+    loss = wmax * (1 - eff / 100)
+    sc = D.scenario(vout)
+    vmeta_in, vmeta_out = D.VMETA[vin], D.VMETA[vout]
+    kinds = ["选型", "应用", "接线验收", "误区"]
+    kind = kinds[cyc % 4]
+    heading = {"选型": f"DC{vin}V转DC{vout}V电源怎么选型", "应用": f"DC{vin}V转DC{vout}V在{sc[:12]}中的应用要点",
+               "接线验收": f"DC{vin}V转DC{vout}V电源现场接线与验收", "误区": f"DC{vin}V转DC{vout}V电源选型常见误区"}[kind]
+    title = f"{heading}：功率{p0}～{p1}、效率≥{eff}%的设计要点"
+    title_en = f"DC{vin}V to DC{vout}V {('Step-up' if up else 'Step-down')} Converter: Selection Notes for {p0}-{p1}, {eff}% Efficiency"
+    excerpt = f"本文以DC{vin}V转DC{vout}V为例，说明{'升压' if up else '降压'}比{ratio:.2f}下的电流核算、功率档位选择、散热降额与保护配置。"
+    excerpt_en = f"A practical look at DC{vin}V to DC{vout}V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of {ratio:.2f}."
+    p1_zh = (f"DC{vin}V转DC{vout}V直流{'升压' if up else '降压'}电源，输入侧常见于{vmeta_in[0]}，输出侧服务于{vmeta_out[0]}，在{sc[:16]}等现场都能见到。"
+             f"它的变换比是{ratio:.2f}，理想占空比约{duty:.1f}%，属于{'升压' if up else '降压'}工况。")
+    p2_zh = (f"按满载{p1}核算：输出电流约{fmt(i_out)} A（{p0}档时约{fmt(i_out_min)} A），输入电流最大约{fmt(i_in)} A，效率按不低于{eff}%计。"
+             f"额定{vin}V 输入允许跌到DC{in_lo}V，此时输入电流会升到约{fmt(wmax / (in_lo * eff / 100))} A，输入侧熔断器与线径必须按这一电流选取。")
+    p3_zh = (f"拓扑上，这一组合{'建议采用隔离型方案（升压比已超出常规Boost的舒适区）' if (up and iso) else '采用隔离型全桥或LLC方案（压差过大，单级Buck占空比难以保证）' if iso else '可采用' + ('非隔离Boost' if up else '非隔离同步Buck') + '拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型'}。"
+             f"满载损耗约{loss:.0f} W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。")
+    p4_zh = (f"现场接线先接PE再接输入输出，上电前确认输入在DC{in_lo}V～DC{in_hi}V范围内；空载输出电压应为DC{vout}V±1%，"
+             f"带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压{round(vout * 1.1)}V±2%、过流1.2倍额定（约{fmt(i_out * 1.2)} A）以及短路与过温保护。")
+    p5_zh = (f"总结：DC{vin}V转DC{vout}V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。"
+             f"本组合可选功率档为{' / '.join(tiers)}，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。")
+    body = [p1_zh + p2_zh, p3_zh, p4_zh, p5_zh]
+    topo_en = ("isolated push-pull/full-bridge boost" if up and iso else "isolated full-bridge/LLC or two-stage buck" if iso else ("non-isolated boost" if up else "non-isolated synchronous buck"))
+    body_en = [
+        f"A DC{vin}V to DC{vout}V {'step-up' if up else 'step-down'} converter takes its input from {vmeta_in[1]} and feeds {vmeta_out[1]}. The conversion ratio is {ratio:.2f} with an ideal duty cycle of about {duty:.1f}%.",
+        f"At the {p1} rating, output current is about {fmt(i_out)} A and maximum input current about {fmt(i_in)} A at {eff}% efficiency. At the low line of DC{in_lo}V, input current rises to about {fmt(wmax / (in_lo * eff / 100))} A, which sets fuse and cable sizing on the input side.",
+        f"The recommended topology is {topo_en}. Full-load loss is about {loss:.0f} W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC{vout}V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near {round(vout * 1.1)}V and OCP at 1.2x rated current.",
+        f"Power ratings for this combination are {' / '.join(tiers)}. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support.",
+    ]
+    return dict(title=title, title_en=title_en, excerpt=excerpt, excerpt_en=excerpt_en, body=body, body_en=body_en)
 
 
 def main():
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else PER_DAY
-    today = date.today().isoformat()
-    existing = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
-    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"seq": 0}
-    used = {a["slug"] for a in existing}
-    used_today = sum(1 for a in existing if a["date"] == today)
-    need = max(0, PER_DAY - used_today) if n is None else n
-    prods = D.PRODUCTS
-    seq = state.get("seq", 0)
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    combos = [(a, b) for a in V for b in V if a != b]
+    news = json.loads(NEWS.read_text(encoding="utf-8")) if NEWS.exists() else []
+    st = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"ptr": 0, "cycle": 0}
+    have = {x.get("title") for x in news}
     added = 0
-    tries = 0
-    while added < need and tries < need * 30:
-        i = seq
-        seq += 1
-        tries += 1
-        prod = prods[i % len(prods)]
-        tpl = TPL[(i + i // len(prods) * 3) % len(TPL)]
-        scene = SCENES[(i * 7 + i // 3) % len(SCENES)]
-        pain = PAINS[(i * 5 + i // 2) % len(PAINS)]
-        industry = ["电力设备制造", "船舶修造", "航空航天配套", "电机生产", "家电制造", "石油化工", "冶金", "轨道交通", "新能源", "检测认证"][i % 10]
-        art = build_one(prod, tpl, scene, pain, industry, i)
-        if art["slug"] in used:
+    guard = 0
+    while added < n and guard < n * 20:
+        guard += 1
+        total = st["ptr"]
+        idx = total % len(combos)
+        cyc = (total // len(combos)) + st["cycle"]
+        a, b = combos[idx]
+        st["ptr"] = total + 1
+        art = build_article(a, b, cyc)
+        if art["title"] in have:
             continue
-        art["date"] = today
-        existing.append(art)
-        used.add(art["slug"])
+        art["date"] = date.today().isoformat()
+        news.insert(0, art)
+        have.add(art["title"])
         added += 1
-    state["seq"] = seq
-    existing.sort(key=lambda a: a["date"], reverse=True)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(existing, ensure_ascii=False, indent=1), encoding="utf-8")
-    STATE.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
-    print(f"auto_news: total={len(existing)} added_today={added} today_total={sum(1 for a in existing if a['date'] == today)}")
+    news.sort(key=lambda x: x.get("date", ""), reverse=True)
+    NEWS.parent.mkdir(parents=True, exist_ok=True)
+    NEWS.write_text(json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
+    STATE.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+    print(f"added {added}, total {len(news)}")
 
 
 if __name__ == "__main__":
