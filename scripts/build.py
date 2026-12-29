@@ -672,17 +672,17 @@ HUB_LINKS = [(s["slug"], s["name"], s.get("band") or [], s.get("big") or [])
 
 
 def hub_arts(bands, bigs, limit=0):
-    """取命中 band 或 big 的文章（新词库生成的文章带 band/big 字段）"""
+    """pick articles by big/band; newest source order first when date and pri tie"""
     out = []
-    for a in auto_news():
-        # 大类优先：专题页给了 big 就按大类收（不强求 band）；没给 big 才回退到频段
+    for i, a in enumerate(auto_news()):
         if bigs:
             if a.get("big") in bigs:
-                out.append(a)
+                out.append((i, a))
         elif bands and a.get("band") in bands:
-            out.append(a)
-    out.sort(key=lambda a: (a.get("date", ""), a.get("pri") == "P0"), reverse=True)
-    return out[:limit] if limit else out
+            out.append((i, a))
+    out.sort(key=lambda t: (t[1].get("date", ""), t[1].get("pri") == "P0", t[0]), reverse=True)
+    res = [a for _, a in out]
+    return res[:limit] if limit else res
 
 
 def band_block(s, r="../"):
