@@ -6197,3 +6197,13 @@ date	lang	kw_id	keyword	type	cat	slug	chars	status
 2026-12-29	zh	EX0326	60000rpm电机需要多少Hz	核心词	术语与选型	variable-frequency-power-what-0326	1587	submitted
 2026-12-29	zh	EX0327	90000rpm电机需要多少Hz	核心词	术语与选型	variable-frequency-power-what-0327	1602	submitted
 2026-12-29	zh	EX0328	120000rpm电机需要多少Hz	核心词	术语与选型	variable-frequency-power-what-0328	1592	submitted
+2026-12-29	zh	EN1001	frequency converter 60Hz to 50Hz	核心词	术语与选型	50-60hz-converter-what-1001	1585	submitted
+2026-12-29	zh	EN1003	60Hz to 50Hz power converter for imported equipment	应用场景长尾	工程应用	50-60hz-converter-app-1003	1620	submitted
+2026-12-29	zh	EN1004	380V 50Hz to 440V 60Hz converter	规格参数长尾	参数解读	50-60hz-converter-spec-1004	1566	submitted
+2026-12-29	zh	EN1005	100kVA frequency converter price	价格询价长尾	价格与采购	variable-frequency-power-price-1005	1573	submitted
+2026-12-29	zh	EN1006	static frequency converter	核心词	术语与选型	variable-frequency-power-what-1006	1598	submitted
+2026-12-29	zh	EN1007	variable frequency power supply	核心词	术语与选型	variable-frequency-power-what-1007	1590	submitted
+2026-12-29	zh	EN1009	frequency converter vs VFD	对比辨析长尾	对比分析	variable-frequency-power-compare-1009	1594	submitted
+2026-12-29	zh	EN1011	shore power supply for ships	应用场景长尾	工程应用	shore-power-app-1011	1569	submitted
+2026-12-29	zh	EN1012	6kV shore power converter	规格参数长尾	参数解读	shore-power-spec-1012	1566	submitted
+2026-12-29	zh	EN1014	400Hz static converter for aircraft	应用场景长尾	工程应用	400hz-medium-frequency-app-1014	1599	submitted
