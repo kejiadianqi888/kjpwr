@@ -5543,3 +5543,329 @@ date	lang	kw_id	keyword	type	cat	slug	chars	status
 2026-12-29	zh	KW5716	航空地面电源出口	出口外贸词	出口与认证	general-export-5716	1601	submitted
 2026-12-29	zh	KW5717	进口设备50Hz改60Hz	出口外贸词	出口与认证	general-export-5717	1586	submitted
 2026-12-29	zh	KW5718	进口设备电源转换	出口外贸词	出口与认证	general-export-5718	1615	submitted
+2026-11-29	AL0001	10kVA 变周波电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0001	1604
+2026-11-30	AL0002	30kVA 变周波电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0002	1564
+2026-12-01	AL0003	60kVA 变周波电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0003	1613
+2026-12-02	AL0004	100kVA 变周波电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0004	1592
+2026-12-03	AL0005	200kVA 变周波电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0005	1589
+2026-12-04	AL0006	500kVA 变周波电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0006	1590
+2026-12-05	AL0007	变周波电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0007	1575
+2026-12-06	AL0008	10kVA 周波转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0008	1602
+2026-12-07	AL0009	30kVA 周波转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0009	1617
+2026-12-08	AL0010	60kVA 周波转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0010	1568
+2026-12-09	AL0011	100kVA 周波转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0011	1584
+2026-12-10	AL0012	200kVA 周波转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0012	1594
+2026-12-11	AL0013	500kVA 周波转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0013	1606
+2026-12-12	AL0014	周波转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0014	1569
+2026-12-13	AL0015	10kVA 周波变频电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0015	1605
+2026-12-14	AL0016	30kVA 周波变频电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0016	1625
+2026-12-15	AL0017	60kVA 周波变频电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0017	1576
+2026-12-16	AL0018	100kVA 周波变频电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0018	1579
+2026-12-17	AL0019	200kVA 周波变频电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0019	1566
+2026-12-18	AL0020	500kVA 周波变频电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0020	1575
+2026-12-19	AL0021	周波变频电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0021	1601
+2026-12-20	AL0022	10kVA 频率转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0022	1597
+2026-12-21	AL0023	30kVA 频率转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0023	1597
+2026-12-22	AL0024	60kVA 频率转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0024	1570
+2026-12-23	AL0025	100kVA 频率转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0025	1593
+2026-12-24	AL0026	200kVA 频率转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0026	1580
+2026-12-25	AL0027	500kVA 频率转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0027	1565
+2026-12-26	AL0028	频率转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0028	1600
+2026-12-27	AL0029	10kVA 频率转换电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0029	1617
+2026-12-28	AL0030	30kVA 频率转换电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0030	1583
+2026-12-29	AL0031	60kVA 频率转换电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0031	1583
+2026-11-20	AL0032	100kVA 频率转换电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0032	1612
+2026-11-21	AL0033	200kVA 频率转换电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0033	1583
+2026-11-22	AL0034	500kVA 频率转换电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0034	1612
+2026-11-23	AL0035	频率转换电源	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0035	1613
+2026-11-24	AL0036	10kVA Hz转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0036	1560
+2026-11-25	AL0037	30kVA Hz转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0037	1575
+2026-11-26	AL0038	60kVA Hz转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0038	1611
+2026-11-27	AL0039	100kVA Hz转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0039	1586
+2026-11-28	AL0040	200kVA Hz转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0040	1592
+2026-11-29	AL0041	500kVA Hz转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0041	1608
+2026-11-30	AL0042	Hz转换器	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0042	1573
+2026-12-01	AL0043	10kVA 50Hz变60Hz装置	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0043	1564
+2026-12-02	AL0044	30kVA 50Hz变60Hz装置	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0044	1592
+2026-12-03	AL0045	60kVA 50Hz变60Hz装置	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0045	1599
+2026-12-04	AL0046	100kVA 50Hz变60Hz装置	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0046	1598
+2026-12-05	AL0047	200kVA 50Hz变60Hz装置	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0047	1584
+2026-12-06	AL0048	500kVA 50Hz变60Hz装置	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0048	1598
+2026-12-07	AL0049	50Hz变60Hz装置	核心词	50Hz/60Hz转换电源	50-60hz-converter-what-0049	1587
+2026-12-08	AL0050	10kVA 静变电源	核心词	变频电源	variable-frequency-power-what-0050	1597
+2026-12-09	AL0051	30kVA 静变电源	核心词	变频电源	variable-frequency-power-what-0051	1609
+2026-12-10	AL0052	60kVA 静变电源	核心词	变频电源	variable-frequency-power-what-0052	1589
+2026-12-11	AL0053	100kVA 静变电源	核心词	变频电源	variable-frequency-power-what-0053	1566
+2026-12-12	AL0054	200kVA 静变电源	核心词	变频电源	variable-frequency-power-what-0054	1574
+2026-12-13	AL0055	500kVA 静变电源	核心词	变频电源	variable-frequency-power-what-0055	1577
+2026-12-14	AL0056	静变电源	核心词	变频电源	variable-frequency-power-what-0056	1579
+2026-12-15	AL0057	10kVA 静止式变频电源	核心词	变频电源	variable-frequency-power-what-0057	1603
+2026-12-16	AL0058	30kVA 静止式变频电源	核心词	变频电源	variable-frequency-power-what-0058	1581
+2026-12-17	AL0059	60kVA 静止式变频电源	核心词	变频电源	variable-frequency-power-what-0059	1601
+2026-12-18	AL0060	100kVA 静止式变频电源	核心词	变频电源	variable-frequency-power-what-0060	1610
+2026-12-19	AL0061	200kVA 静止式变频电源	核心词	变频电源	variable-frequency-power-what-0061	1578
+2026-12-20	AL0062	500kVA 静止式变频电源	核心词	变频电源	variable-frequency-power-what-0062	1596
+2026-12-21	AL0063	静止式变频电源	核心词	变频电源	variable-frequency-power-what-0063	1575
+2026-12-22	AL0064	10kVA 变压变频器	核心词	变频电源	variable-frequency-power-what-0064	1600
+2026-12-23	AL0065	30kVA 变压变频器	核心词	变频电源	variable-frequency-power-what-0065	1579
+2026-12-24	AL0066	60kVA 变压变频器	核心词	变频电源	variable-frequency-power-what-0066	1575
+2026-12-25	AL0067	100kVA 变压变频器	核心词	变频电源	variable-frequency-power-what-0067	1573
+2026-12-26	AL0068	200kVA 变压变频器	核心词	变频电源	variable-frequency-power-what-0068	1578
+2026-12-27	AL0069	500kVA 变压变频器	核心词	变频电源	variable-frequency-power-what-0069	1565
+2026-12-28	AL0070	变压变频器	核心词	变频电源	variable-frequency-power-what-0070	1607
+2026-12-29	AL0071	10kVA 变频变压电源	核心词	变频电源	variable-frequency-power-what-0071	1562
+2026-11-20	AL0072	30kVA 变频变压电源	核心词	变频电源	variable-frequency-power-what-0072	1575
+2026-11-21	AL0073	60kVA 变频变压电源	核心词	变频电源	variable-frequency-power-what-0073	1603
+2026-11-22	AL0074	100kVA 变频变压电源	核心词	变频电源	variable-frequency-power-what-0074	1597
+2026-11-23	AL0075	200kVA 变频变压电源	核心词	变频电源	variable-frequency-power-what-0075	1567
+2026-11-24	AL0076	500kVA 变频变压电源	核心词	变频电源	variable-frequency-power-what-0076	1603
+2026-11-25	AL0078	10kVA 可调频电源	核心词	变频电源	variable-frequency-power-what-0078	1609
+2026-11-26	AL0079	30kVA 可调频电源	核心词	变频电源	variable-frequency-power-what-0079	1588
+2026-11-27	AL0080	60kVA 可调频电源	核心词	变频电源	variable-frequency-power-what-0080	1566
+2026-11-28	AL0081	100kVA 可调频电源	核心词	变频电源	variable-frequency-power-what-0081	1610
+2026-11-29	AL0082	200kVA 可调频电源	核心词	变频电源	variable-frequency-power-what-0082	1582
+2026-11-30	AL0083	500kVA 可调频电源	核心词	变频电源	variable-frequency-power-what-0083	1599
+2026-12-01	AL0084	可调频电源	核心词	变频电源	variable-frequency-power-what-0084	1604
+2026-12-02	AL0085	10kVA 程控变频电源	核心词	变频电源	variable-frequency-power-what-0085	1578
+2026-12-03	AL0086	30kVA 程控变频电源	核心词	变频电源	variable-frequency-power-what-0086	1615
+2026-12-04	AL0087	60kVA 程控变频电源	核心词	变频电源	variable-frequency-power-what-0087	1611
+2026-12-05	AL0088	100kVA 程控变频电源	核心词	变频电源	variable-frequency-power-what-0088	1569
+2026-12-06	AL0089	200kVA 程控变频电源	核心词	变频电源	variable-frequency-power-what-0089	1610
+2026-12-07	AL0090	500kVA 程控变频电源	核心词	变频电源	variable-frequency-power-what-0090	1570
+2026-12-08	AL0092	10kVA 变频变压器电源	核心词	变频变压器	frequency-transformer-what-0092	1615
+2026-12-09	AL0093	30kVA 变频变压器电源	核心词	变频变压器	frequency-transformer-what-0093	1578
+2026-12-10	AL0094	60kVA 变频变压器电源	核心词	变频变压器	frequency-transformer-what-0094	1627
+2026-12-11	AL0095	100kVA 变频变压器电源	核心词	变频变压器	frequency-transformer-what-0095	1583
+2026-12-12	AL0096	200kVA 变频变压器电源	核心词	变频变压器	frequency-transformer-what-0096	1612
+2026-12-13	AL0097	500kVA 变频变压器电源	核心词	变频变压器	frequency-transformer-what-0097	1599
+2026-12-14	AL0098	变频变压器电源	核心词	变频变压器	frequency-transformer-what-0098	1585
+2026-12-15	AL0099	10kVA 变频变压器组	核心词	变频变压器	frequency-transformer-what-0099	1598
+2026-12-16	AL0100	30kVA 变频变压器组	核心词	变频变压器	frequency-transformer-what-0100	1607
+2026-12-17	AL0101	60kVA 变频变压器组	核心词	变频变压器	frequency-transformer-what-0101	1586
+2026-12-18	AL0102	100kVA 变频变压器组	核心词	变频变压器	frequency-transformer-what-0102	1568
+2026-12-19	AL0103	200kVA 变频变压器组	核心词	变频变压器	frequency-transformer-what-0103	1572
+2026-12-20	AL0104	500kVA 变频变压器组	核心词	变频变压器	frequency-transformer-what-0104	1567
+2026-12-21	AL0105	变频变压器组	核心词	变频变压器	frequency-transformer-what-0105	1574
+2026-12-22	AL0106	10kVA 50Hz转60Hz变压器	核心词	变频变压器	frequency-transformer-what-0106	1566
+2026-12-23	AL0107	30kVA 50Hz转60Hz变压器	核心词	变频变压器	frequency-transformer-what-0107	1579
+2026-12-24	AL0108	60kVA 50Hz转60Hz变压器	核心词	变频变压器	frequency-transformer-what-0108	1602
+2026-12-25	AL0109	100kVA 50Hz转60Hz变压器	核心词	变频变压器	frequency-transformer-what-0109	1575
+2026-12-26	AL0110	200kVA 50Hz转60Hz变压器	核心词	变频变压器	frequency-transformer-what-0110	1607
+2026-12-27	AL0111	500kVA 50Hz转60Hz变压器	核心词	变频变压器	frequency-transformer-what-0111	1563
+2026-12-28	AL0112	50Hz转60Hz变压器	核心词	变频变压器	frequency-transformer-what-0112	1619
+2026-12-29	AL0113	10kVA 交流稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0113	1574
+2026-11-20	AL0114	30kVA 交流稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0114	1591
+2026-11-21	AL0115	60kVA 交流稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0115	1573
+2026-11-22	AL0116	100kVA 交流稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0116	1563
+2026-11-23	AL0117	200kVA 交流稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0117	1622
+2026-11-24	AL0118	500kVA 交流稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0118	1561
+2026-11-25	AL0119	交流稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0119	1589
+2026-11-26	AL0120	10kVA 稳频稳压器	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0120	1601
+2026-11-27	AL0121	30kVA 稳频稳压器	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0121	1616
+2026-11-28	AL0122	60kVA 稳频稳压器	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0122	1578
+2026-11-29	AL0123	100kVA 稳频稳压器	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0123	1561
+2026-11-30	AL0124	200kVA 稳频稳压器	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0124	1612
+2026-12-01	AL0125	500kVA 稳频稳压器	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0125	1578
+2026-12-02	AL0126	稳频稳压器	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0126	1578
+2026-12-03	AL0127	10kVA 恒频稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0127	1590
+2026-12-04	AL0128	30kVA 恒频稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0128	1572
+2026-12-05	AL0129	60kVA 恒频稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0129	1612
+2026-12-06	AL0130	100kVA 恒频稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0130	1608
+2026-12-07	AL0131	200kVA 恒频稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0131	1577
+2026-12-08	AL0132	500kVA 恒频稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0132	1595
+2026-12-09	AL0133	恒频稳压电源	核心词	交流稳频稳压电源	frequency-voltage-stabilizer-what-0133	1591
+2026-12-10	AL0134	400V 岸电箱	核心词	岸电变频电源	shore-power-what-0134	1613
+2026-12-11	AL0135	6kV 岸电箱	核心词	岸电变频电源	shore-power-what-0135	1599
+2026-12-12	AL0136	10kV 岸电箱	核心词	岸电变频电源	shore-power-what-0136	1602
+2026-12-13	AL0137	岸电箱	核心词	岸电变频电源	shore-power-what-0137	1575
+2026-12-14	AL0138	400V 船舶岸电电源	核心词	岸电变频电源	shore-power-what-0138	1614
+2026-12-15	AL0139	6kV 船舶岸电电源	核心词	岸电变频电源	shore-power-what-0139	1579
+2026-12-16	AL0140	10kV 船舶岸电电源	核心词	岸电变频电源	shore-power-what-0140	1571
+2026-12-17	AL0142	400V 码头岸电装置	核心词	岸电变频电源	shore-power-what-0142	1594
+2026-12-18	AL0143	6kV 码头岸电装置	核心词	岸电变频电源	shore-power-what-0143	1606
+2026-12-19	AL0144	10kV 码头岸电装置	核心词	岸电变频电源	shore-power-what-0144	1585
+2026-12-20	AL0145	码头岸电装置	核心词	岸电变频电源	shore-power-what-0145	1561
+2026-12-21	AL0146	400V 岸电变频器	核心词	岸电变频电源	shore-power-what-0146	1596
+2026-12-22	AL0147	6kV 岸电变频器	核心词	岸电变频电源	shore-power-what-0147	1627
+2026-12-23	AL0148	10kV 岸电变频器	核心词	岸电变频电源	shore-power-what-0148	1588
+2026-12-24	AL0149	岸电变频器	核心词	岸电变频电源	shore-power-what-0149	1621
+2026-12-25	AL0150	10kVA 无局放电源	核心词	无局放试验变频电源	pd-free-test-power-what-0150	1567
+2026-12-26	AL0151	30kVA 无局放电源	核心词	无局放试验变频电源	pd-free-test-power-what-0151	1615
+2026-12-27	AL0152	60kVA 无局放电源	核心词	无局放试验变频电源	pd-free-test-power-what-0152	1573
+2026-12-28	AL0153	100kVA 无局放电源	核心词	无局放试验变频电源	pd-free-test-power-what-0153	1605
+2026-12-29	AL0154	200kVA 无局放电源	核心词	无局放试验变频电源	pd-free-test-power-what-0154	1563
+2026-11-20	AL0155	500kVA 无局放电源	核心词	无局放试验变频电源	pd-free-test-power-what-0155	1562
+2026-11-21	AL0156	无局放电源	核心词	无局放试验变频电源	pd-free-test-power-what-0156	1560
+2026-11-22	AL0157	10kVA 局放试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0157	1607
+2026-11-23	AL0158	30kVA 局放试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0158	1606
+2026-11-24	AL0159	60kVA 局放试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0159	1598
+2026-11-25	AL0160	100kVA 局放试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0160	1571
+2026-11-26	AL0161	200kVA 局放试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0161	1576
+2026-11-27	AL0162	500kVA 局放试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0162	1586
+2026-11-28	AL0163	局放试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0163	1613
+2026-11-29	AL0164	10kVA 局部放电试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0164	1573
+2026-11-30	AL0165	30kVA 局部放电试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0165	1616
+2026-12-01	AL0166	60kVA 局部放电试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0166	1577
+2026-12-02	AL0167	100kVA 局部放电试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0167	1588
+2026-12-03	AL0168	200kVA 局部放电试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0168	1595
+2026-12-04	AL0169	500kVA 局部放电试验电源	核心词	无局放试验变频电源	pd-free-test-power-what-0169	1623
+2026-12-05	AL0171	10kVA 调频调压电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0171	1569
+2026-12-06	AL0172	30kVA 调频调压电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0172	1598
+2026-12-07	AL0173	60kVA 调频调压电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0173	1572
+2026-12-08	AL0174	100kVA 调频调压电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0174	1590
+2026-12-09	AL0175	200kVA 调频调压电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0175	1603
+2026-12-10	AL0176	500kVA 调频调压电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0176	1595
+2026-12-11	AL0177	调频调压电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0177	1560
+2026-12-12	AL0178	10kVA 调压调频电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0178	1570
+2026-12-13	AL0179	30kVA 调压调频电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0179	1604
+2026-12-14	AL0180	60kVA 调压调频电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0180	1620
+2026-12-15	AL0181	100kVA 调压调频电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0181	1564
+2026-12-16	AL0182	200kVA 调压调频电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0182	1596
+2026-12-17	AL0183	500kVA 调压调频电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0183	1572
+2026-12-18	AL0184	调压调频电源	核心词	交流调频调压电源	adjustable-freq-voltage-what-0184	1589
+2026-12-19	AL0185	10kVA 400Hz静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0185	1614
+2026-12-20	AL0186	30kVA 400Hz静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0186	1571
+2026-12-21	AL0187	60kVA 400Hz静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0187	1631
+2026-12-22	AL0188	100kVA 400Hz静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0188	1608
+2026-12-23	AL0189	200kVA 400Hz静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0189	1605
+2026-12-24	AL0190	500kVA 400Hz静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0190	1577
+2026-12-25	AL0191	400Hz静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0191	1590
+2026-12-26	AL0192	10kVA 中频静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0192	1568
+2026-12-27	AL0193	30kVA 中频静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0193	1615
+2026-12-28	AL0194	60kVA 中频静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0194	1600
+2026-12-29	AL0195	100kVA 中频静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0195	1578
+2026-11-20	AL0196	200kVA 中频静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0196	1592
+2026-11-21	AL0197	500kVA 中频静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0197	1580
+2026-11-22	AL0198	中频静变电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0198	1564
+2026-11-23	AL0199	10kVA 航空地面电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0199	1602
+2026-11-24	AL0200	30kVA 航空地面电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0200	1601
+2026-11-25	AL0201	60kVA 航空地面电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0201	1589
+2026-11-26	AL0202	100kVA 航空地面电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0202	1586
+2026-11-27	AL0203	200kVA 航空地面电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0203	1600
+2026-11-28	AL0204	500kVA 航空地面电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0204	1593
+2026-11-29	AL0205	航空地面电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0205	1570
+2026-11-30	AL0206	10kVA 115V400Hz电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0206	1578
+2026-12-01	AL0207	30kVA 115V400Hz电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0207	1645
+2026-12-02	AL0208	60kVA 115V400Hz电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0208	1709
+2026-12-03	AL0209	100kVA 115V400Hz电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0209	1620
+2026-12-04	AL0210	200kVA 115V400Hz电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0210	1612
+2026-12-05	AL0211	500kVA 115V400Hz电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0211	1686
+2026-12-06	AL0212	115V400Hz电源	核心词	400Hz中频电源	400hz-medium-frequency-what-0212	1580
+2026-12-07	AL0213	10kVA 400Hz变频器	核心词	400Hz中频电源	400hz-medium-frequency-what-0213	1600
+2026-12-08	AL0214	30kVA 400Hz变频器	核心词	400Hz中频电源	400hz-medium-frequency-what-0214	1570
+2026-12-09	AL0215	60kVA 400Hz变频器	核心词	400Hz中频电源	400hz-medium-frequency-what-0215	1578
+2026-12-10	AL0216	100kVA 400Hz变频器	核心词	400Hz中频电源	400hz-medium-frequency-what-0216	1560
+2026-12-11	AL0217	200kVA 400Hz变频器	核心词	400Hz中频电源	400hz-medium-frequency-what-0217	1584
+2026-12-12	AL0218	500kVA 400Hz变频器	核心词	400Hz中频电源	400hz-medium-frequency-what-0218	1572
+2026-12-13	AL0219	400Hz变频器	核心词	400Hz中频电源	400hz-medium-frequency-what-0219	1597
+2026-12-14	QA0001	60Hz电机接在50Hz电网上会怎样	疑问解答长尾	50Hz/60Hz转换电源	50-60hz-converter-qa-0001	1566
+2026-12-15	QA0002	50Hz设备能用60Hz电源供电吗	疑问解答长尾	50Hz/60Hz转换电源	50-60hz-converter-qa-0002	1636
+2026-12-16	QA0003	进口设备60Hz在国内50Hz电网怎么用	疑问解答长尾	50Hz/60Hz转换电源	50-60hz-converter-qa-0003	1566
+2026-12-17	QA0005	变频电源能当UPS用吗	疑问解答长尾	变频电源	variable-frequency-power-qa-0005	1562
+2026-12-18	QA0006	变频电源输出频率怎么调	疑问解答长尾	变频电源	variable-frequency-power-qa-0006	1618
+2026-12-19	QA0007	变频电源带电机启动为什么会跳闸	疑问解答长尾	变频电源	variable-frequency-power-qa-0007	1573
+2026-12-20	QA0008	变频电源需要多大容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0008	1610
+2026-12-21	QA0009	变频电源耗电量大吗	疑问解答长尾	变频电源	variable-frequency-power-qa-0009	1573
+2026-12-22	QA0010	变频电源噪音大正常吗	疑问解答长尾	变频电源	variable-frequency-power-qa-0010	1561
+2026-12-23	QA0011	变频电源输出电压不稳是什么原因	疑问解答长尾	变频电源	variable-frequency-power-qa-0011	1599
+2026-12-24	QA0012	变频电源可以长时间连续运行吗	疑问解答长尾	变频电源	variable-frequency-power-qa-0012	1601
+2026-12-25	QA0013	变频器能代替变频电源吗	疑问解答长尾	变频电源	variable-frequency-power-qa-0013	1577
+2026-12-26	QA0014	变频电源和稳压器都要买吗	疑问解答长尾	交流稳频稳压电源	frequency-voltage-stabilizer-qa-0014	1618
+2026-12-27	QA0015	稳压电源和变频电源的区别在哪	疑问解答长尾	交流稳频稳压电源	frequency-voltage-stabilizer-qa-0015	1600
+2026-12-28	QA0016	电压波动大用稳压器还是变频电源	疑问解答长尾	交流稳频稳压电源	frequency-voltage-stabilizer-qa-0016	1578
+2026-12-29	QA0017	岸电电源和普通变频电源有什么区别	疑问解答长尾	岸电变频电源	shore-power-qa-0017	1592
+2026-11-20	QA0018	船舶靠港用岸电怎么接	疑问解答长尾	岸电变频电源	shore-power-qa-0018	1564
+2026-11-21	QA0019	岸电改造需要办什么手续	疑问解答长尾	岸电变频电源	shore-power-qa-0019	1597
+2026-11-22	QA0020	码头岸电为什么要变频	疑问解答长尾	岸电变频电源	shore-power-qa-0020	1618
+2026-11-23	QA0021	无局放电源是什么意思	疑问解答长尾	无局放试验变频电源	pd-free-test-power-qa-0021	1592
+2026-11-24	QA0022	局放试验为什么必须用无局放电源	疑问解答长尾	无局放试验变频电源	pd-free-test-power-qa-0022	1566
+2026-11-25	QA0023	无局放电源的局放量要求是多少	疑问解答长尾	无局放试验变频电源	pd-free-test-power-qa-0023	1626
+2026-11-26	QA0024	变频变压器和普通变压器有什么区别	疑问解答长尾	变频变压器	frequency-transformer-qa-0024	1637
+2026-11-27	QA0025	变频变压器能改频率吗	疑问解答长尾	变频变压器	frequency-transformer-qa-0025	1593
+2026-11-28	QA0026	变压器能50Hz转60Hz吗	疑问解答长尾	变频变压器	frequency-transformer-qa-0026	1574
+2026-11-29	QA0027	400Hz电源能带50Hz设备吗	疑问解答长尾	400Hz中频电源	400hz-medium-frequency-qa-0027	1565
+2026-11-30	QA0028	400Hz电源用在什么地方	疑问解答长尾	400Hz中频电源	400hz-medium-frequency-qa-0028	1610
+2026-12-01	QA0029	飞机地面电源为什么用400Hz	疑问解答长尾	400Hz中频电源	400hz-medium-frequency-qa-0029	1600
+2026-12-02	QA0030	调频调压电源和变频电源是一样的吗	疑问解答长尾	交流调频调压电源	adjustable-freq-voltage-qa-0030	1573
+2026-12-03	QA0031	变频电源出口需要什么认证	疑问解答长尾	变频电源	variable-frequency-power-qa-0031	1593
+2026-12-04	QA0032	变频电源价格为什么差别这么大	疑问解答长尾	变频电源	variable-frequency-power-qa-0032	1594
+2026-12-05	QA0033	5.5kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0033	1579
+2026-12-06	QA0034	15kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0034	1579
+2026-12-07	QA0035	30kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0035	1630
+2026-12-08	QA0036	55kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0036	1619
+2026-12-09	QA0037	75kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0037	1563
+2026-12-10	QA0038	110kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0038	1575
+2026-12-11	QA0039	160kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0039	1576
+2026-12-12	QA0040	250kW电机需要多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0040	1605
+2026-12-13	QA0041	5.5kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0041	1591
+2026-12-14	QA0042	15kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0042	1576
+2026-12-15	QA0043	30kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0043	1596
+2026-12-16	QA0044	55kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0044	1612
+2026-12-17	QA0045	75kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0045	1579
+2026-12-18	QA0046	110kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0046	1649
+2026-12-19	QA0047	160kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0047	1619
+2026-12-20	QA0048	250kW电机用变频电源怎么选容量	疑问解答长尾	变频电源	variable-frequency-power-qa-0048	1586
+2026-12-21	QA0049	5.5kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0049	1582
+2026-12-22	QA0050	15kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0050	1585
+2026-12-23	QA0051	30kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0051	1608
+2026-12-24	QA0052	55kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0052	1646
+2026-12-25	QA0053	75kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0053	1615
+2026-12-26	QA0054	110kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0054	1640
+2026-12-27	QA0055	160kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0055	1623
+2026-12-28	QA0056	250kW电机启动电流多大变频电源能带	疑问解答长尾	变频电源	variable-frequency-power-qa-0056	1607
+2026-12-29	QA0057	5.5kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0057	1606
+2026-11-20	QA0058	15kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0058	1576
+2026-11-21	QA0059	30kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0059	1648
+2026-11-22	QA0060	55kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0060	1602
+2026-11-23	QA0061	75kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0061	1633
+2026-11-24	QA0062	110kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0062	1579
+2026-11-25	QA0063	160kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0063	1615
+2026-11-26	QA0064	250kW负载配多大kVA变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0064	1572
+2026-11-27	QA0065	5.5kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0065	1644
+2026-11-28	QA0066	15kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0066	1604
+2026-11-29	QA0067	30kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0067	1565
+2026-11-30	QA0068	55kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0068	1631
+2026-12-01	QA0069	75kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0069	1603
+2026-12-02	QA0070	110kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0070	1592
+2026-12-03	QA0071	160kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0071	1622
+2026-12-04	QA0072	250kW加热负载选多大变频电源	疑问解答长尾	变频电源	variable-frequency-power-qa-0072	1594
+2026-12-05	QA0073	出口设备测试用什么电源	应用场景长尾	50Hz/60Hz转换电源	50-60hz-converter-app-0073	1569
+2026-12-06	QA0074	出口欧洲的设备怎么测试50Hz	应用场景长尾	50Hz/60Hz转换电源	50-60hz-converter-app-0074	1583
+2026-12-07	QA0075	出口美国设备怎么做60Hz老化	应用场景长尾	50Hz/60Hz转换电源	50-60hz-converter-app-0075	1565
+2026-12-08	QA0076	实验室需要可调频电源怎么选	应用场景长尾	变频电源	variable-frequency-power-app-0076	1595
+2026-12-09	QA0077	生产线老化测试电源怎么配	应用场景长尾	变频电源	variable-frequency-power-app-0077	1593
+2026-12-10	QA0078	电机对拖试验需要什么电源	应用场景长尾	变频电源	variable-frequency-power-app-0078	1586
+2026-12-11	QA0079	变压器感应耐压试验用什么电源	应用场景长尾	变频电源	variable-frequency-power-app-0079	1618
+2026-12-12	QA0080	UPS测试用什么电源模拟电网	应用场景长尾	变频电源	variable-frequency-power-app-0080	1610
+2026-12-13	QA0081	船厂修船需要岸电怎么办	应用场景长尾	岸电变频电源	shore-power-app-0081	1568
+2026-12-14	QA0082	内河码头岸电怎么配电源	应用场景长尾	岸电变频电源	shore-power-app-0082	1609
+2026-12-15	QA0083	军工厂房测试电源怎么选	应用场景长尾	400Hz中频电源	400hz-medium-frequency-app-0083	1604
+2026-12-16	QA0084	航空部件测试400Hz电源怎么配	应用场景长尾	400Hz中频电源	400hz-medium-frequency-app-0084	1613
+2026-12-17	QA0085	50kVA变频电源大概多少钱	价格询价长尾	变频电源	variable-frequency-power-price-0085	1579
+2026-12-18	QA0086	100kVA变频电源价格	价格询价长尾	变频电源	variable-frequency-power-price-0086	1587
+2026-12-19	QA0087	200kVA变频电源多少钱一台	价格询价长尾	变频电源	variable-frequency-power-price-0087	1571
+2026-12-20	QA0088	岸电电源一套多少钱	价格询价长尾	岸电变频电源	shore-power-price-0088	1569
+2026-12-21	QA0089	400Hz中频电源价格	价格询价长尾	400Hz中频电源	400hz-medium-frequency-price-0089	1640
+2026-12-22	QA0090	无局放电源报价	价格询价长尾	无局放试验变频电源	pd-free-test-power-price-0090	1586
+2026-12-23	QA0091	变频变压器价格怎么算	价格询价长尾	变频变压器	frequency-transformer-price-0091	1611
+2026-12-24	QA0092	二手变频电源能买吗	价格询价长尾	变频电源	variable-frequency-power-price-0092	1608
+2026-12-05	EN1001	frequency converter 60Hz to 50Hz	核心词		variable-frequency-power-what-1001	458
+2026-12-07	EN1003	60Hz to 50Hz power converter for imported equipment	应用场景长尾		variable-frequency-power-app-1003	475
+2026-12-08	EN1004	380V 50Hz to 440V 60Hz converter	规格参数长尾		variable-frequency-power-spec-1004	474
+2026-12-09	EN1005	100kVA frequency converter price	价格询价长尾		variable-frequency-power-price-1005	454
+2026-12-10	EN1006	static frequency converter	核心词		variable-frequency-power-what-1006	468
+2026-12-11	EN1007	variable frequency power supply	核心词		variable-frequency-power-what-1007	464
+2026-12-13	EN1009	frequency converter vs VFD	对比辨析长尾		variable-frequency-power-compare-1009	463
+2026-12-15	EN1011	shore power supply for ships	应用场景长尾		shore-power-app-1011	435
+2026-12-16	EN1012	6kV shore power converter	规格参数长尾		shore-power-spec-1012	454
+2026-12-18	EN1014	400Hz static converter for aircraft	应用场景长尾		400hz-medium-frequency-app-1014	471
+2026-12-19	EN1015	115V 400Hz power supply	规格参数长尾		400hz-medium-frequency-spec-1015	483
+2026-12-20	EN1016	frequency transformer 50Hz to 60Hz	核心词		frequency-transformer-what-1016	452
+2026-12-22	EN1018	frequency voltage stabilizer	核心词		frequency-voltage-stabilizer-what-1018	493
+2026-12-23	EN1019	AC voltage stabilizer for factory	应用场景长尾		frequency-voltage-stabilizer-app-1019	473
+2026-12-24	EN1020	PD-free test power supply	核心词		pd-free-test-power-what-1020	452
+2026-12-25	EN1021	partial discharge test power source	应用场景长尾		pd-free-test-power-app-1021	474
+2026-12-26	EN1022	adjustable frequency voltage power supply	核心词		adjustable-freq-voltage-what-1022	462
+2026-12-27	EN1023	variable voltage variable frequency source	核心词		adjustable-freq-voltage-what-1023	478
+2026-12-28	EN1024	how to choose a frequency converter capacity	疑问解答长尾		variable-frequency-power-qa-1024	463
+2026-12-29	EN1025	what is the difference between frequency converter and VFD	疑问解答长尾		variable-frequency-power-qa-1025	488
