@@ -1,1 +1,1 @@
-deploy: retry hub listing build 2026-12-29T19:02Z
+deploy: revert hub sort + stamp 2026-12-29T19:10Z
