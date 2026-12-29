@@ -788,7 +788,9 @@ def _dedup_text(t):
 
 def auto_news():
     out = []
-    for fn in ("auto_news.json", "auto_news_ext.json", "auto_news_ext2.json"):
+    names = ["auto_news.json", "auto_news_ext.json", "auto_news_ext2.json"]
+    names += sorted(q.name for q in (ROOT / "data").glob("auto_news_ext3-*.json"))
+    for fn in names:
         p = ROOT / "data" / fn
         if not p.exists():
             continue
