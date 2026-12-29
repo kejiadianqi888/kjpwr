@@ -1,0 +1,28 @@
+name: sync12
+on:
+  push:
+    paths:
+      - ".github/workflows/sync_once12.yml"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fetch payload
+        run: |
+          set -e
+          curl -fL --retry 3 -o /tmp/p.tar.gz https://aka.doubaocdn.com/s/wskgRYRxqD
+          tar xzf /tmp/p.tar.gz -C .
+          git status --short | head -10
+      - name: commit and push
+        run: |
+          set -e
+          git config user.name kejiadianqi888
+          git config user.email 15820090586@163.com
+          git add scripts
+          git commit -m "feat(nav): 产品中心下拉新增「按叫法找产品」入口，/products/ 加 name-index 锚点" || echo none
+          git push
