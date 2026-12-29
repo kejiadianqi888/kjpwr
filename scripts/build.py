@@ -599,7 +599,11 @@ def hub_arts(bands, bigs, limit=0):
     for a in auto_news():
         if not a.get("band"):
             continue
-        if (bands and a["band"] in bands) or (bigs and a.get("big") in bigs):
+        # 大类优先：专题页给了 big 就只按大类收；没给 big 才回退到频段
+        if bigs:
+            if a.get("big") in bigs:
+                out.append(a)
+        elif bands and a["band"] in bands:
             out.append(a)
     out.sort(key=lambda a: (a.get("pri") != "P0", a.get("date", "")), reverse=False)
     out.sort(key=lambda a: a.get("date", ""), reverse=True)
