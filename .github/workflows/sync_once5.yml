@@ -1,0 +1,18 @@
+name: sync5
+on:
+  push:
+    paths:
+      - ".github/workflows/sync_once5.yml"
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -L -o /tmp/p.tar.gz https://aka.doubaocdn.com/s/nP4zFss08R
+          tar xzf /tmp/p.tar.gz -C .
+          git config user.name kejiadianqi888
+          git config user.email kejiadianqi888@users.noreply.github.com
+          git add scripts content data
+          git commit -m "feat: 100-2000Hz P0 articles (328) + band hub pages + tools" || echo none
+          git push
