@@ -1,0 +1,28 @@
+name: sync-once4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync_once4.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download payload
+        run: curl -fsSL -o /tmp/p.tgz "https://aka.doubaocdn.com/s/KTqopAXXPA"
+      - name: Unpack
+        run: tar xzf /tmp/p.tgz -C .
+      - name: Commit
+        run: |
+          git config user.name "kj-bot"
+          git config user.email "bot@kjpwr.com"
+          git add scripts content
+          git commit -m "seo: product pages carry alias names + valid @graph JSON-LD" || echo "nothing to commit"
+          git push
