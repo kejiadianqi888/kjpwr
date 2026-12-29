@@ -58,7 +58,9 @@ def main():
     news = K.load(K.OUT_CN)
     done = {a.get("kw_id") for a in news if a.get("kw_id")}
     slugs = {a["slug"] for a in news}
-    pool = [i for i in kw_file["items"] if i["id"] not in done and K.CAT.get(i["type"])]
+    CONTACT = ("电话", "手机", "联系", "客服", "微信", "地址", "邮箱")
+    pool = [i for i in kw_file["items"] if i["id"] not in done and K.CAT.get(i["type"])
+            and not any(w in i["kw"] for w in CONTACT)]   # 品牌联系方式类词只留作联系页用，不生成文章
     total = len(pool)
     per_day = max(1, -(-total // DAYS))
     today = date.today()
