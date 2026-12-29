@@ -681,14 +681,16 @@ def hub_arts(bands, bigs, limit=0):
                 out.append(a)
         elif bands and a.get("band") in bands:
             out.append(a)
-    out.sort(key=lambda a: (a.get("date", ""), a.get("pri") == "P0"), reverse=True)
+    out.sort(key=lambda a: (a.get("pri") != "P0", a.get("date", "")), reverse=False)
+    out.sort(key=lambda a: a.get("date", ""), reverse=True)
+    out.sort(key=lambda a: a.get("pri") != "P0")
     return out[:limit] if limit else out
 
 
 def band_block(s, r="../"):
     """频段速查表 + 相关文章索引 + 其它频段入口（只对带 band 字段的专题页输出）"""
     hz = s.get("hz") or []
-    arts = hub_arts(s.get("band") or [], s.get("big") or [], 36)
+    arts = hub_arts(s.get("band") or [], s.get("big") or [], 18)
     parts = []
     if hz:
         rows = "".join(f'<tr><th><b>{esc(k)}</b></th><td>{esc(v)}</td></tr>' for k, v in hz)
@@ -1478,6 +1480,7 @@ def main():
         src = ROOT / name
         if src.exists():
             shutil.copytree(src, OUT / name, dirs_exist_ok=True)
+    write("build_stamp.txt", TODAY + " " + str(len(PAGES)))
     print("built pages:", len(PAGES), "news:", len(all_news()))
 
 
