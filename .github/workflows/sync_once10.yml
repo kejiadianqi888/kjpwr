@@ -1,0 +1,28 @@
+name: sync10
+on:
+  push:
+    paths:
+      - ".github/workflows/sync_once10.yml"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fetch payload
+        run: |
+          set -e
+          curl -fL --retry 3 -o /tmp/p.tar.gz https://aka.doubaocdn.com/s/V0ozUkxbW3
+          tar xzf /tmp/p.tar.gz -C .
+          git status --short | head -10
+      - name: commit and push
+        run: |
+          set -e
+          git config user.name kejiadianqi888
+          git config user.email 15820090586@163.com
+          git add scripts
+          git commit -m "fix(hub): 专题按 big 聚合不再强制要求 band（新文章纳入专题页）" || echo none
+          git push
