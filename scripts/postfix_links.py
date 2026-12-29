@@ -5,6 +5,9 @@
 3) 清理 sitemap 分片内重复的 <loc>
 4) llms.txt 的文章索引超过 500 条时自动分页为 llms-news-N.txt（中英文各自按语言）
 5) 英文页脚上的 llms.txt 链接指向 /en/llms.txt
+6) 打开速度：把 style.css / app.js 内联进每个 HTML（去掉首屏渲染阻塞的 2 个请求），
+   把首页的 ipapi.co 外部地理接口换成纯本地语言/时区判断（不发起第三方请求），
+   产品页主图与缩略图切换源由原图 JPG 改为 img/opt 的 760px WebP 变体
 """
 import re
 from pathlib import Path
@@ -160,6 +163,86 @@ def fix_en_footer_llms():
     return changed
 
 
+# ---------- 打开速度优化 ----------
+GEO_OLD = re.compile(r"<script>\(function\(\)\{try\{if\(sessionStorage\.getItem\('geo'\)\).*?</script>", re.S)
+GEO_NEW = (
+    "<script>(function(){try{if(sessionStorage.getItem('geo'))return;sessionStorage.setItem('geo','1');"
+    "if(/(^|;\\s*)lang=/.test(document.cookie))return;"
+    "if(location.pathname!=='/'&&location.pathname!=='/index.html')return;"
+    "var l=(navigator.language||'').toLowerCase();var z='';"
+    "try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}"
+    "if(l&&!/^zh/.test(l)&&!/^Asia\\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar|Hong_Kong|Taipei)$/.test(z))"
+    "location.replace('/en/');}catch(e){}})();</script>"
+)
+STYLE_LINK = re.compile(r'<link rel="stylesheet" href="[^"]*static/style\.css">')
+APP_SCRIPT = re.compile(r'<script src="[^"]*static/app\.js"></script>')
+MAINIMG = re.compile(r'(<img id="mainimg"[^>]*?src=")([^"]+)(")')
+DATABIG = re.compile(r'data-big="([^"]+)"')
+
+
+def _minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return "\n".join(line.strip() for line in css.splitlines() if line.strip())
+
+
+def fix_mainimg_webp():
+    """产品详情页首屏主图（原 34–70KB JPG）改用 img/opt 下的 760px WebP；缩略图切换源同步改 WebP。"""
+    changed = 0
+    for f in DIST.glob("products/*/index.html"):
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        if 'id="mainimg"' not in txt:
+            continue
+
+        def to_opt(url):
+            if not url or url.startswith(("http", "data:")):
+                return url
+            prefix, _, name = url.rpartition("/")
+            stem = name.rsplit(".", 1)[0]
+            opt = (f.parent / prefix / "opt" / (stem + "-760.webp")).resolve()
+            if not opt.is_file():
+                return url
+            return prefix + "/opt/" + stem + "-760.webp"
+
+        new = MAINIMG.sub(lambda m: m.group(1) + to_opt(m.group(2)) + m.group(3), txt)
+        new = DATABIG.sub(lambda m: 'data-big="' + to_opt(m.group(1)) + '"', new)
+        if new != txt:
+            f.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
+
+
+def inline_assets():
+    """style.css / app.js 内联进每个 HTML（首屏只需 1 个 HTML 请求），并替换首页的 ipapi.co 调用。"""
+    css_path = DIST / "static" / "style.css"
+    js_path = DIST / "static" / "app.js"
+    if not css_path.exists() or not js_path.exists():
+        return 0, 0, 0
+    css = _minify_css(css_path.read_text(encoding="utf-8", errors="ignore"))
+    js = js_path.read_text(encoding="utf-8", errors="ignore")
+    if not css or not js or "</style>" in css or "</script>" in js:
+        return 0, 0, 0
+    style_tag = "<style>" + css + "</style>"
+    script_tag = "<script>" + js + "</script>"
+    n_css = n_js = n_geo = 0
+    for f in DIST.rglob("*.html"):
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        new = txt
+        if STYLE_LINK.search(new):
+            new = STYLE_LINK.sub(lambda m: style_tag, new)
+            n_css += 1
+        if APP_SCRIPT.search(new):
+            new = APP_SCRIPT.sub(lambda m: script_tag, new)
+            n_js += 1
+        if "ipapi.co" in new:
+            new2 = GEO_OLD.sub(lambda m: GEO_NEW, new)
+            if new2 != new:
+                n_geo += 1
+                new = new2
+        if new != txt:
+            f.write_text(new, encoding="utf-8")
+    return n_css, n_js, n_geo
+
+
 def main():
     if not DIST.exists():
         print("dist not found, skip postfix")
@@ -170,7 +253,9 @@ def main():
     dup = dedupe_sitemaps()
     pg = paginate_llms()
     fe = fix_en_footer_llms()
-    print(f"postfix: existing={len(existing)} hreflang_kept={kept} hreflang_removed_pages={changed} h1_fixed={h1} sitemap_dups_removed={dup} llms_pages={pg} en_llms_links_fixed={fe}")
+    mim = fix_mainimg_webp()
+    icss, ijs, igeo = inline_assets()
+    print(f"postfix: existing={len(existing)} hreflang_kept={kept} hreflang_removed_pages={changed} h1_fixed={h1} sitemap_dups_removed={dup} llms_pages={pg} en_llms_links_fixed={fe} mainimg_webp_pages={mim} css_inlined={icss} js_inlined={ijs} geo_localized={igeo}")
 
 
 if __name__ == "__main__":
