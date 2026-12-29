@@ -46,6 +46,11 @@ jobs:
       - name: SEO audit (non-blocking)
         run: python3 scripts/seo_audit.py || true
 
+      - name: Write Bing site verification file
+        run: |
+          printf '%s\n' '<?xml version="1.0"?>' '<users>' '	<user>982ADB8511C7817E0683A0265B7D82A5</user>' '</users>' > dist/BingSiteAuth.xml
+          cat dist/BingSiteAuth.xml
+
       - name: Commit fetched assets back to repo
         run: |
           git config user.name "kjpwr-bot"
