@@ -1,0 +1,29 @@
+name: sync8
+on:
+  push:
+    paths:
+      - ".github/workflows/sync_once8.yml"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fetch payload
+        run: |
+          set -e
+          curl -fL --retry 3 -o /tmp/p.tar.gz https://aka.doubaocdn.com/s/UCoLXPGfRT
+          ls -l /tmp/p.tar.gz
+          tar xzf /tmp/p.tar.gz -C .
+          git status --short | head -20
+      - name: commit and push
+        run: |
+          set -e
+          git config user.name kejiadianqi888
+          git config user.email 15820090586@163.com
+          git add scripts content data
+          git commit -m "feat: import/export 50-60Hz scenarios, 558 articles, conversion hub" || echo none
+          git push
