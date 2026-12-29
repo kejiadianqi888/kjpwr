@@ -3,6 +3,8 @@
 1) hreflang：只保留中英互链目标真实存在的页面，避免 alternate 指向 404
 2) 文章页 banner 的分类标题 <h1> 改为 <div class="b-h1">，保证每页只有 1 个 H1
 3) 清理 sitemap 分片内重复的 <loc>
+4) llms.txt 的文章索引超过 500 条时自动分页为 llms-news-N.txt（中英文各自按语言）
+5) 英文页脚上的 llms.txt 链接指向 /en/llms.txt
 """
 import re
 from pathlib import Path
@@ -10,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 BASE = "https://www.kjpwr.com"
+LLMS_PAGE_SIZE = 500
 
 
 def collect_existing():
@@ -94,6 +97,69 @@ def dedupe_sitemaps():
     return removed
 
 
+def _paginate_llms(path, heading, lang):
+    """heading：文章列表段落标题（zh: '## 内容索引'；en: '## Articles'）。
+    超过 LLMS_PAGE_SIZE 条时，把列表拆到 llms-news-N.txt，并在主文件保留分页链接。"""
+    if not path.exists():
+        return 0
+    lines = path.read_text(encoding="utf-8", errors="ignore").split("\n")
+    try:
+        start = next(i for i, l in enumerate(lines) if l.strip() == heading)
+    except StopIteration:
+        return 0
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    items = [l for l in lines[start + 1:end] if l.startswith("- [")]
+    if len(items) <= LLMS_PAGE_SIZE:
+        return 0
+    pages = [items[i:i + LLMS_PAGE_SIZE] for i in range(0, len(items), LLMS_PAGE_SIZE)]
+    n = len(pages)
+    base_dir = path.parent  # dist 或 dist/en
+    rel_base = BASE + ("/en" if lang == "en" else "")
+    seq = "\n".join(
+        f"- [{('文章索引' if lang == 'zh' else 'Article index')} {('第 %d 页 / 共 %d 页' % (i, n)) if lang == 'zh' else ('page %d of %d' % (i, n))}]({rel_base}/llms-news-{i}.txt)"
+        for i in range(1, n + 1)
+    )
+    for i, chunk in enumerate(pages, 1):
+        if lang == "zh":
+            head = f"# 山东科嘉电气有限公司 — 文章索引（第 {i} 页 / 共 {n} 页）\n\n> 主文件：{rel_base}/llms.txt\n"
+            prev = f"[← 上一页]({rel_base}/llms-news-{i-1}.txt)" if i > 1 else ""
+            nxt = f"[下一页 →]({rel_base}/llms-news-{i+1}.txt)" if i < n else ""
+        else:
+            head = f"# Shandong Kejia Electric Co., Ltd. — Article index (page {i} of {n})\n\n> Main file: {rel_base}/llms.txt\n"
+            prev = f"[← Previous]({rel_base}/llms-news-{i-1}.txt)" if i > 1 else ""
+            nxt = f"[Next →]({rel_base}/llms-news-{i+1}.txt)" if i < n else ""
+        foot = (" ".join(x for x in (prev, nxt) if x) + "\n").strip()
+        body = head + "\n" + "\n".join(chunk) + "\n" + ("\n" + foot + "\n" if foot else "")
+        (base_dir / f"llms-news-{i}.txt").write_text(body, encoding="utf-8")
+    new_section = [heading, seq]
+    new_lines = lines[:start] + new_section + lines[end:]
+    path.write_text("\n".join(new_lines), encoding="utf-8")
+    return n
+
+
+def paginate_llms():
+    return _paginate_llms(DIST / "llms.txt", "## 内容索引", "zh") + _paginate_llms(DIST / "en" / "llms.txt", "## Articles", "en")
+
+
+LLMS_HREF = re.compile(r'href="([^"]*?)llms\.txt"')
+
+
+def fix_en_footer_llms():
+    en_dir = DIST / "en"
+    if not en_dir.exists():
+        return 0
+    changed = 0
+    for f in en_dir.rglob("*.html"):
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        if "llms.txt" not in txt:
+            continue
+        new = LLMS_HREF.sub(lambda m: m.group(0) if "en/llms.txt" in m.group(0) else f'href="{m.group(1)}en/llms.txt"', txt)
+        if new != txt:
+            f.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
+
+
 def main():
     if not DIST.exists():
         print("dist not found, skip postfix")
@@ -102,7 +168,9 @@ def main():
     kept, changed = fix_hreflang(existing)
     h1 = fix_single_h1()
     dup = dedupe_sitemaps()
-    print(f"postfix: existing={len(existing)} hreflang_kept={kept} hreflang_removed_pages={changed} h1_fixed={h1} sitemap_dups_removed={dup}")
+    pg = paginate_llms()
+    fe = fix_en_footer_llms()
+    print(f"postfix: existing={len(existing)} hreflang_kept={kept} hreflang_removed_pages={changed} h1_fixed={h1} sitemap_dups_removed={dup} llms_pages={pg} en_llms_links_fixed={fe}")
 
 
 if __name__ == "__main__":
