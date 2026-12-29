@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
-import data as D  # noqa
+import dcdc as D  # noqa
 
 BASE = D.COMPANY["base"]
 KEY = "kjpwrindexnow20261228a1b2c3d4e5f6"
