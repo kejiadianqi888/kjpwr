@@ -10,6 +10,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import data as D  # noqa
 from product_aliases import ALIASES, ALIASES_EN  # noqa
 
+# 产品词落地页（由扩词库诊断出的产品词生成，见 data/product_variants.json）
+VARIANTS = []
+try:
+    VARIANTS = json.loads((ROOT / "data" / "product_variants.json").read_text(encoding="utf-8"))
+except Exception:
+    VARIANTS = []
+VARIANT_BY_SLUG = {v["slug"]: v for v in VARIANTS}
+
 # 别名词 → 已有「术语与选型」文章，用于产品页内链
 ALIAS_ART = {}
 try:
@@ -518,6 +526,31 @@ if(d&&d.country_code&&d.country_code!=='CN')location.replace('/en/');}).catch(fu
     reg_write("zh", "", html_text, pr="1.0")
 
 
+def variant_index_block(r="../"):
+    """产品词/别名落地页索引：按 8 条产品线分组列出全部产品名称"""
+    if not VARIANTS:
+        return ""
+    groups = {}
+    for v in VARIANTS:
+        groups.setdefault(v.get("parent", ""), []).append(v)
+    parts = []
+    for p in D.PRODUCTS:
+        vs = groups.get(p["slug"], [])
+        if not vs:
+            continue
+        chips = "".join(f'<a href="{r}products/{v["slug"]}/">{esc(v["name"])}</a>' for v in vs)
+        parts.append(
+            f'<div style="margin:14px 0"><div style="font-weight:600;margin-bottom:8px">'
+            f'<a href="{r}products/{p["slug"]}/">{esc(p["name"])}</a>'
+            f'<span style="color:#5a6b85;font-weight:400;margin-left:8px">{esc(p["series"])} · {len(vs)} 个名称</span></div>'
+            f'<div class="chips">{chips}</div></div>')
+    if not parts:
+        return ""
+    return ('<section class="sec"><div class="wrap"><div class="sh"><h2>按名称找产品<small>ALL NAMES</small></h2></div>'
+            '<p class="note">同一款设备在行业和现场有多种叫法，下面按 8 条产品线把常见名称全部列出，点击名称即可进入对应的产品页。</p>'
+            + "".join(parts) + '</div></section>')
+
+
 def build_products_index():
     r = "../"
     body = f'''<section class="sec"><div class="wrap"><div class="prose" style="max-width:900px"><p>科嘉电气共 8 大产品线：从 50Hz/60Hz 频率转换、电压变换，到稳频稳压、岸电、试验电源和中频电源。下表按“要解决什么问题”帮你快速定位机型。</p></div>
@@ -531,7 +564,7 @@ def build_products_index():
 <tr><th>宽频调频调压试验</th><td><a href="{r}products/adjustable-freq-voltage/"><b>交流调频调压电源</b></a></td><td>10kVA～800kVA，最高 2000Hz</td></tr>
 <tr><th>航空、军工 400Hz 中频供电</th><td><a href="{r}products/400hz-medium-frequency/"><b>400Hz中频电源</b></a></td><td>5kVA～300kVA，115V/200V 400Hz</td></tr>
 </table></div></div></section>
-<section class="sec alt"><div class="wrap"><div class="sh"><h2>全部产品<small>ALL PRODUCTS</small></h2></div><div class="grid g4">{"".join(pcard(p, r) for p in D.PRODUCTS)}</div></div></section>'''
+<section class="sec alt"><div class="wrap"><div class="sh"><h2>全部产品<small>ALL PRODUCTS</small></h2></div><div class="grid g4">{"".join(pcard(p, r) for p in D.PRODUCTS)}</div></div></section>{variant_index_block(r)}'''
     html_text = layout("zh", "products/", "产品中心_变频电源_转换电源_变频变压器_科嘉电气", "科嘉电气产品中心：50Hz/60Hz转换电源、变频变压器、变频电源、交流稳频稳压电源、岸电变频电源、无局放试验变频电源、交流调频调压电源、400Hz中频电源。",
                        "变频电源产品,50Hz转60Hz转换电源,变频变压器,岸电电源,无局放试验电源,400Hz中频电源", body, banner="banner-workshop-1.jpg", h1="产品中心", sub="8 大产品线，覆盖频率转换、变压、稳压、岸电、试验与中频供电",
                        crumbs=[("首页", ""), ("产品中心", None)], jsonld=[ld_crumb([("首页", ""), ("产品中心", "products/")])])
@@ -555,6 +588,11 @@ def build_product(p):
         hot = "、".join(esc(x) for x in al[:4])
         al_block = f'''<section class="sec alt"><div class="wrap"><div class="sh"><h2>名称与常见叫法<small>NAMES</small></h2></div><div class="prose" style="max-width:920px"><p>这台设备在行业里还有几种叫法：{hot}。名称不同，指的都是同一类「可调压、可调频的交流电源」，采购时按现场需要的输入电压、输出频率与容量确认即可。{("相关说明：" + "、".join(al_links) + "。") if al_links else ""}</p></div></div></section>'''
     rels = [x for x in D.PRODUCTS if x["slug"] != slug][:3]
+    par_block = ""
+    if p.get("parent"):
+        rels = ([x for x in D.PRODUCTS if x["slug"] == p["parent"]]
+                + [x for x in D.PRODUCTS if x["slug"] not in (slug, p["parent"])][:2])
+        par_block = f'''<section class="sec"><div class="wrap"><div class="prose" style="max-width:920px"><p class="note">名称说明：「{esc(p["name"])}」是行业里常用的叫法，对应的标准产品线是 <a href="{r}products/{p["parent"]}/">{esc(p["parent_name"])}</a>（{esc(p["series"])}），技术参数、容量配置与交付文件均按该系列执行；也可以返回 <a href="{r}products/">产品中心</a> 查看全部产品线。</p></div></div></section>'''
     intro = "".join(f"<p>{esc(x)}</p>" for x in p["intro"])
     crumb = [("首页", ""), ("产品中心", "products/"), (p["name"], None)]
     body = f'''<section class="sec"><div class="wrap"><div class="two">
@@ -565,6 +603,7 @@ def build_product(p):
 <div class="btns"><a class="btn" href="#{slug}-iq">获取报价</a><a class="btn b" href="tel:{C["phone"]}">致电 {C["phone"]}</a><a class="btn" style="background:#fff;border:1px solid #cfdcee;color:#0b3f8f" href="{r}assets/brochure.pdf">样册下载</a></div></div>
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>产品说明<small>OVERVIEW</small></h2></div><div class="prose" style="max-width:920px">{intro}</div></div></section>
+{par_block}
 <section class="sec"><div class="wrap"><div class="sh"><h2>产品特点<small>FEATURES</small></h2></div><div class="hl">{hl}</div></div></section>
 <section class="sec alt"><div class="wrap"><div class="sh"><h2>技术参数<small>SPECIFICATIONS</small></h2></div><div class="tbl-wrap"><table class="pt">{specs}</table></div><p class="note">* 以上为典型参数，具体以技术协议与合同为准；电压、容量、接口可按现场定制。</p></div></section>
 {al_block}
@@ -573,7 +612,10 @@ def build_product(p):
 <section class="sec"><div class="wrap"><div class="two" style="align-items:start"><div><div class="sh"><h2>获取选型建议与报价<small>INQUIRY</small></h2></div><p class="note">填写下方表单，或直接致电 {C["phone"]}（微信同号）。提交后自动发送至 {C["email"]}。</p>{inquiry_form("zh", p["name"], slug + "-iq")}</div><div><div class="sh"><h2>相关产品<small>RELATED</small></h2></div><div style="display:grid;gap:14px">{"".join(f'<a class="card" href="{r}products/{x["slug"]}/" style="flex-direction:row"><div class="ph" style="width:120px;flex:none">{pic(r, "img/" + x["img"], x["name"], "120px")}</div><div class="bd"><h3 style="font-size:16px">{esc(x["name"])}</h3><p>{esc(x["series"])}</p></div></a>' for x in rels)}</div></div></div></div></section>'''
     al = ALIASES.get(slug, [])
     al_kw = "（" + "、".join(al[:2]) + "）" if al else ""
-    title = f'{p["kws"][0]}{al_kw}_{p["name"]}_{p["series"]}_科嘉电气'
+    if p.get("parent"):
+        title = f'{p["name"]}（{p["parent_name"]}）_{p["series"]}_科嘉电气'
+    else:
+        title = f'{p["kws"][0]}{al_kw}_{p["name"]}_{p["series"]}_科嘉电气'
     desc = p["summary"]
     if al:
         pre = "别名：" + "、".join(al[:3]) + "等；"
@@ -700,13 +742,18 @@ def build_industries():
 
 
 def auto_news():
-    p = ROOT / "data" / "auto_news.json"
-    if p.exists():
+    out = []
+    for fn in ("auto_news.json", "auto_news_ext.json"):
+        p = ROOT / "data" / fn
+        if not p.exists():
+            continue
         try:
-            return json.loads(p.read_text(encoding="utf-8"))
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(d, list):
+                out.extend(d)
         except Exception:
-            return []
-    return []
+            pass
+    return out
 
 
 def auto_news_en():
@@ -1282,6 +1329,8 @@ def main():
     build_home()
     build_products_index()
     for p in D.PRODUCTS:
+        build_product(p)
+    for p in VARIANTS:
         build_product(p)
     build_solutions()
     build_tools()
