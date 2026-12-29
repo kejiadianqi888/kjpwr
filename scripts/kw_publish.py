@@ -19,6 +19,8 @@ from datetime import date, timedelta
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
 import data as D  # noqa
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kw_lib as L  # noqa
 
 KW_CN = ROOT / "data" / "keywords.json"
 KW_EN = ROOT / "data" / "keywords_en.json"
@@ -51,6 +53,11 @@ TYPE_SLUG = {
     "标准认证长尾": "cert", "行业方案词": "solution", "出口外贸词": "export", "品牌词": "brand",
 }
 
+LINES_SHORT = {
+    "50Hz/60Hz转换电源": "频率转换电源", "变频变压器": "变频变压器", "变频电源": "变频电源",
+    "交流稳频稳压电源": "稳频稳压电源", "岸电变频电源": "岸电电源", "无局放试验变频电源": "无局放试验电源",
+    "交流调频调压电源": "调频调压电源", "400Hz中频电源": "400Hz电源", "通用/品牌": "变频电源",
+}
 PROD_BY_NAME = {p["name"]: p for p in D.PRODUCTS}
 PROD_BY_SLUG = {p["slug"]: p for p in D.PRODUCTS}
 
@@ -136,7 +143,10 @@ def kw_numbers(kw):
                 return float(grp)
         return None
     kva = g(re.search(r"(\d+(?:\.\d+)?)\s*(?:kVA|KVA|kva|千伏安)", kw))
-    mv = re.search(r"(\d+(?:\.\d+)?)\s*(?:kV|KV|千伏)|(\d+(?:\.\d+)?)\s*(?:V|伏)(?![A-Za-z])", kw)
+    rest = re.sub(r"\d+(?:\.\d+)?\s*(?:kVA|KVA|kva|千伏安)", " ", kw)      # 先剔掉 kVA，避免被当成 kV
+    mv = re.search(r"(\d+(?:\.\d+)?)\s*(?:kV|KV|千伏)(?![A-Za-z])|(\d+(?:\.\d+)?)\s*(?:V|伏)(?![A-Za-z])", rest)
+    if mv is None and rest is not kw:
+        mv = None
     volt = g(mv)
     if volt and mv and mv.group(1):
         volt *= 1000
@@ -512,24 +522,27 @@ TPL = {
 }
 
 
+TITLE_VAR = {
+    "核心词": ["{k}：是什么、怎么选、和相近设备的区别", "{k}怎么理解？结构、参数与适用边界", "{k}选型笔记：原理、容量与替代方案"],
+    "规格参数长尾": ["{k}参数怎么定？容量、电压、频率三项核算", "{k}：参数口径、电流核算与接线配置", "{k}选多大？按关键词做一次纸面校核"],
+    "应用场景长尾": ["{k}怎么配？现场配置与验收清单", "{k}：负载怎么算、线怎么走、怎么验收", "{k}落地经验：容量、接线与运行维护"],
+    "疑问解答长尾": ["{k}？先看这三个判断依据", "{k}，工程师一般这么回答", "{k}：判断方法、常见误区与验证手段"],
+    "价格询价长尾": ["{k}？价格构成与询价资料清单", "{k}报价为什么差这么多：四项配置说清楚", "{k}：预算怎么估、询价带什么、合同写什么"],
+    "厂家供应商长尾": ["{k}：判断制造能力与交付能力的4个要点", "{k}怎么挑厂家？看场地、看测试、看文件", "{k}：工厂能力、定制范围与售后安排"],
+    "地域长尾": ["{k}：交期、安装与售后怎么安排", "{k}本地项目：运输、进场与调试节奏", "{k}就近供货：交付周期与响应方式"],
+    "对比辨析长尾": ["{k}：差别、适用场景与选择建议", "{k}到底差在哪：一张对比看清边界", "{k}：替代关系与替换时要注意的事"],
+    "故障维护长尾": ["{k}：原因排查顺序与处理办法", "{k}怎么查？按这四步走", "{k}：常见成因、处理方法与预防措施"],
+    "定制属性长尾": ["{k}：需求怎么提、周期与验收怎么定", "{k}定制流程：图纸确认到出厂测试", "{k}非标配置：哪些能改、哪些要重算"],
+    "标准认证长尾": ["{k}：涉及的标准、文件与验证方法", "{k}要过哪些标准：产品标准与试验标准", "{k}：认证路径、文件清单与常见不符合项"],
+    "行业方案词": ["{k}：方案构成、配置清单与验收", "{k}方案怎么搭：容量、配置与实施步骤", "{k}：从负载清单到验收的完整做法"],
+    "出口外贸词": ["{k}：制式对齐、文件与售后准备", "{k}出口注意：制式、包装与清关文件", "{k}：海外项目的电压频率与文件准备"],
+}
+
+
 def make_title(kw, typ):
     k = kw.replace("？", "").replace("?", "")
-    T = {
-        "核心词": f"{k}：是什么、怎么选、和相近设备的区别",
-        "规格参数长尾": f"{k}参数怎么定？容量、电压、频率三项核算方法",
-        "应用场景长尾": f"{k}怎么配？现场配置与验收清单",
-        "疑问解答长尾": f"{k}？先看这三个判断依据",
-        "价格询价长尾": f"{k}？价格构成与询价资料清单",
-        "厂家供应商长尾": f"{k}：判断制造能力与交付能力的4个要点",
-        "地域长尾": f"{k}：交期、安装与售后怎么安排",
-        "对比辨析长尾": f"{k}：差别、适用场景与选择建议",
-        "故障维护长尾": f"{k}：原因排查顺序与处理办法",
-        "定制属性长尾": f"{k}：需求怎么提、周期与验收怎么定",
-        "标准认证长尾": f"{k}：涉及的标准、文件与验证方法",
-        "行业方案词": f"{k}：方案构成、配置清单与验收",
-        "出口外贸词": f"{k}：制式对齐、文件与售后准备",
-    }
-    return T.get(typ, k)
+    pool = TITLE_VAR.get(typ, ["{k}"])
+    return pool[h(kw + "|t", len(pool))].format(k=k)
 
 
 def sol_for(p):
@@ -545,34 +558,28 @@ def build_article(item):
     line = item["line"]
     p = PROD_BY_NAME.get(line) or PROD_BY_SLUG.get("variable-frequency-power")
     ctx = {
+        "kw": kw, "name": p["name"], "series": p["series"], "short": LINES_SHORT.get(line, p["name"]),
         "prod_rel": f"/products/{p['slug']}/",
         "sol_rel": f"/solutions/{sol_for(p)}",
-        "faq_rel": "/news/faq/",
-        "contact_rel": "/contact/",
-        "service_rel": "/contact/service/",
-        "about_rel": "/about/",
+        "faq_rel": "/news/faq/", "contact_rel": "/contact/", "service_rel": "/contact/service/",
+        "about_rel": "/about/", "region": "本地", "apps": "、".join(p.get("apps", [])[:4]) or "工业供电与试验场合",
     }
-    body, faq = TPL[typ](kw, p, ctx)
-    body = enrich(body, p, kw, typ, ctx)
-    tail = body.pop()                      # 延伸阅读单独放最后
-    extra = uniq_blocks(p, kw, typ)
-    body.extend(extra)
-    body.append(tail)
-    def _chars(bs):
-        return len(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", "".join(bs))))
-    guard = 0
-    while _chars(body) < 1520 and guard < 6:   # 篇幅不足时继续补足到 1500 字以上
-        body.insert(-1, "<p>" + GEN_POOL[h(kw + "|x" + str(guard), len(GEN_POOL))].format(kw=kw, name=p["name"], series=p["series"]) + "</p>")
-        guard += 1
+    cap, vo, fo, prec, thd, eff, ovl, comm = para_stats(p)
+    ctx.update({"cap": cap or "按工况配置", "vo": vo or "按需可调", "fo": fo or "按需设定",
+                "prec": prec or "±1%", "thd": thd or "THD≤2%", "eff": eff or "≥90%",
+                "ovl": ovl or "120%/1min", "comm": comm or "RS485",
+                "cool": pick(specmap(p), "冷却方式", default="风扇强制风冷")})
+    kva, volt, hz = kw_numbers(kw)
+    body, faq = L.compose(kw, typ, p, {"kva": kva, "volt": volt, "hz": hz}, ctx)
     text = re.sub(r"<[^>]+>", "", "".join(body))
-    excerpt = re.sub(r"\s+", " ", text)[:120].strip()
+    excerpt = re.sub(r"\s+", " ", text)[:118].strip()
     slug = f"{p['slug'] if line != '通用/品牌' else 'general'}-{TYPE_SLUG[typ]}-{item['id'][2:].lower()}"
     return {
         "kw_id": item["id"], "kw": kw, "line": line, "type": typ, "pri": item["pri"],
         "target": item["page"], "cat": CAT[typ], "slug": slug,
         "title": make_title(kw, typ), "excerpt": excerpt,
-        "date": date.today().isoformat(), "body": body, "faq": faq,
-        "chars": len(text),
+        "date": item.get("date") or date.today().isoformat(), "body": body, "faq": faq,
+        "chars": len(re.sub(r"\s+", "", text)),
     }
 
 
