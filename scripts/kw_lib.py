@@ -33,6 +33,14 @@ def pick(pool, seed, k=1):
             used.add(idx)
             out.append(pool[idx])
         i += 1
+    if len(out) < min(k, len(pool)):
+        # step 与池长度不互质时会提前循环回已用下标，这里顺序补齐
+        for idx in range(len(pool)):
+            if idx not in used:
+                used.add(idx)
+                out.append(pool[idx])
+                if len(out) >= min(k, len(pool)):
+                    break
     return out
 
 
