@@ -1,0 +1,27 @@
+name: sync-once-14
+on:
+  push:
+    paths:
+      - '.github/workflows/sync_once14.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fetch and unpack
+        run: |
+          curl -L --retry 3 -o /tmp/s14.tar.gz https://aka.doubaocdn.com/s/IRDdo4DUvx
+          tar -xzf /tmp/s14.tar.gz -C .
+          ls -la data/auto_news_ext4-*.json | head -3
+      - name: commit and push
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "bot@kjpwr.com"
+          git add scripts/build.py scripts/kw_lib.py scripts/kw_publish.py data/keywords.json data/kw_ledger.tsv data/kw_state.json data/product_variants.json data/auto_news_ext4-01.json data/auto_news_ext4-02.json data/auto_news_ext4-03.json data/auto_news_ext4-04.json data/auto_news_ext4-05.json data/auto_news_ext4-06.json data/auto_news_ext4-07.json
+          git diff --cached --quiet || git commit -m "feat(content): R4 auto-expand - 3030 product variants + 4913 articles"
+          git push origin HEAD:main
