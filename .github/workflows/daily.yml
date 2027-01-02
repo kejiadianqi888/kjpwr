@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "kjpwr-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/news_auto.json data/news_state.json
+          git add data/auto_news.json data/auto_state.json
           if git diff --cached --quiet; then
             echo "nothing to commit"
             echo "changed=false" >> "$GITHUB_OUTPUT"
