@@ -794,6 +794,7 @@ def auto_news():
     names += sorted(q.name for q in (ROOT / "data").glob("auto_news_ext5-*.json"))
     names += sorted(q.name for q in (ROOT / "data").glob("auto_news_ext6-*.json"))
     names += sorted(q.name for q in (ROOT / "data").glob("auto_news_ext7-*.json"))
+    names += sorted(q.name for q in (ROOT / "data").glob("auto_news_ext8-*.json"))
     for fn in names:
         p = ROOT / "data" / fn
         if not p.exists():
