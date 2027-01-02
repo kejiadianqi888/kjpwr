@@ -243,6 +243,101 @@ def inline_assets():
     return n_css, n_js, n_geo
 
 
+
+# ---------- 站内内链：相关阅读 + 上一篇 / 下一篇 ----------
+REL_ANCHOR = '<div class="cta"'
+REL_CSS = (
+    ".rel{margin:28px 0 4px;border-top:1px solid #e3e9f2;padding-top:16px}"
+    ".rel h2{font-size:19px;margin:0 0 10px}"
+    ".rel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}"
+    ".rel li a{display:block;padding:9px 12px;border:1px solid #e3e9f2;border-radius:8px;font-size:15px;line-height:1.5}"
+    ".rel .pn{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:14px;color:#5a6472}"
+)
+
+
+def inject_related():
+    """给每篇新闻页注入 6 条相关阅读 + 上一篇/下一篇，把 5 万多篇孤岛串成网：
+    同 slug 词根（同一关键词的不同问法）按 id 就近取 4 篇，再按分类补 2 篇。"""
+    import hashlib, html as _html, json
+
+    arts = {}
+    for p in sorted((ROOT / "data").glob("auto_news*.json")):
+        if p.name == "auto_news_en.json":
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(d, dict):
+            d = d.get("items") or d.get("articles") or []
+        for a in d:
+            if a.get("slug"):
+                arts[a["slug"]] = a
+    groups = {}
+    for s in arts:
+        groups.setdefault(s.rsplit("-", 1)[0], []).append(s)
+
+    def tailnum(x):
+        t = x.rsplit("-", 1)[-1]
+        return int(t) if t.isdigit() else 0
+
+    rel_map = {}
+    for root, lst in groups.items():
+        lst.sort(key=tailnum)
+        n = len(lst)
+        for i, s in enumerate(lst):
+            picks = []
+            for dlt in (1, -1, 2, -2):
+                j = i + dlt
+                if 0 <= j < n:
+                    picks.append(lst[j])
+            cat = arts[s].get("cat")
+            pool = [x for x in lst if x != s and x not in picks and arts[x].get("cat") == cat]
+            if pool:
+                h = int(hashlib.md5(s.encode()).hexdigest()[:8], 16)
+                for k in range(60):
+                    if len(picks) >= 6:
+                        break
+                    cand = pool[(h + k * 37) % len(pool)]
+                    if cand not in picks:
+                        picks.append(cand)
+            prev_s = lst[i - 1] if i > 0 else ""
+            next_s = lst[i + 1] if i + 1 < n else ""
+            rel_map[s] = (picks[:6], prev_s, next_s)
+
+    changed = 0
+    for s, (picks, prev_s, next_s) in rel_map.items():
+        f = DIST / "news" / s / "index.html"
+        if not f.is_file():
+            continue
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        if 'class="rel"' in txt or REL_ANCHOR not in txt:
+            continue
+        lis = "".join(
+            f'<li><a href="../{o}/">{_html.escape(arts[o]["title"])}</a></li>'
+            for o in picks if o in arts
+        )
+        if not lis:
+            continue
+        pn = ""
+        if prev_s:
+            pn += f'<span>上一篇：<a href="../{prev_s}/">{_html.escape(arts[prev_s]["title"])}</a></span>'
+        if next_s:
+            pn += f'<span>下一篇：<a href="../{next_s}/">{_html.escape(arts[next_s]["title"])}</a></span>'
+        block = f'<div class="rel"><h2>相关阅读</h2><ul>{lis}</ul>' + (f'<div class="pn">{pn}</div>' if pn else "") + "</div>"
+        new = txt.replace(REL_ANCHOR, block + REL_ANCHOR, 1)
+        if new != txt:
+            f.write_text(new, encoding="utf-8")
+            changed += 1
+
+    css = DIST / "static" / "style.css"
+    if changed and css.exists():
+        c = css.read_text(encoding="utf-8", errors="ignore")
+        if ".rel{" not in c:
+            css.write_text(c + REL_CSS, encoding="utf-8")
+    return changed
+
+
 def main():
     if not DIST.exists():
         print("dist not found, skip postfix")
@@ -254,8 +349,9 @@ def main():
     pg = paginate_llms()
     fe = fix_en_footer_llms()
     mim = fix_mainimg_webp()
+    rel = inject_related()
     icss, ijs, igeo = inline_assets()
-    print(f"postfix: existing={len(existing)} hreflang_kept={kept} hreflang_removed_pages={changed} h1_fixed={h1} sitemap_dups_removed={dup} llms_pages={pg} en_llms_links_fixed={fe} mainimg_webp_pages={mim} css_inlined={icss} js_inlined={ijs} geo_localized={igeo}")
+    print(f"postfix: existing={len(existing)} hreflang_kept={kept} hreflang_removed_pages={changed} h1_fixed={h1} sitemap_dups_removed={dup} llms_pages={pg} en_llms_links_fixed={fe} mainimg_webp_pages={mim} css_inlined={icss} js_inlined={ijs} geo_localized={igeo} related_linked={rel}")
 
 
 if __name__ == "__main__":
