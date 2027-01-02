@@ -31,3 +31,15 @@ python3 scripts/daily_publish.py 10
 2. GitHub 仓库 Settings → Pages：Source 选 GitHub Actions，Custom domain 填 `www.kjpwr.com`，勾选 Enforce HTTPS（证书由 GitHub 自动签发与续期）。
 3. 询盘表单使用 FormSubmit，首次提交后收件邮箱 15820090586@163.com 需点击一次激活邮件。
 4. 样册 `assets/brochure.pdf` 当前为参考样册（BOS 品牌），替换为科嘉品牌 PDF 后重新提交即可。
+
+## 相关站点 / Related sites
+
+- 主站 Product & technical site: https://demo.sdkjdq.com/
+- 公司双语站 Bilingual site: https://a.kjpwr.com/
+- DC/DC 直流变换专题: https://dcdc.kjpwr.com/
+- 船用岸电变频电源: https://andian.kjpwr.com/
+- 50/60Hz 变频变压专题: https://freq.kjpwr.com/
+- 企业官网 Corporate site: https://www.kjpwr.com/
+- 选型与对比: https://why.kjpwr.com/
+- 功率电源产品: https://power.sdkjdq.com/
+- 技术文章站: https://new.sdkjdq.com/ · https://w2.sdkjdq.com/ · https://w3.sdkjdq.com/ · https://w4.sdkjdq.com/
