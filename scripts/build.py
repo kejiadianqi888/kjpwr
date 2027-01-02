@@ -40,7 +40,7 @@ C = D.COMPANY
 BASE = C["base"]
 BRAND = C["brand"]
 TODAY = date.today().isoformat()
-INDEXNOW_KEY = "kjpwrindexnow20261228a1b2c3d4e5f6"
+INDEXNOW_KEY = "7f3a9c2e5b1d4e6f8a0c2d4e6f8a1b3c"
 PAGES = []  # registry: dict(lang, path, loc, lastmod, pr, kind)
 
 SPEC_TERMS = [("风扇强制风冷", "Forced air cooling"), ("三相四线+PE", "3-phase 4-wire + PE"), ("单相两线+PE", "1-phase 2-wire + PE"),

@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "content"))
 import data as D  # noqa
 
 BASE = D.COMPANY["base"]
-KEY = "7f3a9c2e5b1d4e6f8a0c2d4e6f8a1b3c"  # 32 位十六进制 key，文件在 assets/ 下，keyLocation 指向 /assets/<key>.txt
+KEY = "7f3a9c2e5b1d4e6f8a0c2d4e6f8a1b3c"  # 32 位十六进制 key，文件由 build.py 写到站点根目录 <key>.txt
 ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"]
 BATCH = 500
 
@@ -36,7 +36,7 @@ def main():
     total = ok = 0
     for i in range(0, len(urls), BATCH):
         chunk = urls[i:i + BATCH]
-        payload = {"host": BASE.split("//")[1], "key": KEY, "keyLocation": f"{BASE}/assets/{KEY}.txt", "urlList": chunk}
+        payload = {"host": BASE.split("//")[1], "key": KEY, "keyLocation": f"{BASE}/{KEY}.txt", "urlList": chunk}
         for ep in ENDPOINTS:
             st = post(ep, payload)
             total += 1

@@ -256,8 +256,8 @@ REL_CSS = (
 
 
 def inject_related():
-    """给每篇新闻页注入 6 条相关阅读 + 上一篇/下一篇，把 5 万多篇孤岛串成网：
-    同 slug 词根（同一关键词的不同问法）按 id 就近取 4 篇，再按分类补 2 篇。"""
+    """给每篇新闻页注入 6 条相关阅读 + 上一篇/下一篇，把 5 万多篇孤岛串成网。
+    相关度：同 slug 词根（同一产品线+栏目）内按关键词双字组重合度取前 4，再按 id 就近补 2。"""
     import hashlib, html as _html, json
 
     arts = {}
@@ -285,22 +285,44 @@ def inject_related():
     for root, lst in groups.items():
         lst.sort(key=tailnum)
         n = len(lst)
+        pos = {s: i for i, s in enumerate(lst)}
+        bg, inv = {}, {}
+        if n >= 8:
+            for s in lst:
+                k = arts[s].get("kw") or arts[s].get("title") or ""
+                b = set(k[i:i + 2] for i in range(max(0, len(k) - 1)))
+                bg[s] = b
+                for g in b:
+                    inv.setdefault(g, []).append(s)
         for i, s in enumerate(lst):
             picks = []
+            if n >= 8:
+                rare = sorted(bg[s], key=lambda g: len(inv[g]))[:3]
+                cand = set()
+                for g in rare:
+                    cand.update(inv[g])
+                cand.discard(s)
+                scored = sorted(
+                    ((len(bg[s] & bg[c]), -abs(pos[c] - i), c) for c in cand), reverse=True
+                )
+                picks = [c for _, _, c in scored[:4]]
             for dlt in (1, -1, 2, -2):
+                if len(picks) >= 6:
+                    break
                 j = i + dlt
-                if 0 <= j < n:
+                if 0 <= j < n and lst[j] not in picks:
                     picks.append(lst[j])
-            cat = arts[s].get("cat")
-            pool = [x for x in lst if x != s and x not in picks and arts[x].get("cat") == cat]
-            if pool:
-                h = int(hashlib.md5(s.encode()).hexdigest()[:8], 16)
-                for k in range(60):
-                    if len(picks) >= 6:
-                        break
-                    cand = pool[(h + k * 37) % len(pool)]
-                    if cand not in picks:
-                        picks.append(cand)
+            if len(picks) < 6:
+                cat = arts[s].get("cat")
+                pool = [x for x in lst if x != s and x not in picks and arts[x].get("cat") == cat]
+                if pool:
+                    h = int(hashlib.md5(s.encode()).hexdigest()[:8], 16)
+                    for k in range(60):
+                        if len(picks) >= 6:
+                            break
+                        cand2 = pool[(h + k * 37) % len(pool)]
+                        if cand2 not in picks:
+                            picks.append(cand2)
             prev_s = lst[i - 1] if i > 0 else ""
             next_s = lst[i + 1] if i + 1 < n else ""
             rel_map[s] = (picks[:6], prev_s, next_s)
